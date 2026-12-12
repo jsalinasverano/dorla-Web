@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16233f">
+<meta name="robots" content="noindex">
+<title>Enquesta ESMUC · Fotos de graduació</title>
+<meta property="og:title" content="Una foto de graduació a l'altura de la teva música">
+<meta property="og:url" content="https://dorla.es/esmuc/">
+<meta property="og:image" content="https://dorla.es/img/trailer-poster.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Enquesta de menys d'un minut per a estudiants de l'ESMUC · DORLA">
+<style>
+  :root{
+    --navy:#16233f; --oro:#c9a24a; --oro-claro:#e6cd8f; --crema:#f6f0e4; --crema2:#fbf7ef;
+    --tinta:#16233f; --gris:#5d6373; --linea:#e3dac7; --error:#a83a32;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-padding-bottom:150px}
+  body{font-family:var(--sans);background:var(--crema);color:var(--tinta);min-height:100vh;min-height:100dvh;
+       -webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+  button{font-family:inherit;color:inherit;touch-action:manipulation}
+  .oculto{display:none!important}
+  .trampa{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+  .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+       padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));background:var(--crema)}
+  .marca{font-family:var(--serif);letter-spacing:.32em;font-size:.82rem;font-weight:600;color:var(--navy)}
+  .marca b{color:var(--oro);font-weight:600}
+  .idioma{border:1.5px solid var(--navy);background:transparent;border-radius:999px;padding:8px 14px;
+          font-size:.82rem;font-weight:600;cursor:pointer;min-height:40px}
+  .portada-activa .top{background:var(--navy)}
+  .portada-activa .marca{color:#fff}
+  .portada-activa .idioma{border-color:rgba(255,255,255,.55);color:#fff}
+
+  .portada{background:var(--navy);color:#fff;min-height:calc(100dvh - 64px);display:flex;flex-direction:column;
+           padding:10px 22px calc(26px + var(--safe-b));position:relative;overflow:hidden}
+  .pentagrama{position:absolute;left:0;width:100%;bottom:150px;height:64px;opacity:.2;pointer-events:none}
+  @media (max-height:720px){.pentagrama{display:none}}
+  .portada .dentro{max-width:520px;margin:0 auto;width:100%;display:flex;flex-direction:column;flex:1;position:relative}
+  .etiqueta{display:inline-block;align-self:flex-start;border:1px solid rgba(230,205,143,.55);color:var(--oro-claro);
+            border-radius:999px;padding:6px 12px;font-size:.78rem;letter-spacing:.04em;margin-top:14px}
+  .portada h1{font-family:var(--serif);font-weight:500;font-size:2.3rem;line-height:1.08;margin-top:20px;letter-spacing:-.01em}
+  .portada h1 em{font-style:italic;color:var(--oro)}
+  .portada p.intro{font-size:1.02rem;line-height:1.55;color:rgba(255,255,255,.86);margin-top:16px}
+  .datos{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .datos span{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 11px;font-size:.85rem;color:#fff}
+  .portada .empuje{flex:1;min-height:24px}
+  .btn{display:block;width:100%;border:none;border-radius:16px;padding:18px;font-size:1.08rem;font-weight:700;cursor:pointer;
+       min-height:58px;transition:transform .08s ease,opacity .15s}
+  .btn:active{transform:scale(.985)}
+  .btn-oro{background:var(--oro);color:#1c1507}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default;transform:none}
+  .firma{font-size:.8rem;color:rgba(255,255,255,.62);text-align:center;margin-top:14px;line-height:1.45}
+  .firma a{color:var(--oro-claro)}
+
+  .zona{max-width:520px;margin:0 auto;padding:0 18px calc(150px + var(--safe-b))}
+  .progreso{display:flex;align-items:center;gap:12px;margin:6px 0 22px}
+  .barra{flex:1;height:6px;background:#e7dfcd;border-radius:99px;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:var(--oro);border-radius:99px;transition:width .3s ease}
+  .contador{font-size:.82rem;color:var(--gris);font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+  .paso h2{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.18}
+  .paso .ayuda{color:var(--gris);font-size:.93rem;margin-top:8px;line-height:1.45}
+  .orientativo{display:inline-block;margin-top:10px;background:#efe4c8;color:#5a4613;border-radius:8px;padding:6px 10px;font-size:.84rem;font-weight:600;line-height:1.35}
+  .opciones{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .grupo{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin-top:20px;font-weight:600}
+  .op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--linea);
+      border-radius:16px;padding:15px 16px;font-size:1rem;cursor:pointer;min-height:58px;line-height:1.3;
+      transition:border-color .12s,background .12s}
+  .rejilla .op{min-height:54px;padding:12px;font-size:.93rem;justify-content:center;text-align:center}
+  .op .marca-sel{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--linea);flex:none;position:relative}
+  .op.sel{border-color:var(--oro);background:#fbf3df}
+  .op.sel .marca-sel{background:var(--oro);border-color:var(--oro)}
+  .op.sel .marca-sel::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  @media (hover:hover){.op:hover,.paq:hover{border-color:#cfbf98}}
+
+  .paq{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;text-align:left;width:100%;background:#fff;
+       border:2px solid var(--linea);border-radius:18px;padding:18px 16px;cursor:pointer;transition:border-color .12s,background .12s}
+  .paq .nom{font-weight:700;font-size:1.05rem;line-height:1.3}
+  .paq .preu{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--navy);white-space:nowrap;text-align:right;line-height:1.05}
+  .paq .preu .abans{display:block;font-family:var(--sans);font-size:.78rem;font-weight:400;color:var(--gris);margin-bottom:2px}
+  .paq .desc{grid-column:1 / -1;font-size:.9rem;color:var(--gris);line-height:1.4}
+  .paq.destacat{border-color:var(--navy);box-shadow:0 2px 8px rgba(22,35,63,.08)}
+  .paq .cinta{grid-column:1 / -1;justify-self:start;background:var(--navy);color:var(--oro-claro);font-size:.72rem;font-weight:700;
+              letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:4px 8px}
+  .paq.sel{border-color:var(--oro);background:#fbf3df;box-shadow:0 0 0 2px var(--oro)}
+  .paq.cap{grid-template-columns:1fr;padding:15px 16px}
+  .paq.cap .nom{font-weight:600}
+
+  label.campo{display:block;margin-top:22px;font-weight:600;font-size:.95rem}
+  label.campo small{font-weight:400;color:var(--gris)}
+  input[type=text],input[type=email],textarea{display:block;width:100%;margin-top:8px;font:inherit;font-size:16px;color:var(--tinta);
+      background:#fff;border:2px solid var(--linea);border-radius:14px;padding:14px 15px;outline:none;-webkit-appearance:none;appearance:none;
+      scroll-margin-bottom:150px}
+  input:focus,textarea:focus{border-color:var(--oro)}
+  input.mal{border-color:var(--error)}
+  textarea{min-height:96px;resize:vertical;line-height:1.45}
+  .cuenta{font-size:.76rem;color:var(--gris);text-align:right;margin-top:5px}
+  .separa{height:1px;background:var(--linea);margin:24px 0 2px}
+  .consent{display:flex;gap:12px;align-items:flex-start;margin-top:14px;cursor:pointer;font-size:.93rem;line-height:1.4}
+  .consent input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--navy)}
+  .privacidad{margin-top:16px;background:var(--crema2);border:1px solid var(--linea);border-radius:14px;padding:13px 15px;
+              font-size:.8rem;color:var(--gris);line-height:1.5}
+  .privacidad b{color:var(--tinta)}
+  .privacidad a{color:var(--navy)}
+
+  .pie{position:fixed;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(to top,var(--crema) 78%,rgba(246,240,228,0));
+       padding:16px 18px calc(14px + var(--safe-b))}
+  .pie .caja{max-width:520px;margin:0 auto}
+  .aviso{background:#fbe9e6;color:var(--error);border-radius:12px;padding:10px 13px;font-size:.9rem;line-height:1.35;margin-bottom:10px}
+  .aviso:empty{display:none}
+  .pie .fila{display:flex;gap:10px}
+  .atras{flex:0 0 auto;width:58px;min-height:58px;border-radius:16px;border:2px solid var(--linea);background:#fff;font-size:1.3rem;cursor:pointer}
+  .pie .btn{flex:1}
+
+  .gracias{max-width:520px;margin:0 auto;padding:40px 24px calc(40px + var(--safe-b));text-align:center}
+  .sello{width:92px;height:92px;border-radius:50%;margin:10px auto 0;background:var(--navy);display:flex;align-items:center;justify-content:center;
+         box-shadow:0 0 0 6px var(--crema),0 0 0 7.5px var(--oro)}
+  .gracias h2{font-family:var(--serif);font-weight:500;font-size:2.1rem;margin-top:28px}
+  .gracias p{color:var(--gris);font-size:1.02rem;line-height:1.55;margin-top:14px}
+  .gracias .nota{margin-top:22px;background:#fff;border-radius:16px;padding:16px;font-size:.92rem;color:var(--tinta);border:1px solid var(--linea)}
+  .gracias .compartir{margin-top:30px}
+  .gracias .pista{font-size:.85rem;margin-top:10px}
+
+  .paso{animation:entra .28s ease both}
+  @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.paso{animation:none}.barra i{transition:none}}
+  @media (min-width:700px){.portada h1{font-size:3rem}}
+  @media (max-width:360px){.portada h1{font-size:2.05rem}.paso h2{font-size:1.4rem}}
+</style></head>
+<body class="portada-activa">
+
+<header class="top">
+  <div class="marca">D<b>O</b>RLA</div>
+  <button class="idioma" id="idioma" type="button">Castellano</button>
+</header>
+
+<section class="portada" id="portada">
+  <svg class="pentagrama" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#c9a24a" stroke-width="1.2"><line x1="0" y1="5" x2="400" y2="5"/><line x1="0" y1="20" x2="400" y2="20"/><line x1="0" y1="35" x2="400" y2="35"/><line x1="0" y1="50" x2="400" y2="50"/><line x1="0" y1="65" x2="400" y2="65"/></g>
+  </svg>
+  <div class="dentro">
+    <span class="etiqueta" data-t="etiqueta"></span>
+    <h1 data-th="titulo"></h1>
+    <p class="intro" data-t="intro"></p>
+    <div class="datos"><span data-t="d1"></span><span data-t="d2"></span><span data-t="d3"></span></div>
+    <div class="empuje"></div>
+    <button class="btn btn-oro" id="empezar" type="button" data-t="empezar"></button>
+    <p class="firma" data-th="firma"></p>
+  </div>
+</section>
+
+<main class="zona oculto" id="preguntas">
+  <div class="progreso"><div class="barra"><i id="barra"></i></div><span class="contador" id="contador"></span></div>
+  <div id="pasos"></div>
+  <input class="trampa" type="text" id="web_alt" name="web_alt" tabindex="-1" autocomplete="off" aria-hidden="true">
+</main>
+
+<nav class="pie oculto" id="pie">
+  <div class="caja">
+    <p class="aviso" id="aviso" role="alert"></p>
+    <div class="fila">
+      <button class="atras" id="atras" type="button">←</button>
+      <button class="btn btn-navy" id="seguir" type="button"></button>
+    </div>
+  </div>
+</nav>
+
+<section class="gracias oculto" id="gracias">
+  <div class="sello"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#c9a24a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+  <h2 data-t="graciasT"></h2>
+  <p id="graciasP" data-t="graciasP"></p>
+  <div class="nota" id="notaCorreo" data-t="graciasCorreo"></div>
+  <button class="btn btn-oro compartir" id="compartir" type="button" data-t="compartir"></button>
+  <p class="pista" id="copiado" data-t="copiado" hidden></p>
+</section>
+
+<script>
+const T={
+ca:{
+  otro:'Castellano', otroAria:'Ver en castellano', etiqueta:'Enquesta per a estudiants de l’ESMUC',
+  titulo:'Una foto de graduació <em>a l’altura de la teva música</em>',
+  intro:'Estem pensant a venir uns dies a l’ESMUC a fer fotos professionals per a l’orla, també amb el teu instrument, perquè et serveixin per a la teva web, les xarxes o el CV. Abans volem saber si t’interessa.',
+  d1:'4 preguntes', d2:'Menys d’un minut', d3:'Sense registre',
+  empezar:'Començar', firma:'Una iniciativa de Juan Salinas, fotògraf · <a href="https://dorla.es" target="_blank" rel="noopener">dorla.es</a>',
+  seguir:'Següent', enviar:'Enviar', enviando:'Enviant…', atras:'Enrere', de:'de',
+  q1:'Què estudies?', q1a:'Tria la teva especialitat.', gInt:'Interpretació', gAlt:'Altres estudis',
+  instr:'Instrument o veu', opc:'(opcional)', instrPh:'Ex.: violí, guitarra elèctrica, soprano…',
+  q2:'Quan acabes els estudis?',
+  q3:'Si venim, quina opció triaries?', q3a:'Preus orientatius, només per fer-nos una idea: no és cap oferta.',
+  cinta:'Preu de conjunt', separat:'per separat,',
+  q4:'Per acabar (opcional)', q4a:'Pots enviar directament sense escriure res.',
+  com:'Hi ha res que et faci enrere, o alguna cosa que trobaries a faltar?', comPh:'Ex.: m’agradaria una foto a l’escenari, vaig curt de temps…',
+  correo:'El teu correu, per avisar-te quan hi hagi dates', correoPh:'nom@exemple.com',
+  consent:'Accepto que es guardi el meu correu només per avisar-me de les dates.',
+  priv:'<b>Privacitat.</b> Responsable: Juan Salinas (DORLA, <a href="mailto:hola@dorla.es">hola@dorla.es</a>). Si deixes el correu, es guarda amb les teves respostes, amb el teu consentiment, només per avisar-te de les dates, i s’esborra quan ho demanis o en acabar la campanya. Pots demanar veure’l o esborrar-lo a hola@dorla.es. Si no el deixes, les respostes són anònimes.',
+  errElige:'Tria una opció per continuar.',
+  errCorreo:'Aquest correu no sembla correcte.', errConsent:'Marca la casella perquè et puguem avisar, o deixa el correu en blanc.',
+  errEnvio:'No s’ha pogut enviar. Torna-ho a provar d’aquí a uns segons.',
+  graciasT:'Moltes gràcies!', graciasP:'La teva resposta ens ajuda a decidir si venim a l’ESMUC i com ho fem.',
+  graciasCorreo:'Si tirem endavant, t’escriurem quan hi hagi dates.', jaResposta:'Ja havies respost l’enquesta.',
+  compartir:'Passa-la a la teva promoció', copiado:'Enllaç copiat. Enganxa’l al grup!',
+  shareText:'Enquesta de menys d’un minut per als de l’ESMUC: fotos professionals per a l’orla, també amb el teu instrument.',
+},
+es:{
+  otro:'Català', otroAria:'Veure en català', etiqueta:'Encuesta para estudiantes de la ESMUC',
+  titulo:'Una foto de graduación <em>a la altura de tu música</em>',
+  intro:'Estamos pensando en venir unos días a la ESMUC a hacer fotos profesionales para la orla, también con tu instrumento, y que luego puedas usar en tu web, tus redes o tu CV. Antes queremos saber si te interesa.',
+  d1:'4 preguntas', d2:'Menos de un minuto', d3:'Sin registro',
+  empezar:'Empezar', firma:'Una iniciativa de Juan Salinas, fotógrafo · <a href="https://dorla.es" target="_blank" rel="noopener">dorla.es</a>',
+  seguir:'Siguiente', enviar:'Enviar', enviando:'Enviando…', atras:'Atrás', de:'de',
+  q1:'¿Qué estudias?', q1a:'Elige tu especialidad.', gInt:'Interpretación', gAlt:'Otros estudios',
+  instr:'Instrumento o voz', opc:'(opcional)', instrPh:'Ej.: violín, guitarra eléctrica, soprano…',
+  q2:'¿Cuándo terminas la carrera?',
+  q3:'Si venimos, ¿cuál elegirías?', q3a:'Precios orientativos, solo para hacernos una idea: no es una oferta.',
+  cinta:'Precio conjunto', separat:'por separado,',
+  q4:'Para terminar (opcional)', q4a:'Puedes enviar directamente sin escribir nada.',
+  com:'¿Hay algo que te frene, o algo que echarías en falta?', comPh:'Ej.: me gustaría una foto en el escenario, voy justo de tiempo…',
+  correo:'Tu correo, para avisarte cuando haya fechas', correoPh:'nombre@ejemplo.com',
+  consent:'Acepto que se guarde mi correo solo para avisarme de las fechas.',
+  priv:'<b>Privacidad.</b> Responsable: Juan Salinas (DORLA, <a href="mailto:hola@dorla.es">hola@dorla.es</a>). Si dejas el correo, se guarda con tus respuestas, con tu consentimiento, solo para avisarte de las fechas, y se borra cuando lo pidas o al acabar la campaña. Puedes pedir acceso o que se borre en hola@dorla.es. Si no lo dejas, tus respuestas son anónimas.',
+  errElige:'Elige una opción para seguir.',
+  errCorreo:'Este correo no parece correcto.', errConsent:'Marca la casilla para que podamos avisarte, o deja el correo en blanco.',
+  errEnvio:'No se ha podido enviar. Inténtalo de nuevo en unos segundos.',
+  graciasT:'¡Muchas gracias!', graciasP:'Tu respuesta nos ayuda a decidir si venimos a la ESMUC y cómo lo hacemos.',
+  graciasCorreo:'Si seguimos adelante, te escribiremos cuando haya fechas.', jaResposta:'Ya habías respondido la encuesta.',
+  compartir:'Pásala a tu promoción', copiado:'Enlace copiado. ¡Pégalo en el grupo!',
+  shareText:'Encuesta de menos de un minuto para los de la ESMUC: fotos profesionales para la orla, también con tu instrumento.',
+}};
+
+// Códigos: es lo que viaja al servidor, que solo acepta estos.
+const OP={
+  esp:[
+    {c:'int_clas',g:'int',ca:'Clàssica i contemporània',es:'Clásica y contemporánea'},
+    {c:'int_jazz',g:'int',ca:'Jazz i música moderna',es:'Jazz y música moderna'},
+    {c:'int_antiga',g:'int',ca:'Música antiga',es:'Música antigua'},
+    {c:'int_trad',g:'int',ca:'Música tradicional',es:'Música tradicional'},
+    {c:'int_flamenc',g:'int',ca:'Flamenc',es:'Flamenco'},
+    {c:'composicio',g:'alt',ca:'Composició',es:'Composición'},
+    {c:'direccio',g:'alt',ca:'Direcció',es:'Dirección'},
+    {c:'musicologia',g:'alt',ca:'Musicologia',es:'Musicología'},
+    {c:'pedagogia',g:'alt',ca:'Pedagogia',es:'Pedagogía'},
+    {c:'sonologia',g:'alt',ca:'Sonologia',es:'Sonología'},
+    {c:'produccio',g:'alt',ca:'Producció i gestió',es:'Producción y gestión'},
+    {c:'master',g:'alt',ca:'Màster',es:'Máster'},
+    {c:'altres',g:'alt',ca:'Altres',es:'Otros'}],
+  acaba:[
+    {c:'aquest',ca:'Aquest curs (2026-27)',es:'Este curso (2026-27)'},
+    {c:'vinent',ca:'El curs vinent',es:'El curso que viene'},
+    {c:'mes_endavant',ca:'Més endavant',es:'Más adelante'}],
+  paquete:[
+    {c:'orla',p:'35 €',ca:'Fotos de l’orla',es:'Fotos de la orla',
+     dca:'Sessió de fotos, les teves fotos en digital i la teva foto a l’orla de la promoció.',des:'Sesión de fotos, tus fotos en digital y tu foto en la orla de la promoción.'},
+    {c:'instrument',p:'55 €',ca:'Fotos professionals amb el teu instrument',es:'Fotos profesionales con tu instrumento',
+     dca:'Editades per a la web, les xarxes, Spotify i programes de concert.',des:'Editadas para web, redes, Spotify y programas de concierto.'},
+    {c:'dues',p:'65 €',abans:'90 €',destacat:true,ca:'Les dues juntes',es:'Las dos juntas',
+     dca:'Les fotos de l’orla i les fotos amb el teu instrument.',des:'Las fotos de la orla y las fotos con tu instrumento.'},
+    {c:'cap',ca:'Cap',es:'Ninguna',dca:'No en triaria cap.',des:'No elegiría ninguna.'}],
+};
+
+const PASOS=[
+  {id:'esp',tipo:'esp',t:'q1',a:'q1a'},
+  {id:'acaba',tipo:'uno',t:'q2'},
+  {id:'paquete',tipo:'paquete',t:'q3'},
+  {id:'final',tipo:'final',t:'q4',a:'q4a'},
+];
+
+const params=new URLSearchParams(location.search);
+let lang=(params.get('lang')==='es'||params.has('es'))?'es':'ca';
+const R={esp:null,instrumento:'',acaba:null,paquete:null,comentario:'',correo:'',consent:false};
+let paso=-1, enviando=false, conCorreo=false;
+const inicio=Date.now();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let yaEnviada=false; try{yaEnviada=localStorage.getItem('esmuc_enquesta_ok')==='1'}catch(e){}
+
+function textos(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
+  document.querySelectorAll('[data-th]').forEach(e=>{e.innerHTML=t[e.dataset.th]});
+  $('idioma').textContent=t.otro; $('idioma').setAttribute('aria-label',t.otroAria);
+  $('atras').setAttribute('aria-label',t.atras);
+  document.title=lang==='ca'?'Enquesta ESMUC · Fotos de graduació':'Encuesta ESMUC · Fotos de graduación';
+}
+
+function tarjeta(campo,o,conMarca){
+  const sel=R[campo]===o.c;
+  return `<button type="button" class="op${sel?' sel':''}" data-campo="${campo}" data-c="${o.c}" aria-pressed="${sel}">`+
+    `<span>${esc(o[lang])}</span>`+(conMarca?`<span class="marca-sel" aria-hidden="true"></span>`:'')+`</button>`;
+}
+function tarjetaPaq(o){
+  const t=T[lang], sel=R.paquete===o.c;
+  return `<button type="button" class="paq${o.destacat?' destacat':''}${o.c==='cap'?' cap':''}${sel?' sel':''}" data-campo="paquete" data-c="${o.c}" aria-pressed="${sel}">`+
+    (o.destacat?`<span class="cinta">${esc(t.cinta)}</span>`:'')+
+    `<span class="nom">${esc(o[lang])}</span>`+
+    (o.p?`<span class="preu">${o.abans?`<small class="abans">${esc(t.separat)} ${o.abans}</small>`:''}${o.p}</span>`:'')+
+    `<span class="desc">${esc(lang==='ca'?o.dca:o.des)}</span></button>`;
+}
+
+function pintar(){
+  const t=T[lang], p=PASOS[paso];
+  $('aviso').textContent='';
+  $('barra').style.width=((paso+1)/PASOS.length*100)+'%';
+  $('contador').textContent=`${paso+1} ${t.de} ${PASOS.length}`;
+  let h=`<div class="paso"><h2>${esc(t[p.t])}</h2>`;
+  if(p.tipo==='paquete') h+=`<span class="orientativo">${esc(t.q3a)}</span>`;
+  else if(p.a) h+=`<p class="ayuda">${esc(t[p.a])}</p>`;
+  if(p.tipo==='esp'){
+    h+=`<div class="grupo">${esc(t.gInt)}</div><div class="rejilla">`+OP.esp.filter(o=>o.g==='int').map(o=>tarjeta('esp',o)).join('')+`</div>`;
+    h+=`<div class="grupo">${esc(t.gAlt)}</div><div class="rejilla">`+OP.esp.filter(o=>o.g==='alt').map(o=>tarjeta('esp',o)).join('')+`</div>`;
+    h+=`<label class="campo" for="instrumento">${esc(t.instr)} <small>${esc(t.opc)}</small></label>`+
+       `<input type="text" id="instrumento" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="${esc(t.instrPh)}" value="${esc(R.instrumento)}">`;
+  }else if(p.tipo==='uno'){
+    h+=`<div class="opciones" role="radiogroup">`+OP[p.id].map(o=>tarjeta(p.id,o,true)).join('')+`</div>`;
+  }else if(p.tipo==='paquete'){
+    h+=`<div class="opciones" role="radiogroup">`+OP.paquete.map(tarjetaPaq).join('')+`</div>`;
+  }else if(p.tipo==='final'){
+    h+=`<label class="campo" for="comentario">${esc(t.com)}</label>`+
+       `<textarea id="comentario" maxlength="800" placeholder="${esc(t.comPh)}">${esc(R.comentario)}</textarea><div class="cuenta"><span id="cuenta">${R.comentario.length}</span>/800</div>`+
+       `<div class="separa"></div>`+
+       `<label class="campo" for="correo">${esc(t.correo)}</label>`+
+       `<input type="email" id="correo" maxlength="120" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="${esc(t.correoPh)}" value="${esc(R.correo)}">`+
+       `<label class="consent"><input type="checkbox" id="consent"${R.consent?' checked':''}><span>${esc(t.consent)}</span></label>`+
+       `<div class="privacidad">${t.priv}</div>`;
+  }
+  h+='</div>';
+  $('pasos').innerHTML=h;
+  $('pasos').querySelectorAll('[data-campo]').forEach(b=>b.onclick=()=>elegir(b.dataset.campo,b.dataset.c));
+  const centrar=el=>el.addEventListener('focus',()=>setTimeout(()=>el.scrollIntoView({block:'center'}),300));
+  const ins=$('instrumento'); if(ins){centrar(ins);ins.oninput=()=>R.instrumento=ins.value; ins.onkeydown=e=>{if(e.key==='Enter'){ins.blur();seguir();}}}
+  const com=$('comentario'); if(com){centrar(com);com.oninput=()=>{R.comentario=com.value;$('cuenta').textContent=com.value.length}}
+  const cor=$('correo'); if(cor){centrar(cor);cor.oninput=()=>{R.correo=cor.value.trim();cor.classList.remove('mal');$('aviso').textContent=''}}
+  const con=$('consent'); if(con){con.onchange=()=>{R.consent=con.checked;$('aviso').textContent=''}}
+  $('seguir').textContent=paso===PASOS.length-1?t.enviar:t.seguir;
+}
+
+let temporizador=null;
+function elegir(campo,c){
+  R[campo]=c;
+  $('pasos').querySelectorAll(`[data-campo="${campo}"]`).forEach(b=>{
+    const s=R[campo]===b.dataset.c; b.classList.toggle('sel',s); b.setAttribute('aria-pressed',s);
+  });
+  $('aviso').textContent='';
+  // Avance automático solo en «cuándo acabas»: en los paquetes hay que poder verlos todos.
+  if(campo==='acaba'){clearTimeout(temporizador);temporizador=setTimeout(()=>{if(PASOS[paso]&&PASOS[paso].id===campo)seguir()},320);}
+}
+
+function valido(){
+  const t=T[lang], p=PASOS[paso];
+  if(p.tipo!=='final'&&!R[p.id]) return t.errElige;
+  if(p.tipo==='final'&&R.correo){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(R.correo)){$('correo').classList.add('mal');return t.errCorreo;}
+    if(!R.consent) return t.errConsent;
+  }
+  return '';
+}
+
+function ir(n){
+  paso=n;
+  document.body.classList.toggle('portada-activa',n<0);
+  $('portada').classList.toggle('oculto',n>=0);
+  $('preguntas').classList.toggle('oculto',n<0);
+  $('pie').classList.toggle('oculto',n<0);
+  if(n>=0) pintar();
+  window.scrollTo(0,0);
+}
+
+function seguir(){
+  if(enviando) return;
+  const e=valido(); if(e){$('aviso').textContent=e;return;}
+  if(paso<PASOS.length-1) ir(paso+1); else enviar();
+}
+
+function mostrarGracias(){
+  document.body.classList.remove('portada-activa');
+  ['portada','preguntas','pie'].forEach(i=>$(i).classList.add('oculto'));
+  $('gracias').classList.remove('oculto'); $('notaCorreo').classList.toggle('oculto',!conCorreo);
+  window.scrollTo(0,0);
+}
+
+async function enviar(){
+  const t=T[lang]; enviando=true;
+  const b=$('seguir'); b.disabled=true; b.textContent=t.enviando; $('atras').disabled=true;
+  conCorreo=!!(R.correo&&R.consent);
+  const datos={idioma:lang,esp:R.esp,instrumento:R.instrumento.trim().slice(0,60),acaba:R.acaba,paquete:R.paquete,
+    comentario:R.comentario.trim().slice(0,800),
+    correo:conCorreo?R.correo.slice(0,120):'',consent:conCorreo,web_alt:$('web_alt').value,seg:Math.round((Date.now()-inicio)/1000)};
+  try{
+    const r=await fetch('https://n8n.srv1738995.hstgr.cloud/webhook/encuesta-esmuc-envio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)});
+    if(!r.ok) throw new Error(r.status);
+    try{localStorage.setItem('esmuc_enquesta_ok','1')}catch(e){}
+    mostrarGracias();
+  }catch(err){
+    enviando=false; b.disabled=false; b.textContent=t.enviar; $('atras').disabled=false;
+    $('aviso').textContent=t.errEnvio;
+  }
+}
+
+$('compartir').onclick=async()=>{
+  const t=T[lang], url=location.origin+location.pathname;
+  if(navigator.share){try{await navigator.share({title:document.title,text:t.shareText,url});}catch(e){} return;}
+  try{await navigator.clipboard.writeText(t.shareText+' '+url);$('copiado').hidden=false;}
+  catch(e){location.href='https://wa.me/?text='+encodeURIComponent(t.shareText+' '+url);}
+};
+$('idioma').onclick=()=>{lang=lang==='ca'?'es':'ca'; textos(); if(paso>=0&&$('gracias').classList.contains('oculto')) pintar();};
+$('empezar').onclick=()=>ir(0);
+$('seguir').onclick=seguir;
+$('atras').onclick=()=>{if(!enviando) ir(paso-1)};
+textos();
+if(yaEnviada&&!params.has('nova')){$('graciasP').dataset.t='jaResposta';textos();mostrarGracias();}
+</script>
+</body></html>
