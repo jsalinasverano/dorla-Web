@@ -75,21 +75,38 @@
   .rejilla .op{min-height:54px;padding:12px;font-size:.93rem;justify-content:center;text-align:center}
   .op .marca-sel{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--linea);flex:none;position:relative}
   .op.sel{border-color:var(--oro);background:#fbf3df}
+  .op .ico-op{width:40px;height:40px;border-radius:12px;background:var(--crema);color:var(--navy);display:grid;place-items:center;flex:none}
+  .op .ico-op svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .op.sel .ico-op{background:var(--navy);color:var(--oro-claro)}
   .op.sel .marca-sel{background:var(--oro);border-color:var(--oro)}
   .op.sel .marca-sel::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
   @media (hover:hover){.op:hover,.paq:hover{border-color:#cfbf98}}
 
-  .paq{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;text-align:left;width:100%;background:#fff;
+  .paq{display:grid;grid-template-columns:56px 1fr auto;gap:6px 14px;align-items:center;text-align:left;width:100%;background:#fff;
        border:2px solid var(--linea);border-radius:18px;padding:18px 16px;cursor:pointer;transition:border-color .12s,background .12s}
   .paq .nom{font-weight:700;font-size:1.05rem;line-height:1.3}
   .paq .preu{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--navy);white-space:nowrap;text-align:right;line-height:1.05}
   .paq .preu .abans{display:block;font-family:var(--sans);font-size:.78rem;font-weight:400;color:var(--gris);margin-bottom:2px}
-  .paq .desc{grid-column:1 / -1;font-size:.9rem;color:var(--gris);line-height:1.4}
+  .paq .desc{grid-column:2 / -1;font-size:.9rem;color:var(--gris);line-height:1.4}
   .paq.destacat{border-color:var(--navy);box-shadow:0 2px 8px rgba(22,35,63,.08)}
-  .paq .cinta{grid-column:1 / -1;justify-self:start;background:var(--navy);color:var(--oro-claro);font-size:.72rem;font-weight:700;
+  .paq .cinta{justify-self:start;background:var(--navy);color:var(--oro-claro);font-size:.72rem;font-weight:700;
               letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:4px 8px}
   .paq.sel{border-color:var(--oro);background:#fbf3df;box-shadow:0 0 0 2px var(--oro)}
-  .paq.cap{grid-template-columns:1fr;padding:15px 16px}
+  .paq.cap{padding:13px 16px}
+  .paq .ico{grid-row:span 2;align-self:start;width:56px;height:56px;border-radius:15px;background:var(--crema);color:var(--navy);display:grid;place-items:center;position:relative;flex:none;transition:background .15s,color .15s,transform .15s}
+  .paq .ico svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .paq .ico .rel{fill:currentColor;stroke:none}
+  .paq .ico.doble .insignia{position:absolute;right:-10px;bottom:-10px;width:30px;height:30px;border-radius:50%;background:var(--oro);color:var(--navy);display:grid;place-items:center;box-shadow:0 0 0 2.5px #fff}
+  .paq .ico.doble{overflow:visible}
+  .paq .ico.doble > svg{transform:translate(-4px,-4px)}
+  .paq .ico.doble .insignia svg{width:22px;height:22px;stroke-width:1.8}
+  .paq.destacat .ico{box-shadow:0 0 0 2px var(--oro) inset}
+  .paq.cap .ico{width:40px;height:40px;border-radius:12px;color:var(--gris);grid-row:auto;justify-self:center}
+  .paq.cap .ico svg{width:22px;height:22px}
+  .paq.sel .ico{background:var(--navy);color:var(--oro-claro);box-shadow:none;transform:scale(1.04)}
+  .paq.sel .ico.doble .insignia{background:var(--oro);color:var(--navy);box-shadow:0 0 0 2.5px #fbf3df}
+  .paq .cinta{grid-column:2 / -1}
+  @media (prefers-reduced-motion:reduce){.paq .ico{transition:none}.paq.sel .ico{transform:none}}
   .paq.cap .nom{font-weight:600}
 
   label.campo{display:block;margin-top:22px;font-weight:600;font-size:.95rem}
@@ -292,12 +309,27 @@ function textos(){
 function tarjeta(campo,o,conMarca){
   const sel=R[campo]===o.c;
   return `<button type="button" class="op${sel?' sel':''}" data-campo="${campo}" data-c="${o.c}" aria-pressed="${sel}">`+
-    `<span>${esc(o[lang])}</span>`+(conMarca?`<span class="marca-sel" aria-hidden="true"></span>`:'')+`</button>`;
+    (ICO_OP[o.c]?`<span class="ico-op" aria-hidden="true">${ICO_OP[o.c]}</span>`:'')+`<span>${esc(o[lang])}</span>`+(conMarca?`<span class="marca-sel" aria-hidden="true"></span>`:'')+`</button>`;
+}
+const CAL='<rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12h24M10 3.5v5M22 3.5v5"/>';
+const ICO_OP={
+  aquest:'<svg viewBox="0 0 32 32"><path d="M3 12.5 16 6.5l13 6-13 6z"/><path d="M9 15.8v5.7c0 1.8 3.1 3.3 7 3.3s7-1.5 7-3.3v-5.7"/><path d="M27.5 13.3v6.2"/></svg>',
+  vinent:'<svg viewBox="0 0 32 32">'+CAL+'<path d="M12 20.5h8M17 17.5l3 3-3 3"/></svg>',
+  mes_endavant:'<svg viewBox="0 0 32 32"><path d="M9 4h14M9 28h14M10.5 4c0 7 11 7 11 12s-11 5-11 12M21.5 4c0 7-11 7-11 12s11 5 11 12"/><path d="M13 25.5h6"/></svg>'
+};
+const ICO={
+  orla:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="3.5" width="25" height="25" rx="2.5"/><ellipse cx="9.5" cy="9.5" rx="1.8" ry="2.3"/><ellipse cx="16" cy="9.5" rx="1.8" ry="2.3"/><ellipse cx="22.5" cy="9.5" rx="1.8" ry="2.3"/><ellipse cx="9.5" cy="17" rx="1.8" ry="2.3"/><ellipse cx="16" cy="17" rx="1.8" ry="2.3"/><ellipse cx="22.5" cy="17" rx="1.8" ry="2.3"/><path d="M10 24.8h12"/></svg>',
+  instrument:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11.5h4.5l2-3h11l2 3H28v14H4z"/><circle cx="16" cy="18" r="5.2"/><circle class="rel" cx="14.9" cy="20" r="1.35"/><path d="M16.2 20v-5l2.6 1"/></svg>',
+  cap:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M9 23 23 9"/></svg>'
+};
+function icono(c){
+  if(c==='dues') return `<span class="ico doble" aria-hidden="true">${ICO.orla}<span class="insignia">${ICO.instrument}</span></span>`;
+  return `<span class="ico" aria-hidden="true">${ICO[c]}</span>`;
 }
 function tarjetaPaq(o){
   const t=T[lang], sel=R.paquete===o.c;
   return `<button type="button" class="paq${o.destacat?' destacat':''}${o.c==='cap'?' cap':''}${sel?' sel':''}" data-campo="paquete" data-c="${o.c}" aria-pressed="${sel}">`+
-    (o.destacat?`<span class="cinta">${esc(t.cinta)}</span>`:'')+
+    (o.destacat?`<span class="cinta">${esc(t.cinta)}</span>`:'')+icono(o.c)+
     `<span class="nom">${esc(o[lang])}</span>`+
     (o.p?`<span class="preu">${o.abans?`<small class="abans">${esc(t.separat)} ${o.abans}</small>`:''}${o.p}</span>`:'')+
     `<span class="desc">${esc(lang==='ca'?o.dca:o.des)}</span></button>`;
@@ -317,9 +349,9 @@ function pintar(){
     h+=`<label class="campo" for="instrumento">${esc(t.instr)} <small>${esc(t.opc)}</small></label>`+
        `<input type="text" id="instrumento" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="${esc(t.instrPh)}" value="${esc(R.instrumento)}">`;
   }else if(p.tipo==='uno'){
-    h+=`<div class="opciones" role="radiogroup">`+OP[p.id].map(o=>tarjeta(p.id,o,true)).join('')+`</div>`;
+    h+=`<div class="opciones" role="group">`+OP[p.id].map(o=>tarjeta(p.id,o,true)).join('')+`</div>`;
   }else if(p.tipo==='paquete'){
-    h+=`<div class="opciones" role="radiogroup">`+OP.paquete.map(tarjetaPaq).join('')+`</div>`;
+    h+=`<div class="opciones" role="group">`+OP.paquete.map(tarjetaPaq).join('')+`</div>`;
   }else if(p.tipo==='final'){
     h+=`<label class="campo" for="comentario">${esc(t.com)}</label>`+
        `<textarea id="comentario" maxlength="800" placeholder="${esc(t.comPh)}">${esc(R.comentario)}</textarea><div class="cuenta"><span id="cuenta">${R.comentario.length}</span>/800</div>`+
