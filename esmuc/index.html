@@ -81,6 +81,12 @@
   .rejilla .op{flex-direction:row;gap:10px;min-height:58px;justify-content:flex-start;text-align:left;padding:10px 12px}
   .op .ico-esp{width:36px;height:36px;border-radius:10px;background:var(--crema);color:var(--navy);display:grid;place-items:center;flex:none;transition:background .15s,color .15s}
   .op .ico-esp svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sub-int{grid-column:1 / -1;padding:2px 10px 12px;border:2px solid transparent;border-radius:16px;background:#efe6d3;animation:abre .2s ease-out}
+  .sub-int .grupo{margin-top:10px}
+  .sub-int.falta{border-color:var(--error)}
+  @media (min-width:480px){.sub-int .op span{hyphens:none;-webkit-hyphens:none}}
+  @keyframes abre{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.sub-int{animation:none}}
   .op .ico-esp .rel,.op .ico-op .rel{fill:currentColor;stroke:none}
   .op.sel .ico-esp{background:var(--navy);color:var(--oro-claro)}
   @media (prefers-reduced-motion:reduce){.op .ico-esp{transition:none}}
@@ -151,6 +157,8 @@
   .gracias .pista{font-size:.85rem;margin-top:10px}
 
   .paso{animation:entra .28s ease both}
+  .paso.quieto{animation:none}
+  .sub-int.quieto{animation:none}
   @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.paso{animation:none}.barra i{transition:none}}
   @media (min-width:700px){.portada h1{font-size:3rem}}
@@ -212,7 +220,7 @@ ca:{
   d1:'4 preguntes', d2:'Menys d’un minut', d3:'Sense registre',
   empezar:'Començar', firma:'Una iniciativa de Juan Salinas, fotògraf · <a href="https://dorla.es" target="_blank" rel="noopener">dorla.es</a>',
   seguir:'Següent', enviar:'Enviar', enviando:'Enviant…', atras:'Enrere', de:'de',
-  q1:'Què estudies?', q1a:'Tria la teva especialitat.', gInt:'Interpretació', gAlt:'Altres estudis',
+  q1:'Què estudies?', q1a:'Tria la teva especialitat.', gInt:'Interpretació', gAlt:'Altres estudis', qInt:'Quin tipus d’interpretació?', errInt:'Tria quin tipus d’interpretació.',
   instr:'Instrument o veu', opc:'(opcional)', instrPh:'Ex.: violí, guitarra elèctrica, soprano…',
   q2:'Quan acabes els estudis?',
   q3:'Si venim, quina opció triaries?', q3a:'Preus orientatius, només per fer-nos una idea: no és cap oferta.',
@@ -237,7 +245,7 @@ es:{
   d1:'4 preguntas', d2:'Menos de un minuto', d3:'Sin registro',
   empezar:'Empezar', firma:'Una iniciativa de Juan Salinas, fotógrafo · <a href="https://dorla.es" target="_blank" rel="noopener">dorla.es</a>',
   seguir:'Siguiente', enviar:'Enviar', enviando:'Enviando…', atras:'Atrás', de:'de',
-  q1:'¿Qué estudias?', q1a:'Elige tu especialidad.', gInt:'Interpretación', gAlt:'Otros estudios',
+  q1:'¿Qué estudias?', q1a:'Elige tu especialidad.', gInt:'Interpretación', gAlt:'Otros estudios', qInt:'¿Qué tipo de interpretación?', errInt:'Elige qué tipo de interpretación.',
   instr:'Instrumento o voz', opc:'(opcional)', instrPh:'Ej.: violín, guitarra eléctrica, soprano…',
   q2:'¿Cuándo terminas la carrera?',
   q3:'Si venimos, ¿cuál elegirías?', q3a:'Precios orientativos, solo para hacernos una idea: no es una oferta.',
@@ -312,14 +320,16 @@ function textos(){
   document.title=lang==='ca'?'Enquesta ESMUC · Fotos de graduació':'Encuesta ESMUC · Fotos de graduación';
 }
 
-function tarjeta(campo,o,conMarca){
-  const sel=R[campo]===o.c;
-  return `<button type="button" class="op${sel?' sel':''}" data-campo="${campo}" data-c="${o.c}" aria-pressed="${sel}">`+
+function tarjeta(campo,o,conMarca,forzar){
+  const sel=forzar!==undefined?forzar:R[campo]===o.c;
+  const exp=(campo==='esp'&&o.c==='int')?` aria-expanded="${sel}" aria-controls="subInt"`:'';
+  return `<button type="button" class="op${sel?' sel':''}" data-campo="${campo}" data-c="${o.c}" aria-pressed="${sel}"${exp}>`+
     (campo==='esp'&&ICO_ESP[o.c]?`<span class="ico-esp" aria-hidden="true">${ICO_ESP[o.c]}</span>`:'')+
     (ICO_OP[o.c]?`<span class="ico-op" aria-hidden="true">${ICO_OP[o.c]}</span>`:'')+`<span>${esc(o[lang])}</span>`+(conMarca?`<span class="marca-sel" aria-hidden="true"></span>`:'')+`</button>`;
 }
 const CAL='<rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12h24M10 3.5v5M22 3.5v5"/>';
 const ICO_ESP={
+  int:'<svg viewBox="0 0 32 32"><circle class="rel" cx="9" cy="23" r="3.2"/><circle class="rel" cx="22.5" cy="20" r="3.2"/><path d="M12 23V8l13.5-3v15"/><path d="M12 12.5l13.5-3"/></svg>',
   int_clas:'<svg viewBox="0 0 32 32"><path d="M14 12c-4 0-6 2.5-4.8 5.5C6 19 6 26 14 29c8-3 8-10 4.8-11.5C20 14.5 18 12 14 12z"/><path d="M14 5v17"/><path d="M14 5a1.8 1.8 0 1 1 1.8-1.8"/><path d="M11 21.5v3M17 21.5v3"/><path d="M28.5 4 9 26.5"/></svg>',
   int_jazz:'<svg viewBox="0 0 32 32"><path d="M3 15.5h4"/><path d="M7 13.5h13v4.5H7z"/><path d="M20 12.5l8.5-4.5v15.5L20 19"/><path d="M11 13.5V10M14 13.5V10M17 13.5V10M10 9.5h2M13 9.5h2M16 9.5h2"/><path d="M9 18v4h9v-4"/></svg>',
   int_antiga:'<svg viewBox="0 0 32 32"><path d="M8 27V5c9 1 15 10 16 22z"/><path d="M12 25.5V9M16 25.5v-13M20 25.5v-7.5M5 27.5h22"/></svg>',
@@ -357,17 +367,22 @@ function tarjetaPaq(o){
     `<span class="desc">${esc(lang==='ca'?o.dca:o.des)}</span></button>`;
 }
 
+let pintado=-1, subAbierto=false;
 function pintar(){
   const t=T[lang], p=PASOS[paso];
+  const mismo=pintado===paso; pintado=paso;
   $('aviso').textContent='';
   $('barra').style.width=((paso+1)/PASOS.length*100)+'%';
   $('contador').textContent=`${paso+1} ${t.de} ${PASOS.length}`;
-  let h=`<div class="paso"><h2>${esc(t[p.t])}</h2>`;
+  let h=`<div class="paso${mismo?' quieto':''}"><h2>${esc(t[p.t])}</h2>`;
   if(p.tipo==='paquete') h+=`<span class="orientativo">${esc(t.q3a)}</span>`;
   else if(p.a) h+=`<p class="ayuda">${esc(t[p.a])}</p>`;
   if(p.tipo==='esp'){
-    h+=`<div class="grupo">${esc(t.gInt)}</div><div class="rejilla">`+OP.esp.filter(o=>o.g==='int').map(o=>tarjeta('esp',o)).join('')+`</div>`;
-    h+=`<div class="grupo">${esc(t.gAlt)}</div><div class="rejilla">`+OP.esp.filter(o=>o.g==='alt').map(o=>tarjeta('esp',o)).join('')+`</div>`;
+    const enInt=!!R.esp&&R.esp.slice(0,3)==='int';
+    const alt=OP.esp.filter(o=>o.g==='alt').map(o=>tarjeta('esp',o));
+    const subQuieto=mismo&&subAbierto; subAbierto=enInt;
+    const sub=enInt?`<div class="sub-int${subQuieto?' quieto':''}${R.esp==='int'&&faltaTipo?' falta':''}" id="subInt" role="group" aria-labelledby="tituloInt"><div class="grupo" id="tituloInt">${esc(t.qInt)}</div><div class="rejilla">`+OP.esp.filter(o=>o.g==='int').map(o=>tarjeta('esp',o)).join('')+`</div></div>`:'';
+    h+=`<div class="rejilla">`+tarjeta('esp',{c:'int',ca:t.gInt,es:t.gInt},false,enInt)+alt[0]+sub+alt.slice(1).join('')+`</div>`;
     h+=`<label class="campo" for="instrumento">${esc(t.instr)} <small>${esc(t.opc)}</small></label>`+
        `<input type="text" id="instrumento" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="${esc(t.instrPh)}" value="${esc(R.instrumento)}">`;
   }else if(p.tipo==='uno'){
@@ -394,8 +409,19 @@ function pintar(){
   $('seguir').textContent=paso===PASOS.length-1?t.enviar:t.seguir;
 }
 
-let temporizador=null;
+let temporizador=null, ultimoInt=null, faltaTipo=false;
 function elegir(campo,c){
+  if(campo==='esp'){
+    const antes=R.esp||'';
+    if(c==='int'&&antes.slice(0,4)==='int_'){return;}
+    if(c==='int'&&ultimoInt) c=ultimoInt;
+    if(c.slice(0,4)==='int_') ultimoInt=c;
+    faltaTipo=false; R.esp=c; pintar();
+    const s=$('subInt');
+    if(c==='int'&&s){s.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const p1=s.querySelector('button');if(p1)p1.focus({preventScroll:true});}
+    else{const b=$('pasos').querySelector(`[data-campo="esp"][data-c="${c}"]`);if(b)b.focus({preventScroll:true});}
+    return;
+  }
   R[campo]=c;
   $('pasos').querySelectorAll(`[data-campo="${campo}"]`).forEach(b=>{
     const s=R[campo]===b.dataset.c; b.classList.toggle('sel',s); b.setAttribute('aria-pressed',s);
@@ -408,6 +434,7 @@ function elegir(campo,c){
 function valido(){
   const t=T[lang], p=PASOS[paso];
   if(p.tipo!=='final'&&!R[p.id]) return t.errElige;
+  if(p.id==='esp'&&R.esp==='int'){faltaTipo=true;const s=$('subInt');if(s){s.classList.add('falta');s.scrollIntoView({block:'nearest'});const b=s.querySelector('button');if(b)b.focus({preventScroll:true});}return t.errInt;}
   if(p.tipo==='final'&&R.correo){
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(R.correo)){$('correo').classList.add('mal');return t.errCorreo;}
     if(!R.consent) return t.errConsent;
