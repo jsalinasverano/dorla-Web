@@ -5,11 +5,11 @@
 <meta name="robots" content="noindex">
 <title>Enquesta ESMUC · Fotos de graduació</title>
 <meta property="og:title" content="Una foto de graduació a l'altura de la teva música">
+<meta property="og:description" content="Enquesta de menys d'un minut per a estudiants de l'ESMUC · DORLA">
 <meta property="og:url" content="https://dorla.es/esmuc/">
 <meta property="og:image" content="https://dorla.es/img/trailer-poster.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="Enquesta de menys d'un minut per a estudiants de l'ESMUC · DORLA">
 <style>
   :root{
     --navy:#16233f; --oro:#c9a24a; --oro-claro:#e6cd8f; --crema:#f6f0e4; --crema2:#fbf7ef;
@@ -92,7 +92,7 @@
   @media (prefers-reduced-motion:reduce){.op .ico-esp{transition:none}}
   .op.sel .marca-sel{background:var(--oro);border-color:var(--oro)}
   .op.sel .marca-sel::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-  @media (hover:hover){.op:hover,.paq:hover{border-color:#cfbf98}}
+  @media (hover:hover){.op:not(.sel):hover,.paq:not(.sel):hover{border-color:#cfbf98}}
 
   .paq{display:grid;grid-template-columns:56px 1fr auto;gap:6px 14px;align-items:center;text-align:left;width:100%;background:#fff;
        border:2px solid var(--linea);border-radius:18px;padding:18px 16px;cursor:pointer;transition:border-color .12s,background .12s}
@@ -216,8 +216,8 @@ const T={
 ca:{
   otro:'Castellano', otroAria:'Ver en castellano', etiqueta:'Enquesta per a estudiants de l’ESMUC',
   titulo:'Una foto de graduació <em>a l’altura de la teva música</em>',
-  intro:'Estem pensant a venir uns dies a l’ESMUC a fer fotos professionals per a l’orla, també amb el teu instrument, perquè et serveixin per a la teva web, les xarxes o el CV. Abans volem saber si t’interessa.',
-  d1:'4 preguntes', d2:'Menys d’un minut', d3:'Sense registre',
+  intro:'Estem pensant a venir uns dies a l’ESMUC a fer fotos professionals per a l’orla, també amb el teu instrument o el teu grup, perquè et serveixin per a la teva web, les xarxes o el CV. Abans volem saber si t’interessa.',
+  d1:'5 preguntes', d2:'Menys d’un minut', d3:'Sense registre',
   empezar:'Començar', firma:'Una iniciativa de Juan Salinas, fotògraf · <a href="https://dorla.es" target="_blank" rel="noopener">dorla.es</a>',
   seguir:'Següent', enviar:'Enviar', enviando:'Enviant…', atras:'Enrere', de:'de',
   q1:'Què estudies?', q1a:'Tria la teva especialitat.', gInt:'Interpretació', gAlt:'Altres estudis', qInt:'Quin tipus d’interpretació?', errInt:'Tria quin tipus d’interpretació.',
@@ -225,6 +225,7 @@ ca:{
   q2:'Quan acabes els estudis?',
   q3:'Si venim, quina opció triaries?', q3a:'Preus orientatius, només per fer-nos una idea: no és cap oferta.',
   cinta:'Preu de conjunt', separat:'per separat,',
+  qg:'Toques o cantes en algun grup?', qga:'Duet, quartet, banda, combo, cor… Serien fotos a part, per a cartells, xarxes i programes de concert.', qgn:'Quants sou?', errGrup:'Tria quants sou.',
   q4:'Per acabar (opcional)', q4a:'Pots enviar directament sense escriure res.',
   com:'Hi ha res que et faci enrere, o alguna cosa que trobaries a faltar?', comPh:'Ex.: m’agradaria una foto a l’escenari, vaig curt de temps…',
   correo:'El teu correu, per avisar-te quan hi hagi dates', correoPh:'nom@exemple.com',
@@ -236,13 +237,13 @@ ca:{
   graciasT:'Moltes gràcies!', graciasP:'La teva resposta ens ajuda a decidir si venim a l’ESMUC i com ho fem.',
   graciasCorreo:'Si tirem endavant, t’escriurem quan hi hagi dates.', jaResposta:'Ja havies respost l’enquesta.',
   compartir:'Passa-la a la teva promoció', copiado:'Enllaç copiat. Enganxa’l al grup!',
-  shareText:'Enquesta de menys d’un minut per als de l’ESMUC: fotos professionals per a l’orla, també amb el teu instrument.',
+  shareText:'Enquesta de menys d’un minut per als de l’ESMUC: fotos professionals per a l’orla, també amb el teu instrument o el teu grup.',
 },
 es:{
   otro:'Català', otroAria:'Veure en català', etiqueta:'Encuesta para estudiantes de la ESMUC',
   titulo:'Una foto de graduación <em>a la altura de tu música</em>',
-  intro:'Estamos pensando en venir unos días a la ESMUC a hacer fotos profesionales para la orla, también con tu instrumento, y que luego puedas usar en tu web, tus redes o tu CV. Antes queremos saber si te interesa.',
-  d1:'4 preguntas', d2:'Menos de un minuto', d3:'Sin registro',
+  intro:'Estamos pensando en venir unos días a la ESMUC a hacer fotos profesionales para la orla, también con tu instrumento o tu grupo, y que luego puedas usar en tu web, tus redes o tu CV. Antes queremos saber si te interesa.',
+  d1:'5 preguntas', d2:'Menos de un minuto', d3:'Sin registro',
   empezar:'Empezar', firma:'Una iniciativa de Juan Salinas, fotógrafo · <a href="https://dorla.es" target="_blank" rel="noopener">dorla.es</a>',
   seguir:'Siguiente', enviar:'Enviar', enviando:'Enviando…', atras:'Atrás', de:'de',
   q1:'¿Qué estudias?', q1a:'Elige tu especialidad.', gInt:'Interpretación', gAlt:'Otros estudios', qInt:'¿Qué tipo de interpretación?', errInt:'Elige qué tipo de interpretación.',
@@ -250,6 +251,7 @@ es:{
   q2:'¿Cuándo terminas la carrera?',
   q3:'Si venimos, ¿cuál elegirías?', q3a:'Precios orientativos, solo para hacernos una idea: no es una oferta.',
   cinta:'Precio conjunto', separat:'por separado,',
+  qg:'¿Tocas o cantas en algún grupo?', qga:'Dúo, cuarteto, banda, combo, coro… Serían fotos aparte, para carteles, redes y programas de concierto.', qgn:'¿Cuántos sois?', errGrup:'Elige cuántos sois.',
   q4:'Para terminar (opcional)', q4a:'Puedes enviar directamente sin escribir nada.',
   com:'¿Hay algo que te frene, o algo que echarías en falta?', comPh:'Ej.: me gustaría una foto en el escenario, voy justo de tiempo…',
   correo:'Tu correo, para avisarte cuando haya fechas', correoPh:'nombre@ejemplo.com',
@@ -261,7 +263,7 @@ es:{
   graciasT:'¡Muchas gracias!', graciasP:'Tu respuesta nos ayuda a decidir si venimos a la ESMUC y cómo lo hacemos.',
   graciasCorreo:'Si seguimos adelante, te escribiremos cuando haya fechas.', jaResposta:'Ya habías respondido la encuesta.',
   compartir:'Pásala a tu promoción', copiado:'Enlace copiado. ¡Pégalo en el grupo!',
-  shareText:'Encuesta de menos de un minuto para los de la ESMUC: fotos profesionales para la orla, también con tu instrumento.',
+  shareText:'Encuesta de menos de un minuto para los de la ESMUC: fotos profesionales para la orla, también con tu instrumento o tu grupo.',
 }};
 
 // Códigos: es lo que viaja al servidor, que solo acepta estos.
@@ -284,6 +286,15 @@ const OP={
     {c:'aquest',ca:'Aquest curs (2026-27)',es:'Este curso (2026-27)'},
     {c:'vinent',ca:'El curs vinent',es:'El curso que viene'},
     {c:'mes_endavant',ca:'Més endavant',es:'Más adelante'}],
+  grup:[
+    {c:'si_fotos',ca:'Sí, i ens interessarien fotos del grup',es:'Sí, y nos interesarían fotos del grupo'},
+    {c:'si_no',ca:'Sí, però no necessitem fotos',es:'Sí, pero no necesitamos fotos'},
+    {c:'no',ca:'No',es:'No'}],
+  mida:[
+    {c:'m2_3',ca:'2 o 3',es:'2 o 3'},
+    {c:'m4_5',ca:'4 o 5',es:'4 o 5'},
+    {c:'m6_10',ca:'De 6 a 10',es:'De 6 a 10'},
+    {c:'m11',ca:'Més de 10',es:'Más de 10'}],
   paquete:[
     {c:'orla',p:'35 €',ca:'Fotos de l’orla',es:'Fotos de la orla',
      dca:'Sessió de fotos i fotos impreses en paper: la teva foto individual i la de grup, l’orla amb tota la promoció. També les tens en digital.',des:'Sesión de fotos y fotos impresas en papel: tu foto individual y la de grupo, la orla con toda la promoción. También las tienes en digital.'},
@@ -298,12 +309,13 @@ const PASOS=[
   {id:'esp',tipo:'esp',t:'q1',a:'q1a'},
   {id:'acaba',tipo:'uno',t:'q2'},
   {id:'paquete',tipo:'paquete',t:'q3'},
+  {id:'grup',tipo:'grup',t:'qg',a:'qga'},
   {id:'final',tipo:'final',t:'q4',a:'q4a'},
 ];
 
 const params=new URLSearchParams(location.search);
 let lang=(params.get('lang')==='es'||params.has('es'))?'es':'ca';
-const R={esp:null,instrumento:'',acaba:null,paquete:null,comentario:'',correo:'',consent:false};
+const R={esp:null,instrumento:'',acaba:null,paquete:null,grup:null,mida:null,comentario:'',correo:'',consent:false};
 let paso=-1, enviando=false, conCorreo=false;
 const inicio=Date.now();
 const $=id=>document.getElementById(id);
@@ -322,7 +334,7 @@ function textos(){
 
 function tarjeta(campo,o,conMarca,forzar){
   const sel=forzar!==undefined?forzar:R[campo]===o.c;
-  const exp=(campo==='esp'&&o.c==='int')?` aria-expanded="${sel}" aria-controls="subInt"`:'';
+  const exp=(campo==='esp'&&o.c==='int')?` aria-expanded="${sel}" aria-controls="subInt"`:(campo==='grup'&&o.c==='si_fotos')?` aria-expanded="${sel}" aria-controls="subGrup"`:'';
   return `<button type="button" class="op${sel?' sel':''}" data-campo="${campo}" data-c="${o.c}" aria-pressed="${sel}"${exp}>`+
     (campo==='esp'&&ICO_ESP[o.c]?`<span class="ico-esp" aria-hidden="true">${ICO_ESP[o.c]}</span>`:'')+
     (ICO_OP[o.c]?`<span class="ico-op" aria-hidden="true">${ICO_OP[o.c]}</span>`:'')+`<span>${esc(o[lang])}</span>`+(conMarca?`<span class="marca-sel" aria-hidden="true"></span>`:'')+`</button>`;
@@ -344,7 +356,11 @@ const ICO_ESP={
   master:'<svg viewBox="0 0 32 32"><rect x="4" y="4.5" width="24" height="17" rx="1.5"/><path d="M8.5 9.5h15M8.5 13.5h9"/><circle cx="21" cy="21" r="3.5"/><path d="M19 24.2 18 29l3-1.6 3 1.6-1-4.8"/></svg>',
   altres:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle class="rel" cx="11" cy="16" r="1.6"/><circle class="rel" cx="16" cy="16" r="1.6"/><circle class="rel" cx="21" cy="16" r="1.6"/></svg>'
 };
+const PERSONA=(x,y)=>`<circle cx="${x}" cy="${y}" r="3"/><path d="M${x-5} ${y+12}v-2.5a5 5 0 0 1 10 0v2.5"/>`;
 const ICO_OP={
+  si_fotos:'<svg viewBox="0 0 32 32">'+PERSONA(7.5,11)+PERSONA(24.5,11)+PERSONA(16,15)+'</svg>',
+  si_no:'<svg viewBox="0 0 32 32"><circle class="rel" cx="9" cy="23" r="3.2"/><circle class="rel" cx="22.5" cy="20" r="3.2"/><path d="M12 23V8l13.5-3v15"/><path d="M12 12.5l13.5-3"/></svg>',
+  no:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><path d="M9 23 23 9"/></svg>',
   aquest:'<svg viewBox="0 0 32 32"><path d="M3 12.5 16 6.5l13 6-13 6z"/><path d="M9 15.8v5.7c0 1.8 3.1 3.3 7 3.3s7-1.5 7-3.3v-5.7"/><path d="M27.5 13.3v6.2"/></svg>',
   vinent:'<svg viewBox="0 0 32 32">'+CAL+'<path d="M12 20.5h8M17 17.5l3 3-3 3"/></svg>',
   mes_endavant:'<svg viewBox="0 0 32 32"><path d="M9 4h14M9 28h14M10.5 4c0 7 11 7 11 12s-11 5-11 12M21.5 4c0 7-11 7-11 12s11 5 11 12"/><path d="M13 25.5h6"/></svg>'
@@ -387,6 +403,11 @@ function pintar(){
        `<input type="text" id="instrumento" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="${esc(t.instrPh)}" value="${esc(R.instrumento)}">`;
   }else if(p.tipo==='uno'){
     h+=`<div class="opciones" role="group">`+OP[p.id].map(o=>tarjeta(p.id,o,true)).join('')+`</div>`;
+  }else if(p.tipo==='grup'){
+    const quiere=R.grup==='si_fotos', g=OP.grup.map(o=>tarjeta('grup',o,true));
+    const sub=quiere?`<div class="sub-int${mismo&&subGrupAbierto?' quieto':''}${faltaMida?' falta':''}" id="subGrup" role="group" aria-labelledby="tituloGrup"><div class="grupo" id="tituloGrup">${esc(t.qgn)}</div><div class="rejilla">`+OP.mida.map(o=>tarjeta('mida',o)).join('')+`</div></div>`:'';
+    subGrupAbierto=quiere;
+    h+=`<div class="opciones" role="group">`+g[0]+sub+g.slice(1).join('')+`</div>`;
   }else if(p.tipo==='paquete'){
     h+=`<div class="opciones" role="group">`+OP.paquete.map(tarjetaPaq).join('')+`</div>`;
   }else if(p.tipo==='final'){
@@ -409,7 +430,7 @@ function pintar(){
   $('seguir').textContent=paso===PASOS.length-1?t.enviar:t.seguir;
 }
 
-let temporizador=null, ultimoInt=null, faltaTipo=false;
+let temporizador=null, ultimoInt=null, faltaTipo=false, faltaMida=false, subGrupAbierto=false;
 function elegir(campo,c){
   if(campo==='esp'){
     const antes=R.esp||'';
@@ -420,6 +441,12 @@ function elegir(campo,c){
     const s=$('subInt');
     if(c==='int'&&s){s.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const p1=s.querySelector('button');if(p1)p1.focus({preventScroll:true});}
     else{const b=$('pasos').querySelector(`[data-campo="esp"][data-c="${c}"]`);if(b)b.focus({preventScroll:true});}
+    return;
+  }
+  if(campo==='grup'||campo==='mida'){
+    R[campo]=c; faltaMida=false; clearTimeout(temporizador); pintar();
+    const b=$('pasos').querySelector(`[data-campo="${campo}"][data-c="${c}"]`); if(b) b.focus({preventScroll:true});
+    const s=$('subGrup'); if(s&&campo==='grup') s.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     return;
   }
   R[campo]=c;
@@ -435,6 +462,7 @@ function valido(){
   const t=T[lang], p=PASOS[paso];
   if(p.tipo!=='final'&&!R[p.id]) return t.errElige;
   if(p.id==='esp'&&R.esp==='int'){faltaTipo=true;const s=$('subInt');if(s){s.classList.add('falta');s.scrollIntoView({block:'nearest'});const b=s.querySelector('button');if(b)b.focus({preventScroll:true});}return t.errInt;}
+  if(p.id==='grup'&&R.grup==='si_fotos'&&!R.mida){faltaMida=true;const s=$('subGrup');if(s){s.classList.add('falta');s.scrollIntoView({block:'nearest'});const b=s.querySelector('button');if(b)b.focus({preventScroll:true});}return t.errGrup;}
   if(p.tipo==='final'&&R.correo){
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(R.correo)){$('correo').classList.add('mal');return t.errCorreo;}
     if(!R.consent) return t.errConsent;
@@ -448,6 +476,7 @@ function ir(n){
   $('portada').classList.toggle('oculto',n>=0);
   $('preguntas').classList.toggle('oculto',n<0);
   $('pie').classList.toggle('oculto',n<0);
+  faltaTipo=false; faltaMida=false;
   if(n>=0) pintar();
   window.scrollTo(0,0);
 }
@@ -470,6 +499,7 @@ async function enviar(){
   const b=$('seguir'); b.disabled=true; b.textContent=t.enviando; $('atras').disabled=true;
   conCorreo=!!(R.correo&&R.consent);
   const datos={idioma:lang,esp:R.esp,instrumento:R.instrumento.trim().slice(0,60),acaba:R.acaba,paquete:R.paquete,
+    grup:R.grup,mida:R.grup==='si_fotos'?R.mida:'',
     comentario:R.comentario.trim().slice(0,800),
     correo:conCorreo?R.correo.slice(0,120):'',consent:conCorreo,web_alt:$('web_alt').value,seg:Math.round((Date.now()-inicio)/1000)};
   try{
@@ -489,7 +519,7 @@ $('compartir').onclick=async()=>{
   try{await navigator.clipboard.writeText(t.shareText+' '+url);$('copiado').hidden=false;}
   catch(e){location.href='https://wa.me/?text='+encodeURIComponent(t.shareText+' '+url);}
 };
-$('idioma').onclick=()=>{lang=lang==='ca'?'es':'ca'; textos(); if(paso>=0&&$('gracias').classList.contains('oculto')) pintar();};
+$('idioma').onclick=()=>{lang=lang==='ca'?'es':'ca'; textos(); if(paso>=0&&$('gracias').classList.contains('oculto')){pintar();const id=PASOS[paso].id;if(faltaMida&&id==='grup')$('aviso').textContent=T[lang].errGrup;if(faltaTipo&&id==='esp')$('aviso').textContent=T[lang].errInt;}};
 $('empezar').onclick=()=>ir(0);
 $('seguir').onclick=seguir;
 $('atras').onclick=()=>{if(!enviando) ir(paso-1)};
