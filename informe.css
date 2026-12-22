@@ -1,0 +1,73 @@
+/* Informe gratis para el estudio (v13, 22-dic-2026). Sustituye al simulador. */
+#balance.informe{background:var(--marino);color:#E9ECF2;border:0;border-radius:14px;padding:clamp(26px,4vw,60px);margin-top:clamp(50px,6vw,85px);text-align:left}
+#balance.informe h3{color:var(--crema);max-width:15ch}
+.inf-intro{margin-top:16px;max-width:52ch;color:var(--gris-claro);font-size:clamp(17px,1.4vw,19px)}
+.inf-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4.4vw,68px);align-items:center;margin-top:clamp(28px,3.4vw,48px)}
+.inf-pasos{display:flex;gap:7px;margin:0 0 24px;padding:0;list-style:none}
+.inf-pasos li{height:4px;flex:1;border-radius:4px;background:#ffffff24;overflow:hidden}
+.inf-pasos li::before{content:"";display:block;height:100%;background:var(--oro-vivo);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--salida)}
+.inf-pasos li.hecho::before{transform:none}
+.inf-form fieldset{border:0;padding:0;margin:0;min-width:0}
+.inf-form fieldset[hidden],.inf-form [hidden]{display:none!important}
+.inf-form legend{font:500 clamp(27px,2.4vw,36px)/1.12 var(--serif);color:var(--crema);padding:0;margin-bottom:22px;text-wrap:balance}
+.inf-form legend:focus{outline:none}
+.inf-q{margin-bottom:26px}
+.inf-q>label,.inf-q>p{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:16px;color:#DCE1EA}
+.inf-q output{font:600 32px/1 var(--serif);font-variant-numeric:lining-nums;color:var(--oro-vivo);white-space:nowrap}
+.inf-q input[type=range]{width:100%;height:44px;accent-color:var(--oro-vivo);cursor:pointer;margin:0}
+.fichas{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.fichas label{position:relative;cursor:pointer}
+.fichas input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.fichas span{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid #566A8F;font-size:15.5px;color:var(--crema);transition:background-color .18s,color .18s,border-color .18s}
+.fichas label:hover span{border-color:var(--oro-vivo)}
+.fichas input:checked+span{background:var(--oro-vivo);border-color:var(--oro-vivo);color:var(--marino);font-weight:600}
+.fichas input:focus-visible+span{outline:2px solid var(--crema);outline-offset:3px}
+.inf-form .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.inf-form .campo{margin-bottom:18px}
+.inf-bot{display:flex;align-items:center;gap:18px;margin-top:8px;flex-wrap:wrap}
+.inf-atras{background:none;border:0;color:#C9D1DE;font:500 16px/1 var(--sans);padding:14px 4px;cursor:pointer;min-height:44px}
+.inf-atras:hover{color:var(--crema);text-decoration:underline}
+.inf-aviso{color:#F2B2A8;font-size:15px;margin-top:12px}
+.inf-aviso:empty{display:none}
+.inf-form .legal{margin-top:18px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* El informe se escribe solo mientras contesta. */
+.hoja{background:#FDFBF6;color:var(--marino);border-radius:5px;padding:clamp(22px,2.4vw,36px);box-shadow:0 30px 60px -28px #000,0 0 0 1px #e8bd6d40;transform:rotate(1.1deg);position:relative;min-width:0}
+.hoja::after{content:"";position:absolute;inset:9px;border:1px solid #cfa86259;border-radius:3px;pointer-events:none}
+.hoja .sup{display:flex;justify-content:space-between;gap:12px;font:600 11.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--oro-oscuro)}
+.hoja h4{font:500 clamp(25px,2.1vw,32px)/1.12 var(--serif);margin:16px 0 18px;overflow-wrap:anywhere;color:var(--marino)}
+.hoja .grande{border-block:1px solid var(--borde);padding:16px 0}
+.hoja .grande strong{font:600 clamp(50px,5vw,72px)/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.03em;display:block}
+.hoja .grande span{font-size:15.5px;color:var(--gris);display:block;margin-top:8px}
+.hoja ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.4}
+.hoja li{display:grid;grid-template-columns:20px 1fr;gap:9px;align-items:start}
+.hoja li svg{width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--oro-oscuro);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hoja .luego{margin-top:18px;padding-top:14px;border-top:1px dashed #cdb98f}
+.hoja .luego b{font-size:14px;display:block}
+.hoja .luego p{font-size:14.5px;color:var(--gris);margin-top:4px;line-height:1.45}
+.inf-fin h4{font:500 clamp(32px,3vw,44px)/1.08 var(--serif);color:var(--crema);margin:0 0 16px}
+.inf-fin h4:focus{outline:none}
+.inf-fin p{color:#DCE1EA;max-width:44ch}
+.inf-fin p+p{margin-top:12px}
+/* Vídeo */
+.cine{background:var(--marino);padding:clamp(48px,7vw,96px) 0}
+.cine figure{margin:0 auto;max-width:1080px}
+.cine h2{text-align:center;margin-bottom:clamp(24px,3vw,42px)}
+.cine video{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#080e1a;box-shadow:0 0 0 1px #e8bd6d33,0 40px 80px -40px #000}
+.cine figcaption{font-size:14.5px;color:var(--gris-claro);margin-top:14px;text-align:center}
+.lugar{font:500 clamp(30px,3.4vw,46px)/1.08 var(--serif)}
+@media(max-width:900px){.inf-grid{grid-template-columns:1fr}.hoja{transform:none}}
+@media(max-width:560px){#balance.informe{margin-inline:calc(var(--margen)*-1);width:auto;border-radius:0;padding-inline:var(--margen)}.inf-form .dos{grid-template-columns:1fr}.inf-bot .boton{flex:1}}
+@media(prefers-reduced-motion:reduce){.inf-pasos li::before,.fichas span{transition:none}}
+
+/* Ajustes tras la primera prueba */
+#balance .hoja .grande strong{color:var(--marino)}
+#balance .inf-pasos li+li,#balance .hoja li+li{margin-top:0}
+.hoja .tit{font-size:14px;font-weight:600;margin-top:16px}
+.hoja .tit+ul{margin-top:10px}
+
+.tira{display:none}
+.inf-fin h4{scroll-margin-top:110px}
+@media(max-width:900px){.tira{display:flex;align-items:baseline;gap:12px;position:sticky;top:64px;z-index:3;background:#FDFBF6;color:var(--marino);border-radius:6px;padding:10px 16px;margin-bottom:22px;font-size:14.5px;line-height:1.35}
+ .tira strong{font:600 32px/1 var(--serif);font-variant-numeric:lining-nums;white-space:nowrap;color:var(--marino)!important}
+ .tira span{color:var(--gris)}}

@@ -2,1738 +2,1009 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El método DORLA · Más valor para el alumno, menos trabajo para la universidad</title>
-<meta name="description" content="Más valor para el alumno, menos trabajo para la universidad. Un método completo para las orlas universitarias: reserva, sesión, elección con calma, composición en vivo y archivo consultable de todas las promociones.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DORLA · Factura más. Recupera tu tiempo.</title>
+<meta name="description" content="Para fotógrafos de orlas: tú haces las fotos y decides. Nosotros nos ocupamos de las reservas y los cambios de la orla. Ofrece el Pack Pro y copias impresas desde la galería.">
+<link rel="canonical" href="https://dorla.es/">
+<meta name="theme-color" content="#0A1222">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DORLA">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://dorla.es/">
+<meta property="og:title" content="Factura más. Recupera tu tiempo.">
+<meta property="og:description" content="Para fotógrafos de orlas: tú haces las fotos y decides. Nosotros nos ocupamos de las reservas y los cambios de la orla. Ofrece el Pack Pro y copias impresas desde la galería.">
+<meta property="og:image" content="https://dorla.es/img/og-fotografos.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DORLA. Factura más. Recupera tu tiempo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Factura más. Recupera tu tiempo.">
+<meta name="twitter:description" content="Para fotógrafos de orlas: tú haces las fotos y decides. Nosotros nos ocupamos de las reservas y los cambios de la orla. Ofrece el Pack Pro y copias impresas desde la galería.">
+<meta name="twitter:image" content="https://dorla.es/img/og-fotografos.jpg">
+
+
+
+
+<link rel="stylesheet" href="tipografia.css">
 <style>
+/* DORLA para fotógrafos (rama web-fotografos-v2, 12-dic-2026).
+   Marca: la de la aplicación (src/styles.css de dorla-produccion): crema, marino
+   y oro solo para lo excepcional. Cormorant Garamond en titulares e Inter en el
+   resto, servidas desde aquí (sin Google Fonts). */
+
+
+
 :root{
-  --navy:#0f1729;
-  --navy-2:#16233f;
-  --navy-3:#1f2f52;
-  --cream:#f6f1e7;
-  --paper:#fffdf8;
-  --gold:#c9a24a;
-  --gold-2:#e6d3a3;
-  --ink:#1d2436;
-  --muted:#6b7385;
-  --muted-d:#8d94a6;
-  --green:#4f7a5b;
-  --amber:#d99b3c;
-  --red:#b4483d;
-  --grey:#7b8296;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --ease:cubic-bezier(.22,.61,.36,1);
+  --crema:#FCF8F1;
+  --crema-2:#F5EEE2;
+  --papel:#FFFDF8;
+  --marino:#111F37;
+  --marino-2:#1A2B4A;
+  --tinta:#1B2436;
+  --gris:#575E69;
+  --gris-claro:#C2CBDB;
+  --borde:#DED6C9;
+  --oro:#C69D63;
+  --oro-vivo:#E8BD6D;
+  --oro-oscuro:#845922;
+  --serif:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --salida:cubic-bezier(.16,1,.3,1);
+  --ancho:1200px;
+  --margen:clamp(20px,5vw,56px);
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
 body{
-  margin:0;
-  background:var(--navy);
-  color:var(--cream);
-  font-family:var(--sans);
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  margin:0;background:var(--crema);color:var(--tinta);
+  font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
-h1,h2,h3,.serif{font-family:var(--serif);font-weight:400}
-a{color:inherit}
+img,video,svg{display:block;max-width:100%}
+h1,h2,h3{font-variant-numeric:lining-nums;font-family:var(--serif);font-weight:500;color:var(--marino);margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+::selection{background:var(--oro-vivo);color:var(--marino)}
+:focus-visible{outline:2px solid var(--oro-oscuro);outline-offset:3px;border-radius:2px}
+.oscuro :focus-visible{outline-color:var(--oro-vivo)}
 
-/* Grano de papel sobre todo el documento: lo que quita el aire de plantilla. */
-body::after{
-  content:"";
-  position:fixed; inset:0; z-index:9999; pointer-events:none;
-  opacity:.035; mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
+.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 var(--margen)}
+.saltar{position:absolute;left:12px;top:-60px;z-index:200;background:var(--marino);color:var(--crema);padding:10px 16px;border-radius:6px;text-decoration:none}
+.saltar:focus{top:12px}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.eyebrow{
-  font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;
-  color:var(--gold);font-weight:600;
-}
+section{padding:clamp(80px,11vw,140px) 0}
+.oscuro{background:var(--marino);color:#E9ECF2}
+.oscuro h2,.oscuro h3{color:var(--crema)}
+.banda{background:var(--crema-2)}
 
-/* ---------------------------------------------------------------- Navegación */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:22px 34px;
-  transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s;
-  border-bottom:1px solid transparent;
-}
-nav.pegada{
-  background:rgba(15,23,41,.86);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  padding:14px 34px;border-bottom-color:rgba(201,162,74,.18);
-}
-nav .marca{
-  font-family:var(--serif);font-size:19px;letter-spacing:.06em;
-  display:flex;align-items:center;gap:11px;
-}
-/* «El método» acompaña; la palabra que tiene que quedarse es DORLA. */
-nav .marca b{font-weight:600;letter-spacing:.12em}
-nav .marca i{
-  width:9px;height:13px;border-radius:50%;
-  border:1px solid var(--gold);display:inline-block;
-}
-nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
-nav a{
-  text-decoration:none;font-size:10.5px;letter-spacing:.26em;
-  text-transform:uppercase;color:#b9c0d0;transition:color .3s;position:relative;
-}
-nav a::after{
-  content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;
-  background:var(--gold);transition:width .4s var(--ease);
-}
-nav a:hover{color:var(--cream)} nav a:hover::after{width:100%}
-@media(max-width:900px){nav ul{display:none}}
+h2{font-size:clamp(36px,5vw,62px);line-height:1.04}
+.entrada{font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--gris);max-width:58ch;margin-top:22px}
+.oscuro .entrada{color:var(--gris-claro)}
+.pie-foto{font-size:14px;color:var(--gris);margin-top:14px;line-height:1.5}
 
-/* ------------------------------------------------------------------ Portada */
-header.hero{
-  position:relative;min-height:100svh;
-  display:flex;flex-direction:column;justify-content:center;
-  overflow:hidden;
+/* Botones: uno principal por sección; el resto, de texto. */
+.boton{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 28px;border-radius:999px;border:0;
+  font:600 16px/1 var(--sans);letter-spacing:.005em;text-decoration:none;cursor:pointer;
+  background:var(--marino);color:var(--crema);
+  transition:background-color .25s var(--salida),transform .25s var(--salida),box-shadow .25s var(--salida);
 }
-#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* Velo sobre el lienzo: da contraste al texto sin apagar los óvalos.
-   El degradado de la izquierda es el que sostiene la lectura del titular. */
-header.hero::before{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    linear-gradient(100deg,rgba(15,23,41,.92) 0%,rgba(15,23,41,.72) 32%,transparent 68%),
-    radial-gradient(120% 80% at 50% 6%,rgba(201,162,74,.1),transparent 60%),
-    radial-gradient(90% 55% at 50% 100%,rgba(15,23,41,.92),transparent 58%);
+.boton:hover{background:var(--marino-2);box-shadow:0 8px 22px -12px rgba(0,0,0,.4)}
+.boton:active{transform:translateY(1px)}
+.boton svg{width:18px;height:18px;transition:transform .3s var(--salida)}
+.boton:hover svg{transform:translateX(3px)}
+.boton.oro{background:var(--oro-vivo);color:var(--marino)}
+.boton.oro:hover{background:#F0CC88}
+.enlace{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:500;color:var(--marino);text-decoration:none;border-bottom:1px solid var(--borde)}
+.enlace:hover{border-bottom-color:var(--marino)}
+button.enlace{background:none;border-width:0 0 1px;padding:0;font:500 17px/1.6 var(--sans);cursor:pointer}
+
+/* ------------------------------------------------------------ Navegación */
+.cabecera{
+  position:sticky;top:0;z-index:50;
+  background:rgba(252,248,241,.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--borde);transition:background-color .3s ease,border-color .3s ease;
 }
-@media(max-width:860px){
-  header.hero::before{
-    background:
-      linear-gradient(180deg,rgba(15,23,41,.55) 0%,rgba(15,23,41,.86) 45%,rgba(15,23,41,.94) 100%);
+.cabecera .envoltura{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.marca{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;color:var(--marino)}
+.marca .sello{width:34px;height:34px;flex:none}
+.marca span{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.14em}
+.menu{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{position:relative;font-size:15px;color:var(--gris);text-decoration:none;padding:12px 0;display:inline-block;transition:color .2s;white-space:nowrap}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--oro-oscuro);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--salida)}
+.menu a:hover{color:var(--marino)}
+.menu a:is(:target-current,.target-current){color:var(--marino);font-weight:600}
+.menu a:is(:target-current,.target-current)::after{transform:scaleX(1)}
+.cabecera .boton{min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap}
+@media (max-width:960px){.menu{display:none}}
+
+/* Cabecera cuando hay debajo una sección oscura. */
+.cabecera.sobre.oscura{background:rgba(8,14,26,.94);border-bottom-color:rgba(232,189,109,.18)}
+.cabecera.sobre .marca{color:var(--crema)}
+.cabecera.sobre .marca text{fill:var(--oro-vivo)}
+.cabecera.sobre .menu a{color:#C9D1DE}
+.cabecera.sobre .menu a::after{background:var(--oro-vivo)}
+.cabecera.sobre .menu a:hover,.cabecera.sobre .menu a:is(:target-current,.target-current){color:var(--crema)}
+.cabecera.sobre .boton{background:rgba(233,236,242,.12);box-shadow:inset 0 0 0 1px rgba(233,236,242,.4)}
+.cabecera.sobre .boton:hover{background:rgba(233,236,242,.2)}
+.cabecera.sobre :focus-visible{outline-color:var(--oro-vivo)}
+
+/* ----------------------------------------------------------------- Portada */
+
+/* ---- Estilos de la lámina ampliada (dentro de dialog.lupa al abrir «Ver una orla de ejemplo») */
+
+
+
+.lam{position:relative;width:2400px;height:1697px;background:#FDFDFB;color:#1E1E1E;font-family:"Barlow",var(--sans);padding:104px 0 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.l-uni{font:600 86px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.005em;color:#262626;white-space:nowrap}
+.l-uni .gris,.l-tit .gris{color:#8C8C8C}
+.l-uni i,.l-tit i{font-style:normal;font-weight:400;color:#767676;padding:0 .18em}
+.l-prof,.l-al{display:flex;flex-wrap:wrap;justify-content:center;column-gap:34px;width:calc(15 * 138px - 34px)}
+.l-prof{margin-top:58px}
+.l-al{row-gap:34px;margin-top:50px}
+.lam figure{margin:0;width:104px;flex:none}
+.lam figure img{display:block;width:104px;height:139px;object-fit:cover;object-position:50% 12%;background:#F2F2F0}
+.lam figcaption{margin-top:7px;font-size:15.5px;line-height:1.16;color:#2A2A2A;white-space:nowrap}
+.lam figcaption b{display:block;font-weight:500}
+.lam figcaption span{display:block;color:#8A8A8A;font-size:13.5px;margin-top:1px}
+.lam .p figcaption span{white-space:normal;line-height:1.12}
+.l-tit{margin-top:58px}
+.l-tit p{font:600 60px/1.08 "Barlow Condensed","Arial Narrow",sans-serif;color:#262626;white-space:nowrap}
+.l-tit p.gris{font-size:52px;margin-top:4px}
+.l-esc{position:absolute;right:92px;bottom:74px;display:flex;align-items:center;gap:18px;text-align:left}
+.l-esc .escudo{width:128px;height:128px}
+.l-esc p{font:400 44px/1.02 "Barlow",sans-serif;color:#3B3B3B;letter-spacing:-.005em}
+
+/* La escena: tres pantallas de la aplicación, una sobre otra (en Facturas más). */
+.escena{position:relative;width:100%;max-width:540px;margin:32px 0 0;aspect-ratio:560/540}
+.escena .pieza{position:absolute;margin:0}
+.escena .flota{will-change:transform}
+.escena .hoja{left:0;bottom:4%;width:74%;--r:-3deg;z-index:1}
+.escena .hoja .flota{background:var(--papel);padding:10px;border-radius:6px;box-shadow:0 30px 60px -30px rgba(17,31,55,.5),0 0 0 1px rgba(198,157,99,.35);transform:rotate(var(--r))}
+.escena .hoja img{width:100%;height:auto;border-radius:2px}
+.escena .tel{width:39%;z-index:2}
+.escena .tel .flota{background:#0B0E14;padding:6px;border-radius:30px;box-shadow:0 40px 70px -36px rgba(17,31,55,.75),0 0 0 1px rgba(198,157,99,.45);transform:rotate(var(--r))}
+.escena .tel img{width:100%;height:auto;border-radius:24px}
+.escena .tel.atras{right:33%;top:0;--r:-6deg}
+.escena .tel.delante{right:1%;top:9%;width:42%;--r:4deg;z-index:3}
+.escena-marco{margin:28px 0 0;max-width:560px}
+.escena-marco .escena{margin:0}
+.escena-pie{font-size:14px;line-height:1.5;color:var(--gris);margin-top:16px}
+@media (max-width:520px){.escena{max-width:340px}}
+
+/* Las pantallas de la aplicación flotan despacio. */
+@media (prefers-reduced-motion:no-preference){
+  .js .escena .pieza{opacity:0;transform:translateY(32px);transition:opacity .6s var(--salida),transform .7s var(--salida)}
+  .js .escena .hoja{transition-delay:.05s}
+  .js .escena .tel.atras{transition-delay:.15s}
+  .js .escena .tel.delante{transition-delay:.25s}
+  .js .escena.visto .pieza{opacity:1;transform:none}
+  .escena .flota{animation:flota 7s ease-in-out 1.2s infinite}
+  .escena .tel.atras .flota{animation-duration:8s;animation-delay:1.6s}
+  .escena .hoja .flota{animation-duration:9s;animation-delay:1.4s}
+}
+@keyframes aparece{to{opacity:1;transform:none}}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-9px) rotate(var(--r))}}
+
+/* ------------------------------------------------------------ Cómo funciona (espiral de scroll: TÚ -> DORLA -> TÚ) */
+.recorrido{position:relative;margin:clamp(44px,5vw,68px) 0 0;padding-left:clamp(28px,4vw,52px);display:grid;gap:clamp(22px,2.8vw,32px)}
+.recorrido-eje{position:absolute;left:9px;top:14px;bottom:14px;width:2px;background:rgba(198,157,99,.25);border-radius:2px}
+.recorrido-luz{display:block;width:100%;height:100%;background:linear-gradient(180deg,var(--oro-oscuro),var(--oro-vivo));border-radius:2px;transform-origin:top;transform:scaleY(var(--rec,1))}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .recorrido-luz{animation:recorrido-crece linear both;animation-timeline:view();animation-range:entry 20% exit 65%}
   }
 }
-.hero-inner{position:relative;z-index:2;width:100%}
-.hero .eyebrow{margin-bottom:26px;opacity:0;animation:sube 1s .2s var(--ease) forwards}
-h1.titular{
-  font-size:clamp(36px,6.2vw,84px);line-height:1.06;margin:0;
-  letter-spacing:-.015em;
-}
-h1.titular .linea{display:block;overflow:hidden}
-h1.titular .ch{
-  display:inline-block;transform:translateY(105%);
-  animation:letra .9s var(--ease) forwards;
-}
-h1.titular em{font-style:italic;color:var(--gold)}
-@keyframes letra{to{transform:translateY(0)}}
-@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes recorrido-crece{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
 
-.hero .bajada{
-  max-width:53ch;margin:34px 0 0;font-size:17px;color:#c4cad8;
-  opacity:0;animation:sube 1s 1.5s var(--ease) forwards;
+.r-nodo{position:relative}
+.r-nodo::before{
+  content:"";position:absolute;left:calc(clamp(28px,4vw,52px) * -1 + 2px);top:28px;width:16px;height:16px;border-radius:50%;
+  background:var(--papel);border:2.5px solid var(--oro-oscuro);box-shadow:0 0 0 4px var(--crema-2);
 }
-/* Dos párrafos: el del alumno y el de la universidad, uno detrás de otro. */
-.hero .bajada-2{margin-top:16px;animation-delay:1.7s}
-.hero .bajada strong{color:#fff;font-weight:600}
-.hero .acciones{
-  display:flex;flex-wrap:wrap;gap:16px;margin-top:44px;
-  opacity:0;animation:sube 1s 1.75s var(--ease) forwards;
+.r-nodo.dorla::before{background:var(--oro-vivo);border-color:var(--marino);top:36px}
+
+.r-tu{
+  background:var(--papel);border:1px solid rgba(198,157,99,.55);border-radius:10px;
+  padding:clamp(22px,2.8vw,32px) clamp(24px,3.2vw,38px);
+  display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px 36px;align-items:baseline;
+  box-shadow:0 20px 44px -34px rgba(17,31,55,.35);
 }
-.btn{
-  display:inline-flex;align-items:center;gap:11px;
-  padding:16px 30px;border-radius:2px;text-decoration:none;
-  font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
-  transition:all .45s var(--ease);
+.r-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--oro-oscuro)}
+.r-tu h3{font-size:clamp(28px,2.8vw,38px);line-height:1.06;margin-top:6px}
+.r-tu p{font-size:16.5px;line-height:1.55;color:var(--gris);max-width:48ch}
+@media (max-width:760px){.r-tu{grid-template-columns:1fr}}
+
+.r-dorla{
+  background:var(--marino);color:#E9ECF2;border:1px solid rgba(232,189,109,.35);border-radius:12px;
+  padding:clamp(24px,3.2vw,40px);box-shadow:0 34px 70px -40px rgba(10,18,34,.85);
 }
-.btn.oro{background:var(--gold);color:#15203a}
-.btn.oro:hover{background:var(--gold-2);transform:translateY(-2px)}
-.btn.linea{border:1px solid rgba(246,241,231,.28);color:var(--cream)}
-.btn.linea:hover{border-color:var(--gold);color:var(--gold)}
-
-
-
-/* --------------------------------------------------------------- Secciones */
-section{position:relative;padding:130px 0}
-section.claro{background:var(--cream);color:var(--ink)}
-section.papel{background:var(--paper);color:var(--ink)}
-.cabecera{max-width:66ch;margin-bottom:64px}
-.cabecera h2{
-  font-size:clamp(31px,4.3vw,54px);line-height:1.1;margin:18px 0 20px;
-  letter-spacing:-.01em;
+.r-dorla-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(232,189,109,.22)}
+.r-dorla-cab .r-badge{color:var(--oro-vivo)}
+.r-dorla-cab span{font-size:14.5px;color:#C9D1DE}
+.r-lista{list-style:none;margin:0;padding:0;display:grid}
+.r-lista li{
+  display:grid;grid-template-columns:64px minmax(0,260px) minmax(0,1fr);gap:10px 28px;align-items:baseline;
+  padding:22px 0;border-bottom:1px solid rgba(233,236,242,.1);
 }
-.cabecera p{font-size:18px;line-height:1.6;color:#3f4658;margin:0}
-.cabecera p + p{margin-top:16px}
-section:not(.claro):not(.papel) .cabecera p{color:#ccd3e2}
-
-/* Aparición al hacer scroll */
-.rev{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.rev.dentro{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  .rev{opacity:1;transform:none;transition:none}
-  h1.titular .ch{transform:none;animation:none}
-  .hero .eyebrow,.hero .bajada,.hero .acciones{opacity:1;animation:none}
+.r-lista li:last-child{border-bottom:0;padding-bottom:4px}
+.r-num{font-family:var(--serif);font-size:28px;font-weight:500;color:var(--oro-vivo);font-variant-numeric:lining-nums}
+.r-lista h3{font-size:clamp(24px,2.2vw,30px);line-height:1.12;color:var(--crema)}
+.r-lista p{font-size:16px;line-height:1.52;color:#C9D1DE;max-width:46ch}
+@media (max-width:900px){
+  .r-lista li{grid-template-columns:48px 1fr;gap:6px 16px}
+  .r-lista p{grid-column:2}
 }
 
-/* ------------------------------------------------- La orla de las respuestas */
-.orla-datos{background:var(--navy-2)}
-/* Mural de testimonios: cada voz va dentro de un marco de orla, en vez de una
-   retícula de óvalos vacíos, que parecía un tablero de juego. */
-/* Mural de testimonios. Todas las fichas miden lo mismo pase lo que pase con
-   el texto: la atribución se ancla abajo y la caja estira. Antes el marco era
-   ovalado y se deformaba según el largo de cada cita, que es lo que hacía que
-   la rejilla se viera descuadrada. */
-.mural{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:24px;align-items:stretch;
+.orla-accion{margin-top:20px}
+.ver-cerca-orla{
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 0;border:0;background:none;cursor:pointer;
+  font:600 15px/1.3 var(--sans);color:var(--oro-vivo);border-bottom:1px solid rgba(232,189,109,.45);
+  transition:color .2s,border-color .2s;
 }
-@media(max-width:980px){.mural{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:660px){.mural{grid-template-columns:1fr}}
+.ver-cerca-orla:hover{color:var(--crema);border-bottom-color:var(--crema)}
+.ver-cerca-orla svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--salida)}
+.ver-cerca-orla:hover svg{transform:translateX(3px)}
 
-.testimonio{
-  position:relative;display:flex;flex-direction:column;height:100%;
-  margin:0;padding:30px 28px 26px;
-  border:1px solid rgba(246,241,231,.13);
-  border-top:2px solid rgba(201,162,74,.55);
-  background:rgba(255,255,255,.028);
-  opacity:0;transform:translateY(20px);
-  transition:opacity .9s var(--ease),transform .9s var(--ease),
-             border-color .45s,background .45s;
-}
-.testimonio.puesto{opacity:1;transform:none}
-.testimonio:hover{
-  border-top-color:var(--gold);
-  background:rgba(230,211,163,.07);
-}
-.testimonio p{
-  font-family:var(--serif);font-size:19px;line-height:1.55;margin:0;
-  color:var(--cream);
-}
-.testimonio footer{
-  margin-top:22px;padding-top:16px;
-  border-top:1px solid rgba(246,241,231,.1);
-  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--gold);
-}
-/* La atribución siempre al pie, aunque la cita sea corta. */
-.testimonio footer{margin-top:auto}
+/* ------------------------------------------------------------------ Pruebas */
+.caso{display:block;background:var(--marino);color:#E9ECF2;border:1px solid rgba(232,189,109,.28);border-radius:6px;padding:clamp(32px,5vw,64px);margin-top:clamp(48px,6vw,72px)}
+.caso-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding-bottom:24px;border-bottom:1px solid rgba(233,236,242,.12)}
+.logo-unav{height:48px;width:auto;filter:brightness(0) invert(1);opacity:.96}
+.caso-tit{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.1;color:var(--crema);margin-top:22px;font-weight:500}
+.caso-desc{margin-top:14px;font-size:17px;line-height:1.55;color:#D3D9E4;max-width:64ch}
+.caso .donde{max-width:70ch;margin-top:0;font-size:15px;color:var(--gris-claro);line-height:1.5}
+.caso .donde b{color:var(--crema);font-weight:600}
 
-.nota-metodo{
-  margin-top:26px;font-size:12.5px;color:var(--muted-d);max-width:76ch;
-  border-top:1px solid rgba(246,241,231,.1);padding-top:18px;
-}
-
-/* ----------------------------------------------------------- Método DORLA */
-.pilares{background:var(--cream);color:var(--ink)}
-/* Va dentro de .cabecera, que fija 18px a todos sus párrafos: hay que ganarle
-   en especificidad o la palabra sale del tamaño del texto corriente. */
-.cabecera .siglas,.siglas{
-  display:flex;align-items:baseline;gap:4px;margin:0;
-  font-family:var(--serif);font-size:clamp(46px,9vw,120px);line-height:1;
-  letter-spacing:.02em;
-}
-.siglas span{
-  color:var(--navy-2);transition:color .45s var(--ease),transform .45s var(--ease);
-  cursor:default;
-}
-.siglas span.viva{color:var(--gold);transform:translateY(-6px)}
-/* La D se desdobla en «Digital» sin salirse de la palabra: la inicial mantiene
-   el tamaño de ORLA y el resto va pequeño, así se lee D(igital)ORLA de un golpe. */
-.siglas .dig{color:var(--gold);margin-right:.06em}
-.siglas .dig i{
-  font-style:normal;font-size:.34em;letter-spacing:.01em;
-  vertical-align:baseline;
-}
-
-/* La cabecera de esta sección se parte en dos: el texto a la izquierda y el
-   trailer a la derecha. Las siglas bajan de tamaño porque ya no disponen del
-   ancho completo (a 9vw se salían de su columna). */
-.pilares .cabecera{
-  max-width:none;display:grid;gap:clamp(28px,3.4vw,52px);align-items:center;
-  grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);
-  margin-bottom:0;  /* esta sección ya no lleva nada debajo de la cabecera */
-}
-.pilares .cabecera .texto{max-width:44ch}
-.pilares .cabecera .siglas{font-size:clamp(38px,4.6vw,68px)}
-.pilares .cabecera h2{font-size:clamp(27px,2.9vw,38px)}
-.pilares .cabecera .texto p:not(.siglas){font-size:16.5px}
-
-.trailer{margin:0;position:relative;border:1px solid rgba(201,162,74,.4);border-radius:4px;
-         padding:10px;background:rgba(201,162,74,.06)}
-/* Doble filete, el mismo recurso que la lámina impresa */
-.trailer::before{content:"";position:absolute;inset:4px;border:1px solid rgba(201,162,74,.2);
-                 border-radius:3px;pointer-events:none;z-index:2}
-.trailer video{display:block;width:100%;height:auto;border-radius:3px;background:#000;cursor:pointer}
-/* Capa que cubre el vídeo hasta que arranca: pulsar en cualquier punto lo
-   reproduce. Los controles nativos no invitan a pulsar en el centro. */
-.trailer .lienzo{position:relative;line-height:0}
-.trailer .play{
-  position:absolute;inset:0;display:grid;place-items:center;z-index:3;
-  border:0;padding:0;background:transparent;cursor:pointer;border-radius:3px;
-}
-.trailer .play::after{
-  content:"";position:absolute;inset:0;border-radius:3px;
-  background:linear-gradient(180deg,rgba(15,23,41,.10),rgba(15,23,41,.34));
-  transition:background .4s var(--ease);
-}
-.trailer .play:hover::after{background:linear-gradient(180deg,rgba(15,23,41,.04),rgba(15,23,41,.24))}
-.trailer .play span{
-  position:relative;z-index:2;width:88px;height:88px;border-radius:50%;
-  background:rgba(15,23,41,.62);border:1px solid rgba(230,211,163,.65);
-  display:grid;place-items:center;
-  transition:transform .4s var(--ease),background .4s var(--ease);
-}
-.trailer .play:hover span{transform:scale(1.07);background:rgba(15,23,41,.76)}
-.trailer .play svg{width:30px;height:30px;fill:var(--gold-2);margin-left:4px}
-.trailer.sonando .play{display:none}
-@media(max-width:520px){.trailer .play span{width:64px;height:64px}.trailer .play svg{width:22px;height:22px}}
-.trailer figcaption{margin-top:12px;font-family:var(--serif);font-size:13px;
-                    letter-spacing:.16em;text-transform:uppercase;color:#9a8f78;text-align:center}
-@media(max-width:860px){
-  .pilares .cabecera{grid-template-columns:1fr}
-  .pilares .cabecera .texto{max-width:66ch}
-}
-
-.lista-pilares{border-top:1px solid #ddd3c2}
-.pilar{
-  border-bottom:1px solid #ddd3c2;padding:34px 0;
-  display:grid;grid-template-columns:88px 1.15fr 1fr;gap:36px;align-items:start;
-  transition:background .5s var(--ease);
-}
-/* Son filas anchas: un desplazamiento de 30px aquí se ve como un salto.
-   Entran casi en el sitio, solo con el desvanecido. */
-.pilar.rev{transform:translateY(12px);transition-duration:.75s}
-.pilar.rev.dentro{transform:none}
-.pilar:hover{background:rgba(201,162,74,.06)}
-.pilar .num{
-  font-family:var(--serif);font-size:52px;line-height:.85;color:var(--gold);
-  transition:transform .45s var(--ease);
-}
-.pilar:hover .num{transform:translateX(5px)}
-.pilar h3{font-size:26px;margin:0;line-height:1.2;color:var(--navy-2)}
-.pilar h3 small{
-  display:block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;
-  text-transform:uppercase;color:#7d7159;margin-bottom:7px;font-weight:600;
-}
-.pilar .det{margin:0;font-size:17.5px;line-height:1.62;color:#3f4658}
-.pilar .contra{
-  display:block;margin-top:14px;font-size:14px;color:#7a6a44;
-  border-left:2px solid var(--gold);padding-left:14px;font-style:italic;
-}
-@media(max-width:860px){
-  .pilar{grid-template-columns:56px 1fr;gap:18px}
-  .pilar .det{grid-column:2}
-}
-
-/* ------------------------------------------------ Pruebas: el mismo alumno */
-.pruebas{background:var(--paper);color:var(--ink)}
-.pruebas .par{
-  display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:56px;
-  align-items:center;
-}
-@media(max-width:900px){.pruebas .par{grid-template-columns:1fr;gap:32px}}
-
-/* Comparador: la imagen de encima se recorta con el tirador. */
-.comparador{
-  position:relative;overflow:hidden;user-select:none;touch-action:pan-y;
-  border:1px solid #e2d9c8;cursor:ew-resize;--corte:50%;
-}
-.comparador img{display:block;width:100%;height:auto;pointer-events:none}
-.comparador .encima{
-  position:absolute;inset:0;
-  clip-path:inset(0 calc(100% - var(--corte)) 0 0);
-}
-.comparador .barra{
-  position:absolute;top:0;bottom:0;left:var(--corte);width:1px;
-  background:var(--gold);pointer-events:none;
-}
-.comparador .barra::after{
-  content:"";position:absolute;top:50%;left:50%;
-  width:36px;height:36px;transform:translate(-50%,-50%);
-  border:1px solid var(--gold);border-radius:50%;
-  background:rgba(255,253,248,.92);
-  box-shadow:0 4px 14px rgba(0,0,0,.2);
-}
-.comparador .rot{
-  position:absolute;bottom:12px;z-index:2;
-  font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
-  padding:5px 11px;background:rgba(15,23,41,.7);color:var(--cream);
-}
+/* Comparador: un control de rango de verdad, accesible con teclado. */
+.comparador{position:relative;aspect-ratio:620/775;max-width:460px;width:100%;margin:0 auto;overflow:hidden;border-radius:2px;--pos:50%;touch-action:pan-y;background:#eee;user-select:none;-webkit-user-select:none}
+.comparador *,.comparador input{user-select:none;-webkit-user-select:none}
+.comparador img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.comparador .despues{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.comparador .linea{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--papel);box-shadow:0 0 0 1px rgba(17,31,55,.12);pointer-events:none}
+.comparador .tirador{position:absolute;top:50%;left:var(--pos);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--papel);box-shadow:0 6px 18px -6px rgba(17,31,55,.5);display:grid;place-items:center;pointer-events:none}
+.comparador .tirador svg{width:22px;height:22px;stroke:var(--marino)}
+.comparador input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.comparador:has(input:focus-visible) .tirador{outline:2px solid var(--oro-oscuro);outline-offset:3px}
+.comparador .rot{position:absolute;bottom:12px;font-size:12.5px;font-weight:600;color:var(--marino);background:rgba(255,253,248,.92);padding:6px 10px;border-radius:999px;pointer-events:none}
 .comparador .rot.izq{left:12px}
 .comparador .rot.der{right:12px}
 
-.tira-retratos{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px;
-}
-/* La tira cierra la sección sin pie de foto: sin él sobraba aire hasta la
-   siguiente, así que aquí abajo el respiro es menor que los 130px de norma. */
-.pruebas{padding-bottom:80px}
-@media(max-width:900px){.tira-retratos{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:620px){.tira-retratos{grid-template-columns:repeat(2,1fr)}}
-.tira-retratos img{
-  display:block;width:100%;height:auto;border:1px solid #e2d9c8;
-  transition:transform .5s var(--ease);
-}
-.tira-retratos img{cursor:zoom-in}
-.tira-retratos img:hover{transform:translateY(-4px)}
-
-/* Lupa: cualquier foto de la web se abre a tamaño completo. */
-#lupa{
-  position:fixed;inset:0;z-index:200;display:none;
-  background:rgba(9,14,26,.94);
-  align-items:center;justify-content:center;
-}
-#lupa.abierta{display:flex}
-#lupa img{
-  max-width:min(94vw,900px);max-height:88vh;
-  object-fit:contain;box-shadow:0 30px 90px rgba(0,0,0,.55);
-}
-#lupa .cerrar{
-  position:absolute;top:22px;right:26px;
-  width:44px;height:44px;border-radius:50%;
-  border:1px solid rgba(246,241,231,.3);background:none;color:var(--cream);
-  font-size:22px;line-height:1;cursor:pointer;transition:all .3s var(--ease);
-}
-#lupa .cerrar:hover{border-color:var(--gold);color:var(--gold)}
-#lupa .flecha{
-  position:absolute;top:50%;transform:translateY(-50%);
-  width:52px;height:52px;border-radius:50%;
-  border:1px solid rgba(246,241,231,.22);background:rgba(0,0,0,.35);
-  color:var(--cream);font-size:24px;line-height:1;cursor:pointer;
-  transition:all .3s var(--ease);
-}
-#lupa .flecha:hover{border-color:var(--gold);color:var(--gold)}
-#lupa .flecha.izq{left:24px}
-#lupa .flecha.der{right:24px}
-#lupa .pie{
-  position:absolute;bottom:26px;left:0;right:0;text-align:center;
-  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9aa3b6;
-}
-@media(max-width:620px){
-  #lupa .flecha{width:42px;height:42px}
-  #lupa .flecha.izq{left:8px} #lupa .flecha.der{right:8px}
-}
-.pie-foto{margin-top:16px;font-size:13px;color:var(--muted);font-style:italic}
-
-/* ------------------------------------------ El archivo: buscador que se usa solo */
-.archivo{background:var(--navy-2);overflow:hidden}
-.archivo .rejilla{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
-@media(max-width:980px){.archivo .rejilla{grid-template-columns:1fr;gap:38px}}
-
-/* Ventana: da a entender que es la aplicación sin decirlo. */
-.ventana{
-  border:1px solid rgba(246,241,231,.14);
-  background:linear-gradient(180deg,rgba(255,253,248,.98),rgba(246,241,231,.96));
-  box-shadow:0 40px 90px -30px rgba(0,0,0,.6);
-  overflow:hidden;color:var(--ink);
-}
-.ventana .barra{
-  display:flex;align-items:center;gap:7px;
-  padding:11px 14px;border-bottom:1px solid #e6ddcc;background:#f2ece1;
-}
-.ventana .barra i{width:9px;height:9px;border-radius:50%;background:#d6cbb6;display:block}
-.ventana .barra span{
-  margin-left:10px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  color:#9c907a;
-}
-.ventana .cuerpo{padding:26px 24px 24px}
-
-.buscador{
-  display:flex;align-items:center;gap:12px;
-  border:1px solid var(--gold);background:#fff;
-  padding:14px 18px;border-radius:2px;
-}
-.buscador svg{width:17px;height:17px;stroke:#9c907a;fill:none;stroke-width:1.8;flex:0 0 auto}
-.buscador .tecleado{
-  font-size:16px;color:var(--ink);min-height:22px;white-space:nowrap;
-  overflow:hidden;
-}
-.buscador .tecleado.vacio{color:#a79c88}
-.cursor{
-  display:inline-block;width:1px;height:17px;background:var(--navy-2);
-  vertical-align:-3px;margin-left:1px;animation:parpadeo 1s steps(2) infinite;
-}
-@keyframes parpadeo{50%{opacity:0}}
-
-.contador{
-  margin:14px 0 18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
-  color:#9c907a;
-}
-.contador b{color:var(--navy-2);font-weight:600}
-
-.fichas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media(max-width:520px){.fichas{grid-template-columns:repeat(3,1fr)}}
-.ficha{
-  border:1px solid #e6ddcc;background:#fff;overflow:hidden;
-  transition:opacity .45s var(--ease),transform .45s var(--ease),
-             border-color .45s,box-shadow .45s;
-}
-.ficha .foto{
-  display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#efe8db;
-}
-.ficha .nom{
-  padding:7px 8px 9px;font-size:9.5px;line-height:1.25;color:#5c5344;
-  border-top:1px solid #f0e9dc;
-}
-.ficha.fuera{opacity:.12;transform:scale(.94)}
-.ficha.elegida{
-  border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.22);
-  transform:translateY(-4px);
+.retratos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:28px;max-width:740px}
+.retratos img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:#e9e3d8;box-shadow:0 16px 32px -24px rgba(17,31,55,.45)}
+@media (max-width:640px){
+  .retratos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
 
-/* Detalle que aparece cuando queda una sola persona */
-.detalle{
-  display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;
-  margin-top:20px;padding:16px;border:1px solid var(--gold);
-  background:rgba(201,162,74,.07);
-  opacity:0;transform:translateY(10px);
-  transition:opacity .6s var(--ease),transform .6s var(--ease);
-}
-.detalle.visible{opacity:1;transform:none}
-.detalle img{width:96px;aspect-ratio:3/4;object-fit:cover;display:block;background:#efe8db}
-.detalle .quien{font-family:var(--serif);font-size:22px;color:var(--navy-2);line-height:1.15}
-.detalle .datos{font-size:12.5px;color:#6b6152;margin-top:6px}
-.detalle .datos b{color:var(--navy-2);font-weight:600}
+dialog.lupa{border:0;padding:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;background:#0B1424;color:var(--crema);overflow:hidden}
+dialog.lupa[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog.lupa::backdrop{background:rgba(11,20,36,.9)}
+.lupa .barra{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--margen);background:#0B1424;border-bottom:1px solid rgba(233,236,242,.12)}
+.lupa .barra p{font-size:14px;color:var(--gris-claro)}
+.lupa .cerrar{flex:none;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(233,236,242,.35);background:transparent;color:var(--crema);font:600 15px/1 var(--sans);cursor:pointer}
+.lupa .cerrar:hover{border-color:var(--crema)}
+.lupa .lienzo{min-height:0;overflow:auto;padding:16px var(--margen) 40px;overscroll-behavior:contain}
+.lupa .lam.grande{margin:0 auto;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
 
-/* ---------------------------------------------------------- Método (fases) */
-.metodo{background:var(--navy)}
-.fases{display:grid;grid-template-columns:260px 1fr;gap:56px}
-@media(max-width:900px){.fases{grid-template-columns:1fr;gap:30px}}
-.indice{position:sticky;top:120px;align-self:start}
-.indice button{
-  display:block;width:100%;text-align:left;background:none;border:0;
-  border-left:1px solid rgba(246,241,231,.15);
-  padding:13px 0 13px 20px;color:#8d94a6;cursor:pointer;
-  font-family:var(--sans);font-size:13px;letter-spacing:.04em;
-  transition:all .4s var(--ease);
+/* --------------------------------------------------------------- Contacto */
+.contacto .envoltura{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.contacto h2{font-size:clamp(38px,5vw,64px)}
+.contacto .alt{margin-top:24px;font-size:15.5px;color:var(--gris-claro)}
+.contacto .alt a{color:var(--crema);display:inline-block;padding:12px 0}
+form.llamada{background:var(--marino-2);border-radius:10px;padding:clamp(24px,3.4vw,40px);display:grid;gap:20px}
+.campo label{display:block;font-size:15px;font-weight:500;color:var(--crema);margin-bottom:8px}
+.campo input{
+  width:100%;min-height:52px;padding:0 16px;border-radius:8px;border:1px solid #3A4C6E;background:#0F1A2F;
+  color:var(--crema);font:400 17px/1.2 var(--sans);transition:border-color .2s,box-shadow .2s;
 }
-.indice button:hover{color:var(--cream)}
-.indice button.activa{
-  border-left-color:var(--gold);color:var(--gold);
-  padding-left:26px;font-weight:600;
-}
-.panel{display:none}
-.panel.activo{display:block;animation:entra .7s var(--ease)}
-@keyframes entra{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
-.panel .marca-fase{
-  font-family:var(--serif);font-size:64px;color:rgba(201,162,74,.24);line-height:1;
-}
-.panel h3{font-size:33px;margin:10px 0 18px}
-.panel p{font-size:16px;color:#b6bdcd;max-width:60ch;margin:0 0 20px}
-/* Sobre fondo oscuro, engordar la letra casi no se ve: lo que destaca es
-   subir el brillo. La negrita aquí es blanco puro contra el gris del texto. */
-.panel strong,.panel li strong{color:#fff;font-weight:600}
-.panel ul{margin:0;padding:0;list-style:none;max-width:60ch}
-.panel li{
-  padding:13px 0 13px 26px;border-top:1px solid rgba(246,241,231,.1);
-  font-size:14.5px;color:#c4cad8;position:relative;
-}
-.panel li::before{
-  content:"";position:absolute;left:0;top:20px;
-  width:7px;height:9px;border-radius:50%/42%;border:1px solid var(--gold);
-}
-.sello{
-  display:inline-block;margin-top:24px;padding:9px 16px;
-  border:1px solid rgba(201,162,74,.42);color:var(--gold);
-  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
-}
+.campo input::placeholder{color:#8994A8}
+.campo .opc{font-weight:400;color:#AEB8CA}
+.campo input:hover{border-color:#566A8F}
+.campo input:focus{outline:2px solid var(--oro-vivo);outline-offset:1px;border-color:var(--oro-vivo)}
+.campo input[aria-invalid="true"]{border-color:#E58C7E}
+.campo .error{display:none;font-size:14px;color:#F2B2A8;margin-top:6px}
+.campo input[aria-invalid="true"] + .error{display:block}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form.llamada .boton{width:100%;margin-top:4px}
+form.llamada .boton[disabled]{opacity:.7;cursor:progress}
+.legal{font-size:13.5px;color:#AEB8CA;line-height:1.5}
+.legal a{color:var(--crema)}
+.estado{font-size:15.5px;border-radius:8px;padding:14px 16px;display:none}
+.estado.bien{display:block;background:rgba(232,189,109,.14);color:var(--crema)}
+.estado.mal{display:block;background:rgba(229,140,126,.14);color:#F6D0C9}
+@media (max-width:900px){.contacto .envoltura{grid-template-columns:1fr}}
+@media (max-width:520px){.dos{grid-template-columns:1fr}}
 
-/* -------------------------------------------------- Metodología ≠ proveedor */
-.frente{background:var(--paper);color:var(--ink)}
-.balanza{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #e2d9c8}
-@media(max-width:860px){.balanza{grid-template-columns:1fr}}
-/* El peso visual va en la columna del método DORLA: es la que tiene que quedarse. */
-.col-b{padding:38px 34px}
-.col-b:first-child{border-right:1px solid #e2d9c8;opacity:.72}
-.col-b:last-child{
-  background:linear-gradient(180deg,rgba(201,162,74,.1),rgba(201,162,74,.03));
-  box-shadow:inset 0 3px 0 var(--gold);
-}
-/* Sin etiqueta debajo, el nombre de cada modelo es lo único que encabeza la
-   columna: tiene que leerse de lejos y decir por sí solo de quién habla. */
-.col-b h3{font-size:30px;margin:0 0 24px;color:var(--navy-2);letter-spacing:-.015em}
-.col-b:last-child h3{font-size:36px;color:var(--navy)}
-.col-b ul{list-style:none;margin:0;padding:0}
-.col-b li{
-  padding:15px 0;border-top:1px solid #e6ddcc;font-size:14.5px;
-  display:flex;gap:13px;align-items:flex-start;
-}
-.col-b li span.ic{
-  flex:0 0 auto;width:17px;height:17px;border-radius:50%;
-  display:grid;place-items:center;font-size:10px;margin-top:3px;font-weight:700;
-}
-.col-b:first-child li span.ic{background:#e2d2cf;color:var(--red)}
-.col-b:last-child li span.ic{background:rgba(201,162,74,.2);color:#96762c}
-.remate{
-  margin-top:44px;padding:34px;background:var(--navy);color:var(--cream);
-  font-family:var(--serif);font-size:clamp(20px,2.5vw,29px);line-height:1.35;
-}
-.remate b{color:var(--gold);font-weight:400;font-style:italic}
+footer.pie{background:var(--marino);border-top:1px solid rgba(233,236,242,.1);color:var(--gris-claro);font-size:14px;padding:16px 0 calc(28px + env(safe-area-inset-bottom))}
+footer.pie .envoltura{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px}
+footer.pie a{color:var(--gris-claro);display:inline-block;padding:12px 0}
+footer.pie a:hover{color:var(--crema)}
 
-/* --------------------------------------------------- La lámina que se compone */
-.viva{background:var(--navy-2);overflow:hidden}
-.viva .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-@media(max-width:900px){.viva .rejilla{grid-template-columns:1fr;gap:40px}}
-.mini-orla{
-  border:1px solid rgba(201,162,74,.32);padding:26px 22px;
-  background:linear-gradient(165deg,rgba(31,47,82,.6),rgba(15,23,41,.55));
-  position:relative;
+/* ---------- Ronda visual: negritas para leer en diagonal e iconos */
+strong{font-weight:600;color:var(--marino)}
+.oscuro strong,.caso strong,.r-dorla strong{color:var(--crema)}
+.boton svg,.iconos svg,.icono{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.iconos{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.iconos li{display:flex;align-items:flex-start;gap:14px;font-size:16.5px;line-height:1.45}
+.iconos svg{flex:none;width:26px;height:26px;color:var(--oro-vivo);margin-top:-1px}
+.iconos.claro svg{color:var(--oro-oscuro)}
+.oscuro .iconos li{color:#D3D9E4}
+
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,.84fr)) minmax(0,1.48fr);gap:clamp(20px,3vw,36px);margin-top:clamp(28px,4vw,40px);padding-top:clamp(24px,3vw,34px);border-top:1px solid rgba(198,157,99,.35)}
+.cifras p{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cifras .n{white-space:normal;text-wrap:balance;font-family:var(--serif);font-variant-numeric:lining-nums;font-size:clamp(30px,3vw,46px);line-height:1.02;color:var(--oro-vivo);font-weight:500;letter-spacing:-.02em}
+.cifras .l{font-size:15.5px;color:#D3D9E4;line-height:1.45;max-width:24ch}
+
+.contacto .iconos{margin-top:28px}
+@media (max-width:960px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}}
+@media (max-width:560px){.cifras{grid-template-columns:1fr;gap:20px}}
+
+/* ---------- Movimiento al bajar. Solo transform y opacidad; con
+   «reducir movimiento» todo aparece quieto y en su sitio. */
+.progreso{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--oro);transform:scaleX(0);transform-origin:left;pointer-events:none}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .progreso{animation:progreso linear both;animation-timeline:scroll(root)}
+  }
 }
-.mini-orla::before{
-  content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,74,.14);
-}
-.mini-orla .tit{text-align:center;font-family:var(--serif);font-size:15px;margin-bottom:2px}
-.mini-orla .sub{
-  text-align:center;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;
-  color:var(--muted-d);margin-bottom:20px;
-}
-.mini-retic{display:grid;grid-template-columns:repeat(8,1fr);gap:9px 7px}
-.hueco{
-  aspect-ratio:3/4;border-radius:50%/42%;
-  border:1px dashed rgba(246,241,231,.16);
-  transition:all .6s var(--ease);
-  position:relative;overflow:hidden;
-}
-/* El hueco vacío es un óvalo punteado; cuando le toca, entra la cara. */
-.hueco img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:0;transform:scale(1.06);
-  transition:opacity .55s var(--ease),transform .55s var(--ease);
-}
-.hueco.puesto{
-  border-style:solid;border-color:rgba(201,162,74,.6);
-  background:rgba(201,162,74,.15);
-}
-.hueco.puesto img{opacity:.9;transform:none}
-.barra-progreso{
-  height:2px;background:rgba(246,241,231,.12);margin-top:22px;overflow:hidden;
-}
-.barra-progreso div{height:100%;width:0;background:var(--gold);transition:width .5s linear}
-.pie-progreso{
-  display:flex;justify-content:space-between;font-size:10px;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--muted-d);margin-top:9px;
+@keyframes progreso{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .js .revela{opacity:0;transform:translateY(20px);transition:opacity .42s var(--salida),transform .48s var(--salida);transition-delay:calc(var(--d,0) * 45ms)}
+  .js .revela.zoom{transform:translateY(22px) scale(.975)}
+  .js .revela.visto{opacity:1;transform:none}
 }
 
-/* ------------------------------------------------------------------ Cierre */
-.cierre{background:var(--navy);text-align:center;padding:150px 0 120px}
-.cierre h2{font-size:clamp(32px,5vw,64px);line-height:1.08;margin:20px 0 26px}
-.cierre p{max-width:56ch;margin:0 auto 44px;color:#b6bdcd;font-size:16.5px}
-/* La página abre y cierra con la misma frase: es lo que tiene que quedar. */
-.cierre p.firma{
-  margin:56px auto 0;font-family:var(--serif);font-style:italic;
-  font-size:clamp(17px,2.2vw,23px);color:var(--gold);letter-spacing:.01em;
-  text-transform:none;max-width:34ch;line-height:1.4;
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
-footer.pie{
-  background:var(--navy);border-top:1px solid rgba(246,241,231,.12);
-  padding:40px 0;
+
+/* Capítulos: Parte 01 (crema) y Parte 02 (marino). Sin overflow:hidden para que position:sticky funcione. */
+.capitulo{padding:clamp(72px,9vw,120px) 0;overflow-x:clip}
+.cap-mas{background:var(--crema);color:var(--tinta)}
+.cap-menos{background:#0D182C}
+.cap-grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.cap-flujo{display:grid;gap:clamp(60px,7vw,92px);min-width:0}
+.bloque{padding-top:clamp(44px,5vw,64px);border-top:1px solid var(--borde);min-width:0;scroll-margin-top:92px}
+.bloque:first-child{padding-top:0;border-top:0}
+.oscuro .bloque{border-top-color:rgba(232,189,109,.22)}
+.b-kicker{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--oro-oscuro);font-variant-numeric:lining-nums}
+.oscuro .b-kicker{color:var(--oro-vivo)}
+.bloque h3{font-size:clamp(30px,3.2vw,42px);line-height:1.05;margin-top:8px}
+.bloque-txt{margin-top:14px;font-size:17.5px;line-height:1.58;color:var(--gris);max-width:48ch}
+.oscuro .bloque-txt{color:#D3D9E4}
+.bloque .ani{margin-top:30px;max-width:560px;justify-self:start}
+.bloque .iconos{margin-top:22px;max-width:46ch}
+
+.edicion-real{margin:30px 0 0;width:100%;max-width:360px}
+.edicion-real .comparador{max-width:none;border-radius:4px;box-shadow:0 0 0 1px rgba(232,189,109,.35),0 40px 80px -44px rgba(0,0,0,.75)}
+.edicion-real figcaption{font-size:14px;line-height:1.5;color:var(--gris-claro);margin-top:14px}
+
+.cap-mas .ani figcaption{color:var(--gris)}
+.cap-mas .a-hoja{box-shadow:0 30px 60px -36px rgba(17,31,55,.42),0 0 0 1px rgba(198,157,99,.45)}
+
+@media (max-width:960px){
+  .cap-grid{grid-template-columns:1fr;gap:40px}
+  .cap-rail{position:static}
+  .cap-indice{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 }
-footer.pie .wrap{
-  display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;
-  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6f7688;
+@media (max-width:540px){
+  .cap-indice{grid-template-columns:1fr}
 }
+
+/* ---------- Animaciones que explican. Hechas con código, en vez de capturas:
+   cada una cuenta una idea en ~1,3 s al entrar en pantalla, una sola vez. El
+   estado normal de cada pieza es el FINAL (así se ve con «reducir movimiento»);
+   las animaciones salen del estado inicial y acaban en él. */
+.ani{margin:0;width:100%;max-width:540px;justify-self:center;container-type:inline-size;position:relative}
+.ani figcaption{font-size:14px;line-height:1.5;color:var(--gris-claro);margin-top:14px}
+.a-hoja{position:relative;background:#FBF8F1;color:var(--marino);border-radius:6px;padding:7cqi 7cqi 6.4cqi;
+  box-shadow:0 40px 80px -44px rgba(0,0,0,.75),0 0 0 1px rgba(198,157,99,.35)}
+.a-hoja::before{content:"";position:absolute;inset:2.2cqi;border:1px solid rgba(198,157,99,.55);border-radius:3px;pointer-events:none}
+.a-rot{font:600 max(12px,2.7cqi)/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--oro-oscuro)}
+.a-tit{font-family:var(--serif);font-weight:500;font-size:max(20px,6.4cqi);line-height:1.1;color:var(--marino);margin-top:1.2cqi}
+.centro{text-align:center}
+.a-ok{flex:none;display:inline-grid;place-items:center;width:max(20px,5.4cqi);height:max(20px,5.4cqi);border-radius:50%;background:var(--oro-vivo);color:var(--marino)}
+.a-ok svg{width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.a-sello{display:flex;align-items:center;gap:2.4cqi;margin-top:5cqi;padding-top:4cqi;border-top:1px solid rgba(198,157,99,.45);font-family:var(--serif);font-weight:600;font-size:max(17px,4.9cqi);color:var(--marino)}
+.a-sello.centro{justify-content:center}
+.pila{display:inline-grid}
+.pila > *{grid-area:1/1}
+
+/* A · Nombres */
+.n-filas{list-style:none;margin:4.5cqi 0 0;padding:0}
+.n-filas li{display:flex;align-items:center;gap:2.6cqi;padding:3.1cqi 0;border-bottom:1px solid rgba(222,214,201,.8)}
+.n-nom{font-family:var(--serif);font-weight:600;font-size:max(18px,5.4cqi);line-height:1.15;position:relative;margin-right:auto}
+.n-mal{opacity:0}
+.n-tacha{position:absolute;left:0;right:0;top:55%;height:1.5px;background:#B4523F;transform-origin:left;opacity:0}
+.n-nota{font-size:max(12px,3cqi);color:var(--gris);white-space:nowrap}
+
+/* C · Maqueta */
+.m-rej{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4cqi 3.4cqi;margin-top:5cqi;padding:0 2cqi}
+.m-al{text-align:center;min-width:0}
+.m-o{position:relative;display:block;aspect-ratio:2/3;overflow:hidden;background:#F1EBDF;box-shadow:0 0 0 1px rgba(198,157,99,.7)}
+.m-ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:max(14px,4.6cqi);color:var(--oro-oscuro)}
+.m-o img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.m-n{display:block;font-family:var(--serif);font-weight:600;font-size:max(12.5px,2.9cqi);line-height:1.2;margin-top:1.4cqi;color:var(--marino)}
+
+/* D · Tienda e ingresos */
+.t-lienzo{position:relative;display:grid;grid-template-columns:64% 1fr;gap:4cqi;align-items:center;padding:2cqi 0}
+.t-movil{background:var(--marino);border-radius:7cqi;padding:2cqi;box-shadow:0 40px 70px -40px rgba(17,31,55,.65),0 0 0 1px rgba(198,157,99,.4);transform:rotate(-2deg)}
+.t-pant{background:#FBF8F1;border-radius:5.2cqi;padding:6cqi 3.4cqi 5cqi;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.t-items li{min-width:0}
+.t-tit{font-family:var(--serif);font-weight:600;font-size:max(17px,5.2cqi);line-height:1.1;color:var(--marino)}
+.t-items{list-style:none;margin:4cqi 0 0;padding:0;display:grid;gap:2.4cqi}
+.t-items li{position:relative;display:flex;align-items:center;gap:2cqi;padding:2.6cqi 2.4cqi;border-radius:3cqi;background:#fff;box-shadow:0 0 0 1px rgba(222,214,201,.9)}
+.t-elige{box-shadow:0 0 0 1.5px var(--oro)!important}
+.t-ico{flex:none;width:max(22px,7cqi);height:max(22px,7cqi);border-radius:50%;display:grid;place-items:center;background:var(--crema-2);color:var(--oro-oscuro)}
+.t-ico svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.t-nom{font-size:max(12px,3.3cqi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;line-height:1.2;color:var(--marino);margin-right:auto;min-width:0}
+.t-pill{flex:none;font-size:max(12px,2.7cqi);font-weight:600;line-height:1;padding:1.6cqi 2.4cqi;border-radius:99px;background:var(--crema-2);color:var(--marino)}
+.t-pill.pila{background:none;padding:0}
+.t-pill.pila > span{padding:1.6cqi 2.4cqi;border-radius:99px;background:var(--crema-2);justify-self:end}
+.t-pill.pila .x-fuera{opacity:0}
+.t-pill.pila > .t-si{background:var(--marino);color:var(--oro-vivo);display:inline-flex;align-items:center;gap:1cqi}
+.t-si svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.t-toque{position:absolute;right:8cqi;top:50%;width:9cqi;height:9cqi;margin-top:-4.5cqi;border-radius:50%;background:rgba(198,157,99,.45);opacity:0;pointer-events:none}
+.t-pagar{margin-top:5cqi;padding:2.8cqi;border-radius:99px;background:var(--oro-vivo);color:var(--marino);text-align:center;font-size:max(12px,3.1cqi);font-weight:600}
+.t-cuenta{background:#FBF8F1;border-radius:4px;padding:5cqi 4.4cqi;box-shadow:0 24px 48px -30px rgba(17,31,55,.5),0 0 0 1px rgba(198,157,99,.5)}
+.t-cifra{font-family:var(--serif);font-weight:600;font-size:max(18px,5.4cqi);line-height:1.1;color:var(--marino);margin-top:1.6cqi}
+.t-barra{display:block;height:max(8px,2.2cqi);border-radius:99px;background:var(--crema-2);margin-top:3.4cqi;overflow:hidden}
+.t-barra i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--oro),var(--oro-vivo));transform-origin:left;transform:scaleX(.78)}
+.t-pie{font-size:max(12px,2.9cqi);line-height:1.4;color:var(--gris);margin-top:3cqi}
+
+@container (max-width:440px){
+  .t-lienzo{grid-template-columns:1fr;gap:6cqi}
+  .t-movil{width:78%;justify-self:center}
+  .t-cuenta{width:78%;justify-self:center}
+}
+/* E · Agenda del día */
+.g-filas{list-style:none;margin:4.4cqi 0 0;padding:0;display:grid;grid-template-columns:1fr}
+.g-filas li{display:flex;align-items:center;gap:3cqi;padding:2.3cqi 0;border-bottom:1px solid rgba(222,214,201,.8);min-height:max(44px,9cqi)}
+.g-h{flex:none;width:max(38px,8cqi);font-variant-numeric:tabular-nums lining-nums;font-size:max(12.5px,2.9cqi);color:var(--gris);font-weight:500}
+.g-c{flex:1;min-width:0}
+.g-libre{font-size:max(12.5px,2.9cqi);color:#62666E;padding:.8cqi 2.4cqi;border:1px dashed rgba(132,89,34,.45);border-radius:99px;justify-self:start;align-self:center}
+.g-c.pila .g-libre{opacity:0}
+.g-nom{display:flex;align-items:center;gap:1.8cqi;font-family:var(--serif);font-weight:600;font-size:max(16px,4cqi);color:var(--marino);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.g-nom i{flex:none;font:600 max(12px,2.3cqi)/1 var(--sans);font-style:normal;width:max(24px,5.6cqi);height:max(24px,5.6cqi);border-radius:50%;display:grid;place-items:center;background:var(--marino);color:var(--oro-vivo);letter-spacing:.02em}
+.g-pag{flex:none;display:inline-flex;align-items:center;gap:1.2cqi;font-size:max(12px,2.6cqi);font-weight:600;color:var(--oro-oscuro);padding:.9cqi 2.2cqi .9cqi 1.4cqi;border-radius:99px;background:rgba(232,189,109,.22)}
+.g-pag svg{width:max(14px,3.4cqi);height:max(14px,3.4cqi);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* F · Panel de la universidad */
+.u-barras{display:grid;gap:3cqi;margin-top:4.4cqi}
+.u-barras p{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3cqi;font-size:max(13px,3.1cqi);color:var(--marino);font-weight:500}
+.u-barra{display:block;height:max(8px,2cqi);border-radius:99px;background:var(--crema-2);overflow:hidden}
+.u-barra i{display:block;height:100%;border-radius:99px;background:var(--marino);transform-origin:left;transform:scaleX(.84)}
+.u-barra.b2 i{background:var(--oro);transform:scaleX(.7)}
+.u-sub{margin-top:5cqi}
+.u-rej{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1.8cqi;margin-top:2.6cqi}
+.u-celda{display:block;aspect-ratio:3/4;overflow:hidden;background:#F1EBDF;box-shadow:0 0 0 1px rgba(17,31,55,.12)}
+.u-celda img,.u-rej .u-falta{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.u-falta,.u-rej .u-falta{aspect-ratio:3/4;background:#F1EBDF;box-shadow:0 0 0 1px rgba(198,157,99,.8)}
+.u-ley{display:flex;align-items:center;gap:1.8cqi;margin-top:3cqi;font-size:max(12px,2.8cqi);color:var(--gris)}
+.u-ley .u-falta{display:inline-block;width:max(10px,2.4cqi);aspect-ratio:2/3}
+
+/* Movimiento: arranca al verse (.en-marcha) y queda quieto al acabar. */
+@media (prefers-reduced-motion:no-preference){
+  .js .ani .x-entra{animation:a-entra .42s var(--salida) var(--t,0s) both}
+  .js .ani .x-pop{animation:a-pop .36s var(--salida) var(--t,0s) both}
+  .js .ani .x-fuera{animation:a-fuera .18s ease var(--t,0s) both}
+  .js .ani .x-encaja{animation:a-encaja .42s var(--salida) var(--t,0s) both}
+  .js .n-tacha{animation:a-tacha .48s var(--salida) .25s both}
+  .js .t-toque{animation:a-toque .5s ease-out .35s both}
+  .js .t-barra i{animation:a-crece .55s var(--salida) .9s both}
+  .js .u-barra i{animation:a-crece2 .85s var(--salida) .15s both}
+  .js .ani:not(.en-marcha) *,.js .ani:not(.en-marcha) *::before,.js .ani:not(.en-marcha) *::after{animation-play-state:paused!important}
+}
+@keyframes a-entra{from{opacity:0;transform:translateY(2.2cqi)}}
+@keyframes a-pop{from{opacity:0;transform:scale(.55)}}
+@keyframes a-fuera{from{opacity:1}}
+@keyframes a-encaja{from{opacity:0;transform:scale(1.18)}}
+@keyframes a-tacha{0%{opacity:1;transform:scaleX(0)}55%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes a-toque{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+@keyframes a-crece{from{transform:scaleX(.36)}}
+@keyframes a-crece2{from{transform:scaleX(.08)}}
+
+.v-lista{list-style:none;margin:4cqi 0 0;padding:0;display:grid;gap:2.6cqi}
+.v-lista li{display:flex;align-items:center;gap:3cqi;padding:3cqi 3.4cqi;border-radius:4cqi;background:#fff;box-shadow:0 0 0 1px rgba(222,214,201,.9),0 10px 20px -16px rgba(17,31,55,.45)}
+.v-ico{flex:none;width:max(30px,8.4cqi);height:max(30px,8.4cqi);border-radius:50%;display:grid;place-items:center;background:var(--marino);color:var(--oro-vivo)}
+.v-ico.oro{background:var(--oro-vivo);color:var(--marino)}
+.v-ico svg{width:54%;height:54%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.v-txt{min-width:0;margin-right:auto;font-size:max(13px,3.2cqi);line-height:1.35;color:var(--gris)}
+.v-txt b{display:block;font-family:var(--serif);font-weight:600;font-size:max(16px,4.4cqi);line-height:1.15;color:var(--marino)}
+.v-cuando{flex:none;align-self:flex-start;font-size:max(12px,2.6cqi);color:var(--gris)}
+.edicion-real .comparador .tirador{top:74%}
+.c-marca{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;border:2px solid var(--oro-vivo);box-shadow:0 0 0 1px rgba(17,31,55,.35);pointer-events:none}
 </style>
+<link rel="stylesheet" href="portada.css">
+
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="estudio.css">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="ejemplos.css">
+<link rel="stylesheet" href="beneficios.css">
+<link rel="stylesheet" href="informe.css">
 </head>
-<body>
+<body class="op-firma">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<nav id="nav">
-  <div class="marca"><i></i> El método <b>DORLA</b></div>
-  <ul>
-    <li><a href="#voz">La voz de 63 orlas</a></li>
-    <li><a href="#pilares">Digital Orla</a></li>
-    <li><a href="#metodo">Paso a paso</a></li>
-    <li><a href="#pruebas">Resultados</a></li>
-    <li><a href="#archivo">El archivo</a></li>
-    <li><a href="#diferencia">La diferencia</a></li>
-    <li><a href="#contacto">Hablemos</a></li>
-  </ul>
-</nav>
+<!-- Iconos propios: un solo trazo de 1,6 y esquinas redondas. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.6 2.6L16 9.5"/></symbol>
+    <symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2"/><path d="M3 10h18M6.5 14.5h3.5"/></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-aviso" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+    <symbol id="i-copias" viewBox="0 0 24 24"><rect x="7.5" y="3.5" width="13" height="15" rx="1"/><path d="M16.5 18.5v2H3.5v-15h4"/><path d="M10.5 14.5l2.5-3 2 2 1.5-1.5 1.5 2.5"/></symbol>
+    <symbol id="i-orlin" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><rect x="6" y="7" width="12" height="10"/><ellipse cx="9.5" cy="11" rx="1.4" ry="1.8"/><ellipse cx="14.5" cy="11" rx="1.4" ry="1.8"/></symbol>
+    <symbol id="i-perfil" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.8 17c.7-1.7 1.8-2.6 3.2-2.6s2.5.9 3.2 2.6M14.5 9.5h3M14.5 13h3"/></symbol>
+    <symbol id="i-movil" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.2"/><path d="M10.5 18h3"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
 
-<!-- ============================================================== PORTADA -->
-<header class="hero">
-  <canvas id="lienzo"></canvas>
-  <div class="hero-inner wrap">
-    <div class="eyebrow">Un método nuevo para las orlas universitarias</div>
-    <h1 class="titular" id="titular">
-      <span class="linea" data-txt="Más valor para el alumno."></span>
-      <span class="linea" data-txt="Menos trabajo para"></span>
-      <span class="linea" data-txt="la" data-em="universidad."></span>
-    </h1>
-    <p class="bajada">
-      El alumno reserva su hora, se fotografía y tiene sus fotos para
-      <strong>elegir con calma desde el móvil</strong>. Con <strong>una edición
-      de su foto y 5 retratos profesionales</strong> para LinkedIn y CV de
-      regalo.
-    </p>
-    <p class="bajada bajada-2">
-      Mientras tanto, la facultad ve el progreso en su panel y aprueba los
-      avances <strong>desde una sola pantalla</strong>. Y ordenamos todo vuestro
-      archivo de orlas para poder buscar a cada persona por su nombre y su foto,
-      <strong>aunque hayan pasado veinte años</strong>.
-    </p>
-    <div class="acciones">
-      <a class="btn oro" href="https://metododorla.lovable.app/" target="_blank" rel="noopener">Probar la demo</a>
-      <a class="btn linea" href="#metodo">Cómo funciona</a>
-    </div>
+<header class="cabecera sobre oscura en-portada" id="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#" aria-label="DORLA, inicio">
+      <span>DORLA</span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul class="menu" id="menuPrincipal">
+        <li><a href="#facturas-mas">Qué ganas</a></li>
+        <li><a href="#video">El vídeo</a></li>
+        <li><a href="#trabajas-menos">Qué delegas</a></li>
+
+        
+        <li><a href="#ejemplos">Caso real</a></li>
+      </ul>
+    </nav>
+    <a class="boton" href="#balance">Tu informe gratis</a>
   </div>
+  <span class="progreso" aria-hidden="true"></span>
 </header>
 
-<!-- ================================================= LA ORLA DE RESPUESTAS -->
-<section class="orla-datos" id="voz">
-  <div class="wrap">
-    <div class="cabecera rev">
-      <div class="eyebrow">63 graduados encuestados</div>
-      <h2>Así lo recuerdan ellos</h2>
-      <p>
-        Antes de construir nada, preguntamos a quienes ya habían pasado por
-        ello. Estas son sus palabras, sin retocar.
-      </p>
-    </div>
+<main id="contenido">
 
-    <div class="mural" id="mural"></div>
-
-    <p class="nota-metodo rev">
-      Cuestionario abierto y anónimo, julio de 2026. Más de 65 personas
-      respondieron. Las citas son textuales.
-    </p>
+<section class="portada oscuro" id="portada" aria-labelledby="titular">
+  <canvas class="luz" aria-hidden="true"></canvas>
+  <div class="promesa">
+    <h1 id="titular"><span>Factura más.</span> <em>Recupera tu tiempo.</em></h1>
+    <p><strong>DORLA</strong>Tu socio en la <span>fotografía de orlas.</span></p>
   </div>
+  <a class="descubrir" href="#facturas-mas">Qué ganas con DORLA
+    <svg viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 1v19M2 13l7 7 7-7"/></svg>
+  </a>
 </section>
 
-<!-- =============================================================== PILARES -->
-<section class="pilares claro" id="pilares">
-  <div class="wrap">
-    <div class="cabecera rev">
-      <div class="texto">
-        <p class="siglas" id="siglas" aria-label="DORLA, de Digital Orla">
-          <span class="dig">D<i>igital</i></span><span>O</span><span>R</span><span>L</span><span>A</span>
-        </p>
-        <h2 style="margin-top:20px">El ritual de siempre, optimizado al detalle</h2>
-        <p>
-          Ponerse la beca, salir en la lámina y colgarla en casa lleva un siglo
-          significando lo mismo, y así se queda. Lo que se pone al día es todo lo
-          que hay alrededor y que hoy sigue funcionando a base de papel, prisas y
-          llamadas.
-        </p>
-      </div>
-
-      <figure class="trailer">
-        <div class="lienzo">
-          <video id="videoTrailer" src="dorla-trailer.mp4" poster="img/trailer-poster.jpg"
-                 controls preload="none" playsinline
-                 aria-label="Vídeo de presentación del método DORLA"></video>
-          <button class="play" type="button" aria-label="Reproducir el vídeo">
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg></span>
-          </button>
-        </div>
-        <figcaption>Un minuto · el método, en vídeo</figcaption>
-      </figure>
-    </div>
-  </div>
+<!-- ================================================ PARTE 01 · FACTURAS MÁS -->
+<section class="cine oscuro" id="video" aria-labelledby="t-video">
+  <div class="envoltura"><figure>
+    <h2 id="t-video">Tú haces las fotos. DORLA, lo demás.</h2>
+    <video controls playsinline preload="none" poster="video/portada.jpg" width="1280" height="720" aria-label="Cómo funciona DORLA para fotógrafos, 75 segundos"><source src="video/dorla-fotografos.mp4" type="video/mp4"></video>
+    <figcaption>75 segundos, con música. El pago al reservar estará disponible próximamente.</figcaption>
+  </figure></div>
 </section>
 
-<section class="metodo" id="metodo">
-  <div class="wrap">
-    <div class="cabecera rev">
-      <div class="eyebrow">DORLA, paso a paso</div>
-      <h2>Seis momentos, ninguno improvisado</h2>
-      <p>
-        La diferencia no está en la cámara. Está en que cada tramo del proceso
-        tiene un responsable, un plazo y una pantalla donde se ve en qué punto va.
-      </p>
-    </div>
-
-    <div class="fases rev">
-      <div class="indice" id="indice">
-        <button class="activa" data-p="0">01 · La cita</button>
-        <button data-p="1">02 · La sesión</button>
-        <button data-p="2">03 · La elección</button>
-        <button data-p="3">04 · El laboratorio</button>
-        <button data-p="4">05 · La lámina</button>
-        <button data-p="5">06 · El después</button>
-      </div>
-
-      <div id="paneles">
-        <div class="panel activo">
-          <div class="marca-fase serif">01</div>
-          <h3 class="serif">La cita</h3>
-          <p>
-            El alumno abre el calendario y <strong>elige el día y la hora
-            exactos</strong> que le vienen bien, entre clases o después del
-            último examen. No se le asigna un turno: lo escoge él.
-          </p>
-          <p>
-            Y no tiene que ir a ningún estudio. Montamos la sesión
-            <strong>dentro de la propia universidad</strong>: habilitamos un aula
-            o una sala y la convertimos en un plató con equipo profesional
-            —iluminación, fondo y cámara— para que baje, se haga la foto y
-            vuelva a lo suyo.
-          </p>
-          <ul>
-            <li><strong>Calendario abierto:</strong> elige día y hora concretos, y los cambia si le surge algo</li>
-            <li><strong>Pago al reservar</strong> la cita</li>
-            <li><strong>Días de sobra para todos:</strong> si se llenan las horas, se abren más</li>
-            <li>Agenda por titulación, con avisos automáticos a quien no ha reservado</li>
-            <li>Altas de última hora resueltas por el fotógrafo en el propio set</li>
-          </ul>
-          <div class="sello">Adiós a «solo nos dejaban pagar en efectivo»</div>
+<section class="capitulo cap-mas" id="facturas-mas" tabindex="-1" aria-labelledby="t-facturas-mas">
+  <div class="envoltura cap-grid">
+    <header class="apertura revela">
+      <h2 id="t-facturas-mas">Factura más.</h2>
+      <p>Además de la orla, puedes vender el Pack Pro de DORLA y copias impresas de las fotos.</p>
+    </header>
+    <div class="cap-flujo">
+      <ol class="camino" id="como" aria-label="Cómo funciona DORLA" data-escalona>
+        <li><svg aria-hidden="true"><use href="#i-reloj"/></svg><h3>El alumno reserva</h3><p>Elige hora desde el móvil y DORLA le recuerda la cita.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-movil"/></svg><h3>Tú haces las fotos</h3><p>El alumno recibe un aviso para ver y descargar su foto de orla desde su galería privada.</p></li>
+        <li><svg aria-hidden="true"><use href="#i-copias"/></svg><h3>El alumno decide</h3><p>En su galería puede añadir el pack digital, pedir más copias en papel o quedarse con la foto incluida.</p></li>
+      </ol>
+      <article id="pack-pro" aria-labelledby="titulo-pack">
+        <h3 id="titulo-pack">El Pack Pro de DORLA</h3>
+        <p class="intro-pack">Todos los alumnos ven y eligen su foto. Quien compra el pack la ve antes y se lleva también retratos para buscar trabajo. <strong>Tú ganas una parte de cada venta.</strong></p>
+        <div class="beneficios">
+          <figure id="pack-elegir" class="revela">
+            <div class="tomas"><img src="img/derecho_m01_2.jpg" alt="Ejemplo de foto elegida para la orla"><span>✓ &nbsp;Tus fotos ya están listas</span></div>
+            <figcaption><b>Sus fotos, antes</b>Las ve en cuanto están listas, justo cuando sus compañeros empiezan a compartirlas.</figcaption>
+          </figure>
+          <figure id="pack-resolucion" class="revela">
+            <div class="descarga"><img loading="lazy" src="img/orla/02.webp" alt="Retrato de graduación"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Descarga</span></div>
+            <figcaption><b>Máxima resolución</b>Descarga la foto elegida a tamaño completo para imprimirla o ampliarla.</figcaption>
+          </figure>
+          <figure id="fm-linkedin" class="revela">
+            <div class="profesional"><img loading="lazy" src="img/retrato-1.webp" alt="Retrato en una oficina"><img loading="lazy" src="img/retrato-3.webp" alt="Retrato en blanco y negro"></div>
+            <figcaption><b>Retratos para el CV y LinkedIn</b>Consigue fotos profesionales a partir de su foto de DORLA sin volver al estudio.</figcaption>
+          </figure>
         </div>
-
-        <div class="panel">
-          <div class="marca-fase serif">02</div>
-          <h3 class="serif">La sesión</h3>
-          <p>
-            Como el trabajo está hecho de antes, el día de la sesión no queda
-            nada que resolver: ya está pagado, ya tiene su hora y nadie se para
-            a mirar fotos diminutas en la pantalla de la cámara. Ese tiempo que
-            se ahorra es el que permite hacerle <strong>cinco fotos en vez de
-            tres</strong>, sin colas eternas detrás. Para el alumno es un rato
-            agradable, no un trámite con prisa.
-          </p>
-          <ul>
-            <li><strong>Conexión instantánea:</strong> la foto le llega al teléfono a los pocos minutos</li>
-            <li><strong>Cinco tomas por alumno</strong>, en vez de las tres de siempre</li>
-            <li>Control de quién ha venido y quién falta, en directo</li>
-            <li>¿No era tu día? <strong>Puedes volver otro día a precio reducido</strong>, cogiendo otra hora libre de la campaña</li>
-          </ul>
-          <div class="sello">33 de 63 pusieron «no poder repetir» entre lo peor de su orla</div>
-        </div>
-
-        <div class="panel">
-          <div class="marca-fase serif">03</div>
-          <h3 class="serif">La elección</h3>
-          <p>
-            Cada alumno elige sus fotos desde su propio móvil, y no en dos
-            minutos: tiene <strong>varias semanas de margen</strong> para verlas
-            con calma, pedir retoques, repetir la sesión si no le convence y
-            confirmar cómo se escriben su nombre y su procedencia. Todo eso llega
-            a la facultad ya resuelto, en vez de convertirse en su problema.
-          </p>
-          <ul>
-            <li><strong>Galería personal privada:</strong> entra con su cuenta de la universidad, sin contraseñas que se pierden</li>
-            <li>Nombre y procedencia <strong>confirmados por el alumno</strong>, aprobados por la facultad</li>
-            <li><strong>Semanas para decidir</strong>, con avisos antes de que se cierre el plazo</li>
-          </ul>
-          <div class="sello">
-            Se lo preguntamos a 63 personas con orla: 42 pusieron «elegir con
-            prisa» entre lo peor de la suya
+      </article>
+      <article class="papel" aria-labelledby="tit-papel">
+        <div class="copias" aria-hidden="true"><img src="img/orla/04.webp" alt=""><img src="img/orla/04.webp" alt=""><img src="img/orla/04.webp" alt=""></div>
+        <div><h3 id="tit-papel">Más copias en papel</h3>
+        <p>¿Una para casa y otra para los abuelos? El alumno puede pedir más impresiones de su foto desde la galería, incluso sin comprar el Pack Pro.</p>
+        <p><b>DORLA recoge los pedidos y te los entrega ordenados.</b> Tú te ahorras los correos y ganas con cada copia.</p></div>
+      </article>
+      <article id="balance" class="informe oscuro" aria-labelledby="tit-balance">
+        <h3 id="tit-balance">Tu campaña de orlas, en números.</h3>
+        <p class="inf-intro">Contesta en un minuto y te mandamos un informe hecho para tu estudio: las horas que puedes recuperar y lo que puedes ganar. Es gratis y te lo quedas, trabajes o no con DORLA.</p>
+        <div class="inf-grid">
+          <div>
+            <div id="inf-cab"><ol class="inf-pasos" aria-hidden="true"><li></li><li></li><li></li><li></li></ol></div>
+            <div class="tira" aria-hidden="true"><strong id="t-n"></strong><span id="t-t"></span></div>
+            <form class="inf-form" id="informe" novalidate>
+              <fieldset><legend tabindex="-1"><span class="solo-lector">Paso 1 de 4. </span>¿Cómo es tu campaña?</legend>
+                <div class="inf-q"><label for="inf-alumnos">Alumnos que fotografías al año <output id="o-alumnos" for="inf-alumnos"></output></label><input id="inf-alumnos" type="range" min="50" max="4000" step="50" value="600"></div>
+                <div class="inf-q"><label for="inf-orlas">Orlas que entregas al año <output id="o-orlas" for="inf-orlas"></output></label><input id="inf-orlas" type="range" min="1" max="100" value="12"></div>
+              </fieldset>
+              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Paso 2 de 4. </span>¿Cuánto te lleva cada orla?</legend>
+                <div class="inf-q"><label for="inf-horas">Correos, listas, retoque y montaje, sin contar la sesión <output id="o-horas" for="inf-horas"></output></label><input id="inf-horas" type="range" min="1" max="30" step="0.5" value="8"></div>
+                <div class="inf-q" role="group" aria-labelledby="q-monta"><p id="q-monta">¿Quién monta la orla?</p><div class="fichas"><label><input type="radio" name="monta" value="yo"><span>La monto yo</span></label><label><input type="radio" name="monta" value="pago"><span>Pago a alguien</span></label><label><input type="radio" name="monta" value="otro"><span>La universidad o la imprenta</span></label></div></div>
+                <div class="campo" id="inf-paga" hidden><label for="inf-coste">¿Cuánto pagas por orla, en euros? <span class="opc">(opcional)</span></label><input id="inf-coste" aria-describedby="inf-aviso" type="number" inputmode="decimal" min="0" max="5000" step="any" placeholder="Por ejemplo, 40"></div>
+              </fieldset>
+              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Paso 3 de 4. </span>¿Qué te gustaría quitarte de encima?</legend>
+                <div class="inf-q" role="group" aria-label="Tareas que te gustaría dejar"><p>Marca todo lo que quieras.</p><div class="fichas"><label><input type="checkbox" name="tareas" value="nombres"><span>Nombres y listas</span></label><label><input type="checkbox" name="tareas" value="citas"><span>Citas y cambios</span></label><label><input type="checkbox" name="tareas" value="correos"><span>Correos y dudas</span></label><label><input type="checkbox" name="tareas" value="retoques"><span>Peticiones de retoque</span></label><label><input type="checkbox" name="tareas" value="maqueta"><span>Montar la orla</span></label><label><input type="checkbox" name="tareas" value="pedidos"><span>Pedidos de copias</span></label></div></div>
+                <div class="inf-q" role="group" aria-labelledby="q-extras"><p id="q-extras">¿Vendes hoy copias o algún extra?</p><div class="fichas"><label><input type="radio" name="extras" value="si"><span>Sí</span></label><label><input type="radio" name="extras" value="poco"><span>Alguna suelta</span></label><label><input type="radio" name="extras" value="no"><span>Todavía no</span></label></div></div>
+              </fieldset>
+              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Paso 4 de 4. </span>¿Dónde te mandamos tu informe?</legend>
+                <div class="dos"><div class="campo"><label for="inf-nombre">Tu nombre</label><input id="inf-nombre" aria-describedby="inf-aviso" type="text" autocomplete="name" maxlength="80"></div>
+                <div class="campo"><label for="inf-estudio">Estudio <span class="opc">(opcional)</span></label><input id="inf-estudio" type="text" autocomplete="organization" maxlength="80"></div></div>
+                <div class="campo"><label for="inf-correo">Correo</label><input id="inf-correo" aria-describedby="inf-aviso" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+                <div class="campo"><label for="inf-telefono">Teléfono <span class="opc">(solo si quieres que te llamemos)</span></label><input id="inf-telefono" aria-describedby="inf-aviso" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></div>
+                <div class="trampa" aria-hidden="true"><label>No rellenar<input id="inf-web" type="text" tabindex="-1" autocomplete="off"></label></div>
+              </fieldset>
+              <p class="inf-aviso" id="inf-aviso" role="alert"></p>
+              <div class="inf-bot"><button class="boton oro" type="submit" id="inf-sig">Siguiente</button><button class="inf-atras" type="button" id="inf-atras" hidden>Atrás</button></div>
+              <p class="legal" id="inf-legal">Responsable: Juan Salinas Verano (DORLA). Usamos tus respuestas para preparar y mandarte el informe, y el teléfono, si lo dejas, para llamarte. No se los damos a nadie. <a href="privacidad/#fotografos">Privacidad</a></p>
+            </form>
+            <div class="inf-fin" id="inf-fin" hidden><h4 id="fin-nombre" tabindex="-1">Gracias.</h4><p>Lo revisamos a mano, así que te llegará en uno o dos días laborables a <strong id="fin-correo"></strong>.</p><p>Si los números dicen que DORLA no te compensa, también te lo diremos.</p></div>
+          </div>
+          <div class="hoja" aria-live="off">
+            <p class="sup"><span>Informe de campaña</span><span>DORLA</span></p>
+            <h4 id="h-quien">Para tu estudio</h4>
+            <div class="grande"><strong id="h-horas"></strong><span id="h-texto"></span></div>
+            <p class="tit" id="h-tit" hidden>Quieres quitarte de encima</p><ul id="h-lista" hidden></ul>
+            <div class="luego"><b>En el correo te contamos</b><p>Qué horas puedes recuperar, qué puedes ganar con los extras y qué cuesta DORLA, sin letra pequeña.</p></div>
           </div>
         </div>
-
-        <div class="panel">
-          <div class="marca-fase serif">04</div>
-          <h3 class="serif">El laboratorio</h3>
-          <p>
-            Un pendiente que molesta, un grano del día antes, un pelo suelto. El
-            alumno marca sobre su propia foto lo que quiere que quitemos y se
-            corrige en Photoshop.
-          </p>
-          <p>
-            De aquí salen también <strong>cinco retratos profesionales
-            incluidos</strong>, listos para LinkedIn y para el currículum. Al
-            terminar la carrera, esa fotografía es lo primero que ve de él la
-            mayoría de las empresas, y es lo que le distingue del resto de
-            recién graduados de España.
-          </p>
-          <ul>
-            <li>Se quita lo que sobra; <strong>nunca se retocan los rasgos</strong> de nadie</li>
-            <li><strong>Un retoque incluido</strong> en el precio, sin letra pequeña</li>
-            <li><strong>Cinco retratos profesionales</strong> para LinkedIn y el currículum, incluidos</li>
-            <li>Revisión a tamaño real antes de que el alumno lo vea</li>
-            <li>La foto corregida se suma a la galería: <strong>la original no se pierde</strong></li>
-          </ul>
-          <div class="sello">Para que un grano no te estropee la foto de tu vida</div>
-        </div>
-
-        <div class="panel">
-          <div class="marca-fase serif">05</div>
-          <h3 class="serif">La lámina</h3>
-          <p>
-            La orla <strong>se compone sola</strong> mientras avanza la campaña.
-            La universidad la ve crecer en pantalla, pudiendo
-            <strong>comprobar que todo está correcto en cualquier
-            momento</strong>.
-          </p>
-          <ul>
-            <li><strong>Maquetación en vivo:</strong> cada foto aprobada ocupa su sitio al instante</li>
-            <li>Se puede <strong>añadir a los profesores</strong> que haga falta desde la propia web, sin rehacer nada</li>
-            <li>Plantilla <strong>aprobada previamente</strong> por la universidad</li>
-            <li>Con opción de añadir copias según las solicite el alumno</li>
-            <li>Las láminas <strong>se entregan a la universidad</strong>, que las reparte en la graduación como hace siempre</li>
-          </ul>
-          <div class="sello">La universidad mantiene el control</div>
-        </div>
-
-        <div class="panel">
-          <div class="marca-fase serif">06</div>
-          <h3 class="serif">El después</h3>
-          <p>
-            Aquí es donde deja de ser un servicio de fotografía. Esto no es una
-            campaña que se cierra en junio y hasta el año que viene: mientras la
-            universidad siga contando con nosotros, tiene acceso al
-            <strong>archivo consultable de todas sus promociones</strong> —quién
-            estaba, en qué año, en qué titulación, con su foto y su nombre bien
-            escrito—, y <strong>cada curso que pasa vale un poco más</strong>.
-          </p>
-          <ul>
-            <li><strong>Buscador por nombre, año y titulación</strong> para el equipo de Alumni</li>
-            <li>Las promociones antiguas <strong>se incorporan desde los PDF</strong> que ya tenéis</li>
-            <li>Material listo para encuentros de graduación, aniversarios y comunicados</li>
-            <li>El alumno se descarga su foto <strong>en alta resolución</strong> durante la campaña, con avisos antes de que se cierre</li>
-          </ul>
-          <div class="sello">Una relación pensada a largo plazo</div>
-        </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ================================================================ MÉTODO -->
-<!-- =============================================== PRUEBAS CON UNA CARA REAL -->
-<section class="pruebas papel" id="pruebas">
-  <div class="wrap">
-    <div class="cabecera rev">
-      <div class="eyebrow">Una sesión, tres resultados</div>
-      <h2>Esto no es una promesa: es lo que sale</h2>
-      <p>
-        Todo lo que hay debajo salió de una misma sesión de orla, y está hecho
-        con el sistema que se describe en esta página.
-      </p>
-    </div>
+<!-- ============================================== PARTE 02 · TRABAJAS MENOS -->
+<section class="capitulo cap-menos oscuro" id="trabajas-menos" tabindex="-1" aria-labelledby="t-trabajas-menos">
+  <div class="envoltura cap-grid">
+    <header class="apertura revela">
+      <h2 id="t-trabajas-menos">Recupera tu tiempo.</h2>
+      <p>Dedica la sesión a fotografiar y deja en manos de DORLA las citas, los avisos y la lista de alumnos.</p>
+    </header>
+    <div class="cap-flujo">
+      <article class="bloque" id="tm-papeleo" tabindex="-1"><div class="explicacion revela">
+        <h3>DORLA gestiona los cambios de la orla</h3>
+        <p class="bloque-txt">Cada alumno revisa su nombre y la facultad valida la lista. <strong>Tú te ahorras el seguimiento por correo.</strong></p>
+      </div>
+      <ul class="cambios" id="cambio" data-escalona>
+        <li><img src="img/orla/03.webp" alt=""><div><b>Corrección de apellido</b>Lucía Martín <strong>Vidal</strong></div></li>
+        <li><img src="img/orla/05.webp" alt=""><div><b>Alta de última hora</b>Hugo Soto se incorpora a la orla.</div></li>
+        <li><img src="img/orla/04.webp" alt=""><div><b>Baja</b>Sara Pérez sale de la lista.</div></li>
+      </ul>
+      </article>
 
-    <div class="par rev">
-      <div class="comparador" id="comparador">
-        <img src="img/retoque-antes.jpg" alt="Foto de orla antes del retoque" width="620" height="775">
-        <div class="encima">
-          <img src="img/retoque-despues.jpg" alt="La misma foto, con el pendiente y el mechón retirados" width="620" height="775">
+      <article class="bloque" id="tm-avisos" tabindex="-1"><div class="explicacion revela">
+        <h3>DORLA avisa a cada alumno</h3>
+        <p class="bloque-txt">Desde la reserva hasta la entrega, <strong>los avisos se envían automáticamente.</strong></p>
         </div>
-        <span class="rot izq">Corregida</span>
-        <span class="rot der">Original</span>
-        <div class="barra"></div>
-      </div>
-
-      <div>
-        <h3 class="serif" style="font-size:clamp(24px,3vw,34px);margin:0 0 16px;color:var(--navy-2)">
-          El alumno marca lo que le sobra
-        </h3>
-        <p style="font-size:17px;line-height:1.6;color:#3f4658;margin:0 0 16px">
-          Un pendiente, un grano del día antes, un pelo suelto. Se señala sobre
-          la propia foto y se corrige en el laboratorio. Los rasgos no se tocan:
-          la cara tiene que seguir siendo la suya.
-        </p>
-        <p style="font-size:17px;line-height:1.6;color:#3f4658;margin:0">
-          Arrastra el tirador para ver el antes y el después.
-        </p>
-        <p class="pie-foto">Dos retoques reales sobre la foto original: el pendiente y el mechón.</p>
-      </div>
-    </div>
-
-    <div class="rev" style="margin-top:66px">
-      <h3 class="serif" style="font-size:clamp(24px,3vw,34px);margin:0 0 12px;color:var(--navy-2)">
-        Y de la misma sesión salen los retratos
-      </h3>
-      <p style="font-size:17px;line-height:1.6;color:#3f4658;margin:0 0 14px;max-width:62ch">
-        Ya está la persona arreglada, iluminada y delante de la cámara. Sin
-        volver a citarla, sale con la foto de la orla y con los retratos que va
-        a usar en LinkedIn los próximos años.
-      </p>
-      <p style="font-size:17px;line-height:1.6;color:#3f4658;margin:0;max-width:62ch">
-        Y esto no es un capricho del fotógrafo. Cuando esa persona termine la
-        carrera y compita con todos los recién graduados de España, lo primero
-        que va a ver de ella la mayoría de las empresas es esa fotografía, antes
-        que su currículum. Salir de la graduación con una imagen profesional
-        decente es, para el alumno, una de las cosas más útiles que se lleva.
-      </p>
-      <p style="font-size:17px;line-height:1.6;color:#3f4658;margin:14px 0 0;max-width:62ch">
-        Ellos lo tienen claro: <strong>el 90 % los quiere</strong>, y hoy no los
-        ofrece nadie en España junto con la orla.
-      </p>
-      <div class="tira-retratos">
-        <img src="img/retrato-1.jpg" data-grande="img/retrato-1-g.jpg" alt="Retrato profesional en oficina" width="440" height="586" loading="lazy">
-        <img src="img/retrato-2.jpg" data-grande="img/retrato-2-g.jpg" alt="Retrato profesional en estudio" width="440" height="586" loading="lazy">
-        <img src="img/retrato-3.jpg" data-grande="img/retrato-3-g.jpg" alt="Retrato profesional en blanco y negro" width="440" height="586" loading="lazy">
-        <img src="img/retrato-4.jpg" data-grande="img/retrato-4-g.jpg" alt="Retrato profesional en el vestíbulo de la facultad" width="440" height="586" loading="lazy">
-        <img src="img/retrato-5.jpg" data-grande="img/retrato-5-g.jpg" alt="Retrato profesional en exterior" width="440" height="586" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================ EL ARCHIVO, EN MARCHA -->
-<section class="archivo" id="archivo">
-  <div class="wrap rejilla">
-    <div class="rev">
-      <div class="eyebrow">Lo que queda después</div>
-      <h2 style="font-family:var(--serif);font-size:clamp(30px,4vw,50px);line-height:1.1;margin:18px 0 22px">
-        Cualquier promoción, en un vistazo
-      </h2>
-      <p style="font-size:18px;line-height:1.6;color:#ccd3e2;max-width:46ch;margin:0 0 22px">
-        Escribes un apellido y aparece la persona con su foto, su titulación y
-        su año.
-      </p>
-
-      <div style="border-left:2px solid var(--gold);padding-left:22px;max-width:46ch">
-        <div class="eyebrow" style="margin-bottom:10px">Empieza con lo que ya tenéis</div>
-        <p style="font-size:16px;line-height:1.6;color:#ccd3e2;margin:0 0 14px">
-          El archivo no arranca con la primera promoción que fotografiemos.
-          Nos basta con los <strong style="color:#fff;font-weight:600">PDF de las
-          orlas antiguas</strong>: de cada lámina recortamos alumno por alumno y
-          asociamos cada cara con su nombre y su promoción. Lo que era una
-          imagen plana pasa a ser una ficha por persona, aunque la foto la
-          hiciera otro fotógrafo hace veinte años.
-        </p>
-        <p style="font-size:16px;line-height:1.6;color:#ccd3e2;margin:0">
-          Eso es lo que hace falta el día que hay que felicitar a un recién
-          graduado, anunciar el premio de un antiguo alumno o ilustrar su
-          fichaje: se busca su apellido y en dos segundos está su foto de orla,
-          suelta y lista para publicar. Sin rebuscar en un montón de orlas
-          olvidadas.
-        </p>
-      </div>
-    </div>
-
-    <div class="rev">
-      <div class="ventana" id="ventanaArchivo">
-        <div class="barra">
-          <i></i><i></i><i></i>
-          <span>Archivo de la universidad</span>
-        </div>
-        <div class="cuerpo">
-          <div class="buscador">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
-            </svg>
-            <div class="tecleado vacio" id="tecleado">Escribe un nombre o apellido…<span class="cursor"></span></div>
+        <figure class="ani ani-avisos" role="img" aria-label="Tres avisos que recibe el alumno: que reserve su foto, su hora del día siguiente y que ya tiene sus fotos">
+          <div class="a-hoja" aria-hidden="true">
+            <p class="a-rot">Avisos de DORLA</p>
+            <ul class="v-lista">
+              <li class="x-entra" style="--t:.15s"><span class="v-ico"><svg><use href="#i-aviso"/></svg></span><span class="v-txt"><b>Reserva tu foto de orla</b>Te quedan 3 días para elegir hora</span><span class="v-cuando">Lunes</span></li>
+              <li class="x-entra" style="--t:.45s"><span class="v-ico"><svg><use href="#i-campana"/></svg></span><span class="v-txt"><b>Mañana, tu foto de orla</b>A las 9:06, en tu facultad</span><span class="v-cuando">Martes</span></li>
+              <li class="x-entra" style="--t:.75s"><span class="v-ico oro"><svg><use href="#i-movil"/></svg></span><span class="v-txt"><b>Ya tienes tus fotos</b>Elige la tuya desde casa</span><span class="v-cuando">Jueves</span></li>
+            </ul>
+            <p class="a-sello x-pop" style="--t:1.05s"><span class="a-ok"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.2 3.2L17 9"/></svg></span>Avisos enviados por DORLA</p>
           </div>
-          <div class="contador"><b id="nRes">119</b> resultados</div>
-          <div class="fichas" id="fichas"></div>
-          <div class="detalle" id="detalle">
-            <img src="" alt="" id="detFoto">
-            <div>
-              <div class="quien" id="detNombre"></div>
-              <div class="datos" id="detDatos"></div>
+        </figure>
+      </article>
+
+      <article class="bloque" id="tm-edicion" tabindex="-1"><div class="explicacion revela">
+        <h3>Las peticiones de retoque, en un solo sitio</h3>
+        <p class="bloque-txt">El alumno marca el detalle en la foto y la petición llega junto a su retrato. Puedes editarla tú o encargársela a DORLA: siempre das el visto bueno.</p>
+        </div>
+        <figure class="edicion-real">
+          <div class="comparador" id="comparador">
+            <img src="img/retoque-antes.webp" alt="Foto de orla original, con un pendiente y un mechón suelto" width="620" height="775" loading="lazy" decoding="async">
+            <img class="despues" src="img/retoque-despues.webp" alt="La misma foto editada, sin esos dos detalles" width="620" height="775" loading="lazy" decoding="async">
+            <span class="linea" aria-hidden="true"></span>
+            <span class="tirador" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+            <span class="c-marca" style="left:24.5%;top:56%" aria-hidden="true"></span>
+            <span class="c-marca" style="left:82%;top:19%" aria-hidden="true"></span>
+            <span class="rot izq" aria-hidden="true">Editada</span>
+            <span class="rot der" aria-hidden="true">Original</span>
+            <label class="solo-lector" for="deslizador">Mover para comparar la foto editada con la original</label>
+            <input id="deslizador" type="range" min="0" max="100" value="50">
+          </div>
+          <figcaption><strong>Arrastra la línea</strong> para ver cómo desaparecen el pendiente y el mechón suelto.</figcaption>
+        </figure>
+      </article>
+
+      <article class="bloque" id="tm-universidad" tabindex="-1"><div class="explicacion revela">
+        <h3>La facultad consulta el avance del trabajo</h3>
+        <p class="bloque-txt">En su panel puede ver quién falta por fotografiar, aprobar nombres y seguir el montaje de la orla.</p>
+        </div>
+        <figure class="ani ani-uni" role="img" aria-label="Ejemplo de Derecho con 48 alumnos fotografiados de 55 y 42 nombres aprobados">
+          <div class="a-hoja" aria-hidden="true">
+            <p class="a-rot">Panel de la facultad</p>
+            <p class="a-tit">Derecho · 55 alumnos</p>
+            <div class="u-barras">
+              <p><span>48 fotos de 55</span><span class="u-barra"><i style="transform:scaleX(.873)"></i></span></p>
+              <p><span>42 nombres aprobados</span><span class="u-barra b2"><i style="transform:scaleX(.764)"></i></span></p>
             </div>
+            <div class="u-rej"><span class="u-celda"><img class="x-encaja" style="--t:0.02s" src="img/orla/a01.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.04s" src="img/orla/a02.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.06s" src="img/orla/a03.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.08s" src="img/orla/a04.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.10s" src="img/orla/a05.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.12s" src="img/orla/a06.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.14s" src="img/orla/a07.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.16s" src="img/orla/a08.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.18s" src="img/orla/a09.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.20s" src="img/orla/a10.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.22s" src="img/orla/a11.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.24s" src="img/orla/a12.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.26s" src="img/orla/a13.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.28s" src="img/orla/a14.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.30s" src="img/orla/a15.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.32s" src="img/orla/a16.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.34s" src="img/orla/a17.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.36s" src="img/orla/a18.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.38s" src="img/orla/a19.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.40s" src="img/orla/a20.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.42s" src="img/orla/a21.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.44s" src="img/orla/a22.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.46s" src="img/orla/a23.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.48s" src="img/orla/a24.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.50s" src="img/orla/a25.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.52s" src="img/orla/a26.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.54s" src="img/orla/a27.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.56s" src="img/orla/a28.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.58s" src="img/orla/a29.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.60s" src="img/orla/a30.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.62s" src="img/orla/a31.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.64s" src="img/orla/a32.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.66s" src="img/orla/a33.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.68s" src="img/orla/a34.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.70s" src="img/orla/a35.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.72s" src="img/orla/a36.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.74s" src="img/orla/a37.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.76s" src="img/orla/a38.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.78s" src="img/orla/a39.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.80s" src="img/orla/a40.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.82s" src="img/orla/a41.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.84s" src="img/orla/a42.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.86s" src="img/orla/a43.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.88s" src="img/orla/a44.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.90s" src="img/orla/a45.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.92s" src="img/orla/a46.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.94s" src="img/orla/a47.webp" loading="lazy" alt=""></span><span class="u-celda"><img class="x-encaja" style="--t:0.96s" src="img/orla/a48.webp" loading="lazy" alt=""></span><span class="u-falta"></span><span class="u-falta"></span><span class="u-falta"></span><span class="u-falta"></span><span class="u-falta"></span><span class="u-falta"></span><span class="u-falta"></span></div>
+            <p class="u-ley"><span class="u-falta"></span>Quedan 7 alumnos por fotografiar</p>
           </div>
-        </div>
-      </div>
-      <p class="pie-foto" style="color:#8d94a6">
-        Datos de demostración: nombres y caras de ejemplo.
-      </p>
+        </figure>
+      </article>
+      <article class="bloque" id="tm-orla" tabindex="-1">
+        <h3>La promoción completa, lista para imprenta</h3>
+        <p class="bloque-txt">Si encargas la maquetación a DORLA, recibes el PDF con todos los nombres y retratos colocados.</p>
+        <figure class="derecho"><div class="marco-orla">
+  <div class="lam" aria-hidden="true">
+    <p class="l-uni">UNIVERSIDAD DE MONTELAR<i>|</i><span class="gris">UNIVERSITY OF MONTELAR</span></p>
+    <div class="l-prof"><figure class="p"><img src="img/orla/p01.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Raquel</b><b>Moreno Delgado</b><span>Rectora</span></figcaption></figure><figure class="p"><img src="img/orla/p02.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Gonzalo</b><b>Ochoa Rojas</b><span>Decano</span></figcaption></figure><figure class="p"><img src="img/orla/p03.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Sofía</b><b>Gaztelu Iriarte</b><span>Vicedecana de Profesorado</span></figcaption></figure><figure class="p"><img src="img/orla/p04.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Jorge</b><b>Ayerra Azcona</b><span>Vicedecano de Estudiantes</span></figcaption></figure><figure class="p"><img src="img/orla/p05.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Patricia</b><b>Urroz Ibero</b><span>Vicedecana de Investigación</span></figcaption></figure><figure class="p"><img src="img/orla/p06.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Alejandro</b><b>Ibero Arbizu</b><span>Vicedecano de Ordenación Académica</span></figcaption></figure><figure class="p"><img src="img/orla/p07.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Lucía</b><b>Herrera Ollo</b><span>Gerente</span></figcaption></figure><figure class="p"><img src="img/orla/p08.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Pablo</b><b>Lacasta Taberna</b><span>Director del Departamento de Derecho Civil</span></figcaption></figure><figure class="p"><img src="img/orla/p09.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>María</b><b>Castillo Salinas</b><span>Directora del Departamento de Derecho Penal</span></figcaption></figure><figure class="p"><img src="img/orla/p10.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Fermín</b><b>Labiano Esparza</b><span>Director del Departamento de Derecho Público</span></figcaption></figure></div>
+    <div class="l-tit">
+      <p>FACULTAD DE DERECHO<i>|</i>LXII PROMOCIÓN DE DERECHO 2022-2026</p>
+      <p class="gris">CLASS OF LAW 2026<i>|</i>SCHOOL OF LAW<i>|</i>CLASS OF 2026</p>
     </div>
+    <div class="l-al"><figure class="a"><img src="img/orla/a01.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Sofía</b><b>Zubiri Ibero</b><span>Ecuador</span></figcaption></figure><figure class="a"><img src="img/orla/a02.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>María</b><b>Sagüés Lacasta</b><span>Bizkaia</span></figcaption></figure><figure class="a"><img src="img/orla/a03.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Íñigo</b><b>Rojas Imaz</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a04.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Daniel</b><b>Delgado Garro</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a05.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Nerea</b><b>Iriarte Castillo</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a06.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Noelia</b><b>Aldaz Beraza</b><span>Madrid</span></figcaption></figure><figure class="a"><img src="img/orla/a07.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Alejandro</b><b>Remírez Mendía</b><span>Las Palmas</span></figcaption></figure><figure class="a"><img src="img/orla/a08.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Beatriz</b><b>Larrea Lizarraga</b><span>Madrid</span></figcaption></figure><figure class="a"><img src="img/orla/a09.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Paula</b><b>Peralta Villava</b><span>Gipuzkoa</span></figcaption></figure><figure class="a"><img src="img/orla/a10.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Inés</b><b>Erro Garatea</b><span>Las Palmas</span></figcaption></figure><figure class="a"><img src="img/orla/a11.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Julia</b><b>Labiano Ochoa</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a12.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Cristina</b><b>Uharte Gaztelu</b><span>Bizkaia</span></figcaption></figure><figure class="a"><img src="img/orla/a13.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Elena</b><b>Oroz Ollo</b><span>Las Palmas</span></figcaption></figure><figure class="a"><img src="img/orla/a14.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Pablo</b><b>Cáseda Leoz</b><span>Murcia</span></figcaption></figure><figure class="a"><img src="img/orla/a15.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Gabriel</b><b>Zalba Castillo</b><span>Gipuzkoa</span></figcaption></figure><figure class="a"><img src="img/orla/a16.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Fermín</b><b>Bergera Moreno</b><span>Bizkaia</span></figcaption></figure><figure class="a"><img src="img/orla/a17.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Gonzalo</b><b>Ayerra Gaztelu</b><span>Argentina</span></figcaption></figure><figure class="a"><img src="img/orla/a18.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>José María</b><b>Arbizu Erro</b><span>Las Palmas</span></figcaption></figure><figure class="a"><img src="img/orla/a19.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Ainhoa</b><b>Lacarra Ortega</b><span>Bizkaia</span></figcaption></figure><figure class="a"><img src="img/orla/a20.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Francisco</b><b>Lusarreta Iturri</b><span>México</span></figcaption></figure><figure class="a"><img src="img/orla/a21.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Sergio</b><b>Mendía Rojas</b><span>Zaragoza</span></figcaption></figure><figure class="a"><img src="img/orla/a22.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Claudia</b><b>Olaz Zubiri</b><span>Murcia</span></figcaption></figure><figure class="a"><img src="img/orla/a23.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Iker</b><b>Ibarrola Erro</b><span>Soria</span></figcaption></figure><figure class="a"><img src="img/orla/a24.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Xabier</b><b>Burguete Remírez</b><span>Argentina</span></figcaption></figure><figure class="a"><img src="img/orla/a25.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Ana Isabel</b><b>Vidal Ortega</b><span>Perú</span></figcaption></figure><figure class="a"><img src="img/orla/a26.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Ignacio</b><b>Urroz Iriarte</b><span>Madrid</span></figcaption></figure><figure class="a"><img src="img/orla/a27.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Olaia</b><b>Lizarraga Ollo</b><span>Bolivia</span></figcaption></figure><figure class="a"><img src="img/orla/a28.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Leire</b><b>Campos Delgado</b><span>Gipuzkoa</span></figcaption></figure><figure class="a"><img src="img/orla/a29.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Itziar</b><b>Ezcurra Ibarrola</b><span>Valencia</span></figcaption></figure><figure class="a"><img src="img/orla/a30.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>María José</b><b>Villava Elizondo</b><span>Murcia</span></figcaption></figure><figure class="a"><img src="img/orla/a31.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Andrés</b><b>Gaztelu Iturri</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a32.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Patricia</b><b>Imaz Ibero</b><span>La Rioja</span></figcaption></figure><figure class="a"><img src="img/orla/a33.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Lourdes</b><b>Salinas Erro</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a34.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Martín</b><b>Garro Lusarreta</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a35.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Marta</b><b>Sarasa Navarro</b><span>Bizkaia</span></figcaption></figure><figure class="a"><img src="img/orla/a36.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Raquel</b><b>Navarro Olaz</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a37.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Hugo</b><b>Muruzábal Zubiri</b><span>Madrid</span></figcaption></figure><figure class="a"><img src="img/orla/a38.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Rubén</b><b>Arrieta Medina</b><span>Perú</span></figcaption></figure><figure class="a"><img src="img/orla/a39.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Sara</b><b>Garatea Iturri</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a40.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Álvaro</b><b>Eguaras Urdániz</b><span>México</span></figcaption></figure><figure class="a"><img src="img/orla/a41.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Miren</b><b>Esparza Garatea</b><span>Argentina</span></figcaption></figure><figure class="a"><img src="img/orla/a42.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Joaquín</b><b>Urdániz Lizarraga</b><span>Valencia</span></figcaption></figure><figure class="a"><img src="img/orla/a43.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Lucas</b><b>Moreno Cáseda</b><span>La Rioja</span></figcaption></figure><figure class="a"><img src="img/orla/a44.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Tomás</b><b>Arraiza Lacasta</b><span>Sevilla</span></figcaption></figure><figure class="a"><img src="img/orla/a45.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Rodrigo</b><b>Iturri Mendía</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a46.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Irene</b><b>Elizondo Delgado</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a47.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Carmen</b><b>Taberna Lizarraga</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a48.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Lucía</b><b>Ortega Zubiri</b><span>Huesca</span></figcaption></figure><figure class="a"><img src="img/orla/a49.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Andrea</b><b>Mendive Goñi</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a50.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Diego</b><b>Oteiza Zubiri</b><span>Colombia</span></figcaption></figure><figure class="a"><img src="img/orla/a51.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Marcos</b><b>Ibero Mendive</b><span>Sevilla</span></figcaption></figure><figure class="a"><img src="img/orla/a52.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Mikel</b><b>Ollo Medina</b><span>Valencia</span></figcaption></figure><figure class="a"><img src="img/orla/a53.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Asier</b><b>Paredes Aldaz</b><span>Navarra</span></figcaption></figure><figure class="a"><img src="img/orla/a54.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Jorge</b><b>Goñi Remírez</b><span>Madrid</span></figcaption></figure><figure class="a"><img src="img/orla/a55.webp" alt="" width="210" height="280" decoding="async"><figcaption><b>Teresa</b><b>Fuentes Arbizu</b><span>Asturias</span></figcaption></figure></div>
+    <div class="l-esc"><svg class="escudo" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="eArco" d="M60 60m-44.5 0a44.5 44.5 0 1 1 89 0a44.5 44.5 0 1 1 -89 0"/></defs><g fill="none" stroke="#3B3B3B" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="56.5"/><circle cx="60" cy="60" r="54.6" stroke-width=".5"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="36.6" stroke-width=".5"/><path d="M49 72V48h22v24M49 48v-5h4v3h4v-3h6v3h4v-3h4v5M57 72v-9a3 3 0 0 1 6 0v9M53 54h3v4h-3zM64 54h3v4h-3z"/><path d="M42 78c6-3 12-3 18 0 6-3 12-3 18 0v4c-6-3-12-3-18 0-6-3-12-3-18 0z"/><path d="M60 78v4"/><path d="M40 76c-6-8-7-18-3-27M80 76c6-8 7-18 3-27"/><path d="M38.6 70c-3-1-4.6-3-5-5.6 2.6.4 4.4 2 5 5.6zM37 62c-3-1.6-4-4-4-6.6 2.4.8 4 2.8 4 6.6zM37 54c-2.4-2-3-4.6-2.4-7 2.2 1.2 3.2 3.6 2.4 7zM81.4 70c3-1 4.6-3 5-5.6-2.6.4-4.4 2-5 5.6zM83 62c3-1.6 4-4 4-6.6-2.4.8-4 2.8-4 6.6zM83 54c2.4-2 3-4.6 2.4-7-2.2 1.2-3.2 3.6-2.4 7z"/><path d="M60 33l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z"/></g><text font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="8.6" font-weight="600" letter-spacing="1.9" fill="#3B3B3B"><textPath href="#eArco" startOffset="0">SIGILLVM · VNIVERSITATIS · MONTELARENSIS ·</textPath></text></svg><p>Universidad<br>de Montelar</p></div>
   </div>
-</section>
-
-
-<!-- =========================================================== LA DIFERENCIA -->
-<section class="frente papel" id="diferencia">
-  <div class="wrap">
-    <div class="cabecera rev">
-      <div class="eyebrow">Metodología, no proveedor</div>
-      <h2>No es cambiar de fotógrafo. Es cambiar de sistema.</h2>
-      <p>
-        Todos los fotógrafos de orlas hacen buenas fotos; ese no es el problema y
-        nunca lo ha sido. El problema es todo lo que rodea a la foto, y eso no se
-        arregla contratando a otra persona con otra cámara.
-      </p>
-    </div>
-
-    <div class="balanza rev">
-      <div class="col-b">
-        <h3 class="serif">El modelo de siempre</h3>
-        <ul>
-          <li><span class="ic">✕</span> Fichas en papel, rellenadas a mano el día de la foto — con la advertencia «solo usted puede evitar una interpretación errónea de sus datos»</li>
-          <li><span class="ic">✕</span> Reserva por teléfono o correo, con el delegado reenviando por WhatsApp</li>
-          <li><span class="ic">✕</span> Cobro individual y presencial, a menudo en efectivo</li>
-          <li><span class="ic">✕</span> Tres disparos y a elegir en la pantalla de la cámara</li>
-          <li><span class="ic">✕</span> Alta resolución y retoque como extras de pago</li>
-          <li><span class="ic">✕</span> Un día y tres disparos, sin opción a repetir</li>
-          <li><span class="ic">✕</span> La universidad no ve nada hasta que llega la prueba impresa</li>
-          <li><span class="ic">✕</span> Terminada la entrega, se acaba la relación</li>
-        </ul>
-      </div>
-      <div class="col-b">
-        <h3 class="serif">El método DORLA</h3>
-        <ul>
-          <li><span class="ic">✓</span> Listado digital de la universidad, confirmado por el alumno y aprobado por la facultad</li>
-          <li><span class="ic">✓</span> Agenda propia con recordatorios automáticos a quien falta</li>
-          <li><span class="ic">✓</span> Pago al reservar, directamente desde el móvil</li>
-          <li><span class="ic">✓</span> Cinco fotos por alumno, y se eligen en el móvil con calma</li>
-          <li><span class="ic">✓</span> Alta resolución, retoque y retratos profesionales incluidos</li>
-          <li><span class="ic">✓</span> ¿No era tu día? Puedes volver en otro momento a precio reducido</li>
-          <li><span class="ic">✓</span> Panel para la universidad con el progreso al día</li>
-          <li><span class="ic">✓</span> La universidad conserva el archivo consultable de todas sus promociones</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="remate rev">
-      Todo se resume en una frase:
-      <b>más valor para el alumno, menos trabajo para la universidad.</b>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================== LA LÁMINA EN DIRECTO -->
-<section class="viva" id="lamina">
-  <div class="wrap rejilla">
-    <div class="rev">
-      <div class="eyebrow">Maquetación en vivo</div>
-      <h2 style="font-family:var(--serif);font-size:clamp(28px,3.6vw,44px);line-height:1.12;margin:18px 0 20px">
-        La orla se ve crecer mientras la campaña avanza
-      </h2>
-      <p style="color:#b6bdcd;font-size:16px;max-width:52ch">
-        Cada foto aprobada ocupa su sitio en la lámina en el momento. La facultad
-        entra cuando quiere y ve exactamente cómo va a quedar, con los huecos de
-        quien aún no ha pasado por el estudio marcados en su posición.
-      </p>
-      <p style="color:#b6bdcd;font-size:16px;max-width:52ch">
-        Cuando el último hueco se llena, el archivo de imprenta ya está hecho: sale
-        del mismo motor que dibuja lo que se ve en pantalla, así que no hay
-        sorpresas entre la vista previa y el papel.
-      </p>
-    </div>
-
-    <div class="rev">
-      <div class="mini-orla">
-        <div class="tit">Comunicación Audiovisual · Promoción 2026</div>
-        <div class="sub">Composición en curso</div>
-        <div class="mini-retic" id="miniRetic"></div>
-        <div class="barra-progreso"><div id="barraLlenado"></div></div>
-        <div class="pie-progreso">
-          <span id="etiquetaProgreso">0 de 48 fotografiados</span>
-          <span>Actualizado en directo</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ CIERRE -->
-<section class="cierre" id="contacto">
-  <div class="wrap">
-    <div class="eyebrow rev">Hablemos</div>
-    <h2 class="rev">La próxima promoción<br>solo va a pasar una vez.</h2>
-    <p class="rev">
-      Si en vuestra universidad estáis pensando en cómo hacer las orlas del curso
-      que viene, os enseñamos el sistema funcionando: la reserva, la sesión, el
-      panel de la facultad y el archivo. Veinte minutos bastan.
-    </p>
-    <div class="rev">
-      <a class="btn oro" href="https://www.linkedin.com/in/juan-salinas-verano-62475a259/" target="_blank" rel="noopener">Concertar una demostración</a>
-    </div>
-    <p class="firma rev">Más valor para el alumno, menos trabajo para la universidad</p>
-  </div>
-</section>
-
-<div id="lupa" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-  <button class="cerrar" aria-label="Cerrar">&times;</button>
-  <button class="flecha izq" aria-label="Anterior">&#8249;</button>
-  <img src="" alt="">
-  <button class="flecha der" aria-label="Siguiente">&#8250;</button>
-  <div class="pie"></div>
 </div>
+          <figcaption>Facultad de Derecho · 55 alumnos y 10 docentes · Orla de ejemplo</figcaption>
+        </figure>
+        <button class="ver-cerca-orla" id="verLamina" type="button">Ampliar la orla <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ejemplos" id="ejemplos" tabindex="-1" aria-labelledby="t-ejemplos">
+  <div class="envoltura">
+    <div class="resultado revela">
+      <h2 id="t-ejemplos"><span class="lugar">Una facultad de Pamplona</span></h2>
+      <p><strong>1.000</strong> fotos subidas esa misma noche</p>
+    </div>
+    <div class="jornada" data-escalona>
+      <p><b>Reserva</b>Cada estudiante eligió su cita desde el móvil.</p>
+      <p><b>Sesión</b>Tres minutos por persona, sin colas.</p>
+      <p><b>Entrega</b>Al día siguiente, cada estudiante recibió un aviso para acceder a su galería privada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================== CONTACTO -->
+<section class="contacto oscuro" id="contacto" tabindex="-1" aria-labelledby="t-contacto">
+  <div class="envoltura">
+    <div class="revela">
+      <h2 id="t-contacto">¿Hablamos de tu próxima promoción?</h2>
+      <p class="entrada">Déjanos tu nombre y tu teléfono. <strong>Te llamamos nosotros</strong>.</p>
+      <ul class="iconos" data-escalona>
+        <li><svg aria-hidden="true"><use href="#i-reloj"/></svg><span><strong>Una llamada corta</strong></span></li>
+        <li><svg aria-hidden="true"><use href="#i-movil"/></svg><span>Te enseñamos <strong>cómo trabajamos</strong>, con ejemplos</span></li>
+        <li><svg aria-hidden="true"><use href="#i-cola"/></svg><span>Vemos juntos <strong>si encaja con tu estudio</strong></span></li>
+      </ul>
+      <p class="alt">¿Prefieres escribir? <a href="mailto:hola@dorla.es">hola@dorla.es</a></p>
+    </div>
+
+    <form class="llamada revela" id="llamada" novalidate style="--d:2">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre" aria-describedby="e-nombre">
+        <p class="error" id="e-nombre">Escribe tu nombre para saber por quién preguntar.</p>
+      </div>
+      <div class="campo">
+        <label for="estudio">Estudio <span class="opc">(opcional)</span></label>
+        <input id="estudio" name="estudio" type="text" autocomplete="organization" placeholder="Tu estudio">
+      </div>
+      <div class="dos">
+        <div class="campo">
+          <label for="ciudad">Ciudad <span class="opc">(opcional)</span></label>
+          <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder="Tu ciudad">
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 000 000" aria-describedby="e-telefono">
+          <p class="error" id="e-telefono">Revisa el teléfono: nos hacen falta al menos 9 cifras.</p>
+        </div>
+      </div>
+      <button class="boton oro" type="submit">Pedir que me llaméis</button>
+      <p class="estado" id="estado" role="status" aria-live="polite"></p>
+      <p class="legal">Responsable: Juan Salinas Verano (DORLA). Usamos tu nombre y tu teléfono solo para llamarte sobre DORLA y no se los damos a nadie. Puedes pedir que los borremos en <a href="mailto:hola@dorla.es">hola@dorla.es</a> y reclamar ante la Agencia Española de Protección de Datos.</p>
+    </form>
+  </div>
+</section>
+
+</main>
 
 <footer class="pie">
-  <div class="wrap">
-    <span>El método DORLA · Juan Salinas Verano · Pamplona</span>
-    <span>Fotografía, sistema y método propios</span>
+  <div class="envoltura">
+    <span>DORLA · Juan Salinas Verano · Pamplona · <a href="mailto:hola@dorla.es">hola@dorla.es</a></span>
+    <span><a href="privacidad/">Privacidad</a></span>
   </div>
 </footer>
 
+<dialog class="lupa" id="lupa" aria-label="La orla de muestra, ampliada">
+  <div class="barra">
+    <p>Desplázate para recorrer la orla</p>
+    <button class="cerrar" type="button" id="cerrarLupa">Cerrar</button>
+  </div>
+  <div class="lienzo" id="lienzoLupa"></div>
+</dialog>
 
+<script src="informe.js"></script>
 <script>
-(function(){
+(function () {
   "use strict";
 
-  const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Cabecera: transparente al inicio, adaptada a cada sección al desplazarse. */
+  var cab = document.getElementById("cabecera");
+  var secciones = [].slice.call(document.querySelectorAll("main > section, footer.pie"));
+  var marcar = function () {
+    var y = cab.offsetHeight + 16;
+    var sec = null;
+    for (var i = 0; i < secciones.length; i++) {
+      var r = secciones[i].getBoundingClientRect();
+      if (r.top <= y && r.bottom > y) { sec = secciones[i]; break; }
+    }
+    var sobre = !!(sec && (sec.classList.contains("oscuro") || sec.classList.contains("pie")));
+    cab.classList.toggle("en-portada", window.scrollY < 12);
+    cab.classList.toggle("sobre", sobre);
+    cab.classList.toggle("oscura", sobre);
+  };
+  var pideM = false;
+  var actScroll = marcar;
+  addEventListener("scroll", function () { if (!pideM) { pideM = true; requestAnimationFrame(function () { pideM = false; actScroll(); }); } }, { passive: true });
+  actScroll();
 
-  /* ---------------------------------------------------- Titular letra a letra */
-  document.querySelectorAll("#titular .linea").forEach((linea, iLinea) => {
-    const partes = [
-      { texto: linea.dataset.txt || "", em: false },
-      { texto: linea.dataset.em ? " " + linea.dataset.em : "", em: true },
-    ];
-    let n = 0;
-    partes.forEach(parte => {
-      if (!parte.texto) return;
-      const cont = parte.em ? document.createElement("em") : linea;
-      [...parte.texto].forEach(c => {
-        const s = document.createElement("span");
-        s.className = "ch";
-        s.textContent = c === " " ? " " : c;
-        s.style.animationDelay = (0.35 + iLinea * 0.14 + n * 0.022) + "s";
-        cont.appendChild(s);
-        n++;
+  /* Seguimiento al bajar (scrollspy) para el menú superior y los índices de cada parte. */
+  (function () {
+    var menu = document.getElementById("menuPrincipal");
+    var menuLinks = menu ? [].slice.call(menu.querySelectorAll("a")) : [];
+    var todasSec = [].slice.call(document.querySelectorAll("main > section[id], #balance")).reverse();
+    var actMenu = function () {
+      if (!menuLinks.length) return;
+      var y = Math.min(innerHeight * 0.42, (cab ? cab.offsetHeight : 68) + 200);
+      var idAct = "";
+      for (var i = 0; i < todasSec.length; i++) {
+        var r = todasSec[i].getBoundingClientRect();
+        if (r.top <= y && r.bottom > y) { idAct = "#" + todasSec[i].id; break; }
+      }
+      menuLinks.forEach(function (a) {
+        var si = a.getAttribute("href") === idAct;
+        a.classList.toggle("target-current", si);
+        a.setAttribute("aria-current", si ? "true" : "false");
       });
-      if (parte.em) linea.appendChild(cont);
-    });
+    };
+    var pideS = false;
+    addEventListener("scroll", function () { if (!pideS) { pideS = true; requestAnimationFrame(function () { pideS = false; actMenu(); }); } }, { passive: true });
+    actMenu();
+
+  })();
+
+  /* Movimiento al bajar: cada bloque aparece al entrar en pantalla; los grupos,
+     escalonados. Con «reducir movimiento» el CSS ya lo deja todo quieto. */
+  document.querySelectorAll("[data-escalona]").forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (h, i) { h.classList.add("revela"); h.style.setProperty("--d", i); });
   });
-
-  /* --------------------------------------------------- Navegación al hacer scroll */
-  const nav = document.getElementById("nav");
-  addEventListener("scroll", () => nav.classList.toggle("pegada", scrollY > 80), { passive: true });
-
-  /* --------------------------------------------- Aparición de bloques al entrar */
-  const observador = new IntersectionObserver(entradas => {
-    entradas.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add("dentro");
-      observador.unobserve(e.target);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-  // El retardo se cuenta DENTRO de cada bloque, no sobre el total de la página.
-  // Contándolo sobre el total, el ciclo de seis se reiniciaba a mitad de una
-  // lista y unos elementos entraban antes que los de encima: parecía un fallo.
-  document.querySelectorAll(".rev").forEach(el => {
-    const hermanos = [...el.parentElement.children].filter(n => n.classList.contains("rev"));
-    el.style.transitionDelay = Math.min(hermanos.indexOf(el), 5) * 0.07 + "s";
-    observador.observe(el);
-  });
-
-  /* ============================================================================
-     PORTADA: la orla grabada que se enciende al pasar el ratón
-
-     El fondo es una retícula de óvalos apenas grabados en la pared, como una
-     orla apagada. Donde pasa el cursor, los óvalos se encienden en oro: es la
-     misma promoción, viva. El brillo de cada óvalo depende de su distancia al
-     cursor, así que el borde del foco sale suave sin recortes duros.
-     ========================================================================== */
-  const lienzo = document.getElementById("lienzo");
-  if (lienzo) {
-    const ctx = lienzo.getContext("2d");
-    let an = 0, al = 0, motas = [], ovalos = [];
-    let raton = { x: -9999, y: -9999 }, foco = { x: -9999, y: -9999 };
-    let sueltoT = Math.random() * 100, hayRaton = false;
-
-    const FOCO = 230;            // alcance del halo, en píxeles
-    const ANCHO_OV = 46, ALTO_OV = 61, HUECO = 26;
-
-    // Las caras que aparecen dentro de los óvalos al encenderse. Van en blanco
-    // y negro desde el archivo; el oro se lo pone el degradado de encima. Si
-    // alguna no llega a cargar, ese óvalo se queda vacío y no pasa nada.
-    const CARAS = [];
-    for (let i = 1; i <= 48; i++) {
-      const im = new Image();
-      im.src = "img/mural/" + String(i).padStart(2, "0") + ".jpg";
-      CARAS.push(im);
-    }
-
-    function medir() {
-      const d = Math.min(devicePixelRatio || 1, 2);
-      an = lienzo.clientWidth; al = lienzo.clientHeight;
-      lienzo.width = an * d; lienzo.height = al * d;
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-
-      // Retícula centrada, con una fila y una columna de más para que no se
-      // vea dónde empieza y dónde acaba.
-      const pasoX = ANCHO_OV + HUECO, pasoY = ALTO_OV + HUECO;
-      const cols = Math.ceil(an / pasoX) + 1, filas = Math.ceil(al / pasoY) + 1;
-      const x0 = (an - (cols - 1) * pasoX) / 2, y0 = (al - (filas - 1) * pasoY) / 2;
-      ovalos = [];
-      for (let f = 0; f < filas; f++) {
-        for (let c = 0; c < cols; c++) {
-          ovalos.push({
-            x: x0 + c * pasoX + (f % 2 ? pasoX * 0.5 : 0),
-            y: y0 + f * pasoY,
-            // Semilla fija por óvalo: unos se encienden antes que otros.
-            s: Math.random() * 0.45 + 0.55,
-            // Cara fija por posición, salteada para que no se repita en línea.
-            cara: CARAS[(c * 5 + f * 7) % CARAS.length],
-          });
-        }
-      }
-
-      const cuantas = Math.min(90, Math.round((an * al) / 18000));
-      motas = Array.from({ length: cuantas }, () => ({
-        x: Math.random() * an, y: Math.random() * al,
-        r: Math.random() * 1.3 + 0.35,
-        vx: (Math.random() - 0.5) * 0.14, vy: (Math.random() - 0.5) * 0.14,
-        a: Math.random() * 0.34 + 0.1,
-      }));
-    }
-
-    function ovalo(o, escala) {
-      ctx.beginPath();
-      ctx.ellipse(o.x, o.y, (ANCHO_OV / 2) * escala, (ALTO_OV / 2) * escala, 0, 0, Math.PI * 2);
-    }
-
-    function pintar() {
-      ctx.clearRect(0, 0, an, al);
-
-      // Sin ratón encima, el foco se pasea solo para que el efecto se vea igual.
-      if (!hayRaton) {
-        sueltoT += 0.0042;
-        foco.x = an * (0.5 + 0.3 * Math.cos(sueltoT));
-        foco.y = al * (0.5 + 0.24 * Math.sin(sueltoT * 1.45));
-      } else {
-        // Persecución suave: el halo llega un instante después que el cursor.
-        foco.x += (raton.x - foco.x) * 0.14;
-        foco.y += (raton.y - foco.y) * 0.14;
-      }
-
-      for (const o of ovalos) {
-        // 1. El grabado: siempre visible, casi imperceptible.
-        ovalo(o, 1);
-        ctx.strokeStyle = "rgba(246,241,231,.055)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        // 2. El encendido, proporcional a la cercanía del foco.
-        const d = Math.hypot(o.x - foco.x, o.y - foco.y);
-        if (d > FOCO) continue;
-        const fuerza = Math.pow(1 - d / FOCO, 1.7) * o.s;
-        if (fuerza < 0.015) continue;
-
-        // La cara, recortada al óvalo y subiendo con la cercanía del foco: al
-        // pasar el cursor no se enciende un adorno, aparece la promoción.
-        if (o.cara && o.cara.complete && o.cara.naturalWidth) {
-          const esc = 1 + fuerza * 0.07;
-          const ax = ANCHO_OV * esc, ay = ALTO_OV * esc;
-          ctx.save();
-          ovalo(o, esc);
-          ctx.clip();
-          ctx.globalAlpha = Math.min(1, fuerza * 1.25);
-          ctx.drawImage(o.cara, o.x - ax / 2, o.y - ay / 2, ax, ay);
-          ctx.restore();
-        }
-
-        ovalo(o, 1 + fuerza * 0.07);
-        const relleno = ctx.createLinearGradient(o.x, o.y - ALTO_OV / 2, o.x, o.y + ALTO_OV / 2);
-        relleno.addColorStop(0, "rgba(230,211,163," + (fuerza * 0.2) + ")");
-        relleno.addColorStop(1, "rgba(201,162,74," + (fuerza * 0.05) + ")");
-        ctx.fillStyle = relleno;
-        ctx.fill();
-        ctx.strokeStyle = "rgba(201,162,74," + (fuerza * 0.85) + ")";
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-
-        // 3. Solo el óvalo bajo el cursor lleva halo: dos o tres, no todos.
-        if (fuerza > 0.78) {
-          ctx.save();
-          ctx.shadowColor = "rgba(201,162,74,.55)";
-          ctx.shadowBlur = 22;
-          ctx.stroke();
-          ctx.restore();
-        }
-      }
-
-      // 4. El polvo dorado, por encima de todo y más discreto que antes.
-      for (const m of motas) {
-        m.x += m.vx; m.y += m.vy;
-        if (m.x < -10) m.x = an + 10; if (m.x > an + 10) m.x = -10;
-        if (m.y < -10) m.y = al + 10; if (m.y > al + 10) m.y = -10;
-        const cerca = Math.hypot(m.x - foco.x, m.y - foco.y) < FOCO * 0.7;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(201,162,74," + (cerca ? Math.min(0.8, m.a + 0.35) : m.a) + ")";
-        ctx.fill();
-      }
-
-      requestAnimationFrame(pintar);
-    }
-
-    addEventListener("resize", medir);
-    addEventListener("pointermove", e => {
-      const c = lienzo.getBoundingClientRect();
-      if (e.clientY > c.bottom) { hayRaton = false; return; }
-      hayRaton = true;
-      raton.x = e.clientX - c.left;
-      raton.y = e.clientY - c.top;
-    }, { passive: true });
-    addEventListener("pointerleave", () => { hayRaton = false; });
-
-    medir();
-    if (menosMovimiento) {
-      // Quieta, pero no vacía: el grabado se ve y hay un foco fijo en el centro.
-      foco.x = an * 0.5; foco.y = al * 0.42;
-      motas = [];
-      for (const o of ovalos) {
-        ovalo(o, 1);
-        ctx.strokeStyle = "rgba(246,241,231,.055)";
-        ctx.lineWidth = 1; ctx.stroke();
-      }
-    } else {
-      pintar();
-    }
-  }
-
-  /* ============================================================================
-     LA ORLA DE LAS RESPUESTAS
-     63 respuestas reales del cuestionario de julio de 2026. Las diez con texto
-     son citas TEXTUALES; el resto solo aportaron el dato de su experiencia, así
-     que su óvalo no inventa nada — se limita a decir cómo la recuerdan.
-     ========================================================================== */
-  // Citas LITERALES de la base de respuestas del cuestionario. No se corrige
-  // la redacción: si hay que acortar por espacio, el corte se marca con […].
-  const CITAS = [
-    { centro:"Universidad de Navarra · 2026",
-      texto:"Te dejan dos minutos peinarte, sentarte y hacerte las fotos. […] Es un momento que llevas esperando cuatro años o los que dure tu carrera y acaba con un resultado en la mayoría de las ocasiones tirando a horrible." },
-    { centro:"Universidad de Navarra · 2026",
-      texto:"Llegué, había muchísima gente, estaban todos de mal humor porque iban con prisa, luego me hicieron 3 fotos y tuve que quedarme con la menos peor porque por los nervios pues sonreía más forzado y no me ha encantado la foto final" },
-    { centro:"Universidad de Navarra · 2026",
-      texto:"Que no te dejen revisar la foto y poder hacer una después de verte. Es decir, te lanzan la foto casi ni te enteras y no hay vuelta atrás. Es un poco heavy que una después las fotos más importantes de tu vida sea así de rápida." },
-    { centro:"Universidad de Navarra · 2026",
-      texto:"No te dejaban ver las fotos con tranquilidad para elegir cuál preferías. Además, tenías que revisarlas directamente desde la cámara, sin que estuviera conectada a un ordenador, lo que hacía mucho más difícil apreciar cómo habían quedado." },
-    { centro:"Universidad de Navarra · 2017",
-      texto:"Recuerdo que me sacaron pocas fotos (creo que 3) y no me quedé especialmente satisfecha con ninguna." },
-    { centro:"IES La Plana, Castellón · 2024",
-      texto:"Hacer cola fuera de un aula de clase, entrar después de esperar un rato, hacer una foto rápida con una iluminación pésima y que no me dieran ni opción a elegir o repetir" },
-    { centro:"Universidad de Navarra · 2025",
-      texto:"La foto no ha sucedido a la hora prevista por una cola que se formó en la sala. […] Tardaron 6 (!!!) meses en enviárnosla" },
-    { centro:"UPNA · 2026",
-      texto:"Me pusieron el birrete con Photoshop, parece una pegatina en 2D. […] Cuando fui a recoger la orla y las fotos impresas […] no pidieron el número identificativo […] cualquiera podría haberse llevado mi orla, de hecho, yo misma recogí la de una amiga: sólo con el nombre." },
-    { centro:"URJC · 2011",
-      texto:"No pasé por el aro de pagar… y por tanto no me hice la foto. Ahora reconozco que me arrepiento. Ahora lo vería como un recuerdo bonito, pero en su momento me pareció un absoluto robo y me negué" },
-    { centro:"CEU San Pablo · 2025",
-      texto:"Mucho tiempo de espera, muchas fotos repetidas en lugar de pocas copias de fotos distintas." },
-  ];
-
-  // Seis testimonios, los que mejor cuentan lo que falla hoy. Todos a la vista:
-  // esconderlos detrás del ratón hacía que la mayoría no leyera ninguno.
-  const ELEGIDOS = [0, 1, 2, 3, 4, 5];
-  const mural = document.getElementById("mural");
-
-  ELEGIDOS.forEach(i => {
-    const r = CITAS[i];
-    const el = document.createElement("blockquote");
-    el.className = "testimonio";
-    el.innerHTML = "<p>" + r.texto + "</p><footer>" + r.centro + "</footer>";
-    mural.appendChild(el);
-  });
-
-  // Los testimonios entran uno detrás de otro, como se compone una orla.
-  const obsMural = new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (!e.isIntersecting) return;
-      [...mural.children].forEach((o, i) => {
-        setTimeout(() => o.classList.add("puesto"), menosMovimiento ? 0 : i * 110);
-      });
-      obsMural.disconnect();
-    });
-  }, { threshold: 0.12 });
-  obsMural.observe(mural);
-
-  /* ------------------------------------------- Siglas DORLA: se encienden solas */
-  const siglas = document.getElementById("siglas");
-  if (siglas) {
-    const letras = [...siglas.children];
-    const obsSiglas = new IntersectionObserver(es => {
-      es.forEach(e => {
+  var vistos = document.querySelectorAll(".revela, .escena");
+  if ("IntersectionObserver" in window) {
+    var ojo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        obsSiglas.disconnect();
-        letras.forEach((l, i) => {
-          setTimeout(() => {
-            l.classList.add("viva");
-            setTimeout(() => l.classList.remove("viva"), 700);
-          }, menosMovimiento ? 0 : 260 + i * 150);
-        });
+        e.target.classList.add("visto");
+        ojo.unobserve(e.target);
       });
-    }, { threshold: 0.6 });
-    obsSiglas.observe(siglas);
-    letras.forEach(l => {
-      l.addEventListener("pointerenter", () => l.classList.add("viva"));
-      l.addEventListener("pointerleave", () => l.classList.remove("viva"));
-    });
-  }
-
-  /* --------------------------------- Comparador antes / después del retoque */
-  const comp = document.getElementById("comparador");
-  if (comp) {
-    let arrastrando = false;
-
-    const poner = x => {
-      const c = comp.getBoundingClientRect();
-      const pct = Math.min(100, Math.max(0, ((x - c.left) / c.width) * 100));
-      comp.style.setProperty("--corte", pct + "%");
-    };
-
-    comp.addEventListener("pointerdown", e => {
-      arrastrando = true;
-      comp.setPointerCapture(e.pointerId);
-      poner(e.clientX);
-    });
-    comp.addEventListener("pointermove", e => {
-      // Con el ratón basta pasar por encima; con el dedo hay que arrastrar,
-      // o se robaría el gesto de bajar por la página.
-      if (arrastrando || e.pointerType === "mouse") poner(e.clientX);
-    });
-    comp.addEventListener("pointerup", () => { arrastrando = false; });
-    comp.addEventListener("pointercancel", () => { arrastrando = false; });
-
-    // Al entrar en pantalla, el tirador se pasea una vez para que se vea que
-    // la imagen esconde otra debajo. Quien no lo toque, igualmente lo entiende.
-    if (!menosMovimiento) {
-      const obsComp = new IntersectionObserver(es => {
-        es.forEach(e => {
-          if (!e.isIntersecting) return;
-          obsComp.disconnect();
-          let t = 0;
-          const reloj = setInterval(() => {
-            t += 0.045;
-            if (t >= Math.PI) { clearInterval(reloj); comp.style.setProperty("--corte", "50%"); return; }
-            comp.style.setProperty("--corte", (50 - 32 * Math.sin(t)) + "%");
-          }, 16);
-        });
-      }, { threshold: 0.45 });
-      obsComp.observe(comp);
-    }
-  }
-
-  /* ------------------------------------------------------------ Método: fases */
-  const indice = document.getElementById("indice");
-  const paneles = [...document.querySelectorAll("#paneles .panel")];
-
-  // Los seis paneles tienen alturas distintas. Como se muestran de uno en uno,
-  // al cambiar de fase el contenedor encogía o crecía de golpe y la página
-  // pegaba un brinco. Se mide el más alto y se reserva ese sitio de una vez.
-  const zona = document.getElementById("paneles");
-  function reservarAltura() {
-    if (!zona) return;
-    zona.style.minHeight = "0px";
-    const activo = paneles.find(p => p.classList.contains("activo"));
-    let alto = 0;
-    paneles.forEach(p => {
-      p.classList.add("activo");
-      p.style.animation = "none";          // medir sin la animación de entrada
-      alto = Math.max(alto, p.offsetHeight);
-      p.style.animation = "";
-      if (p !== activo) p.classList.remove("activo");
-    });
-    zona.style.minHeight = alto + "px";
-  }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(reservarAltura);
+    }, { rootMargin: "0px 0px 40px 0px", threshold: 0.05 });
+    vistos.forEach(function (el) { ojo.observe(el); });
   } else {
-    window.addEventListener("load", reservarAltura);
+    vistos.forEach(function (el) { el.classList.add("visto"); });
   }
-  let remedir;
-  window.addEventListener("resize", () => {
-    clearTimeout(remedir);
-    remedir = setTimeout(reservarAltura, 200);
+
+  /* Animaciones que explican: arrancan al entrar en pantalla, una vez. */
+  var anis = document.querySelectorAll(".ani");
+  if ("IntersectionObserver" in window) {
+    var oa = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight*.55)) { e.target.classList.add("en-marcha"); oa.unobserve(e.target); } });
+    }, { rootMargin: "-65px 0px 0px 0px", threshold: [0,.10,.15,.20,.25,.30,.35,.40,.45,.55,.65] });
+    anis.forEach(function (el) { oa.observe(el); });
+  } else { anis.forEach(function (el) { el.classList.add("en-marcha"); }); }
+
+  /* Botones que llevan al formulario: además, ponen el cursor en el nombre. */
+  document.querySelectorAll("[data-foco]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var c = document.getElementById(a.getAttribute("data-foco"));
+      if (c) setTimeout(function () { c.focus({ preventScroll: true }); }, 500);
+    });
   });
 
-  indice.addEventListener("click", ev => {
-    const b = ev.target.closest("button");
-    if (!b) return;
-    indice.querySelectorAll("button").forEach(x => x.classList.remove("activa"));
-    b.classList.add("activa");
-    paneles.forEach((p, i) => p.classList.toggle("activo", i === +b.dataset.p));
+  const marco=document.querySelector('.marco-orla'),lamina=marco.querySelector('.lam'),lupa=document.getElementById('lupa'),lienzo=document.getElementById('lienzoLupa');
+  const encajar=()=>{if(!lupa.open) lamina.style.transform='scale('+marco.clientWidth/2400+')'};
+  new ResizeObserver(encajar).observe(marco);
+  encajar();
+  document.querySelector('#verLamina').onclick=()=>{
+    lienzo.append(lamina);lamina.style.transform='none';lamina.classList.add('grande');
+    lupa.showModal();lienzo.scrollTop=0;lienzo.scrollLeft=Math.max(0,(lienzo.scrollWidth-lienzo.clientWidth)/2);
+  };
+  lupa.onclose=()=>{marco.append(lamina);lamina.classList.remove('grande');encajar()};
+  document.querySelector('#cerrarLupa').onclick=()=>lupa.close();
+
+  /* Formulario «Te llamamos».
+     DESTINO: dirección del webhook que recibe la petición (por ejemplo, uno de
+     n8n como el de /esmuc). Mientras esté vacío, el formulario prepara un
+     correo a hola@dorla.es con los datos, para no perder a nadie. */
+  var DESTINO = window.DORLA_DESTINO || "";
+  var form = document.getElementById("llamada"), estado = document.getElementById("estado");
+  var boton = form.querySelector("button[type=submit]");
+  var valido = function (campo) {
+    var v = campo.value.trim(), ok = true;
+    if (campo.id === "nombre") ok = v.length > 1;
+    if (campo.id === "telefono") ok = v.replace(/\D/g, "").length >= 9;
+    campo.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  };
+  ["nombre", "telefono"].forEach(function (id) {
+    var c = document.getElementById(id);
+    c.addEventListener("blur", function () { if (c.value) valido(c); });
+    c.addEventListener("input", function () { if (c.getAttribute("aria-invalid") === "true") valido(c); });
   });
-
-  /* ------------------------------------------- Lámina que se compone sola */
-  const mini = document.getElementById("miniRetic");
-  const barra = document.getElementById("barraLlenado");
-  const etiqueta = document.getElementById("etiquetaProgreso");
-  const TOTAL = 48;
-  for (let i = 0; i < TOTAL; i++) {
-    const h = document.createElement("div");
-    h.className = "hueco";
-    // Una cara distinta por hueco: al completarse, la lámina son 48 personas.
-    const im = document.createElement("img");
-    im.src = "img/mural/" + String(i + 1).padStart(2, "0") + ".jpg";
-    im.alt = "";
-    im.loading = "lazy";
-    h.appendChild(im);
-    mini.appendChild(h);
-  }
-  const obsMini = new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (!e.isIntersecting) return;
-      obsMini.disconnect();
-      const huecos = [...mini.children];
-      if (menosMovimiento) {
-        huecos.forEach(h => h.classList.add("puesto"));
-        barra.style.width = "100%";
-        etiqueta.textContent = TOTAL + " de " + TOTAL + " fotografiados";
-        return;
-      }
-      let n = 0;
-      const reloj = setInterval(() => {
-        // Orden desordenado a propósito: los alumnos no pasan por orden de lista.
-        const libres = huecos.filter(h => !h.classList.contains("puesto"));
-        if (!libres.length) { clearInterval(reloj); return; }
-        libres[Math.floor(Math.random() * libres.length)].classList.add("puesto");
-        n++;
-        barra.style.width = (n / TOTAL * 100) + "%";
-        etiqueta.textContent = n + " de " + TOTAL + " fotografiados";
-      }, 110);
-    });
-  }, { threshold: 0.3 });
-  obsMini.observe(mini);
-
-  /* ================================================================
-     El archivo buscándose solo.
-     No es un vídeo: se teclea, se filtra y se destaca en vivo, así que
-     se ve nítido en cualquier pantalla y cambiar el nombre es cambiar
-     una línea. Datos de demostración, caras de ejemplo.
-     ================================================================ */
-  const ventana = document.getElementById("ventanaArchivo");
-  if (ventana) {
-    const GENTE = [
-      { n: "Marina",  a: "Aguirre Solana",  t: "Comunicación Audiovisual", y: 2019, f: "img/archivo/1.jpg" },
-      { n: "Rodrigo", a: "Bermejo Ríos",    t: "Periodismo",               y: 2023, f: "img/archivo/2.jpg" },
-      { n: "Elena",   a: "Cañadas Vidal",   t: "Derecho",                  y: 2021, f: "img/archivo/3.jpg" },
-      { n: "Adrián",  a: "Duarte Merino",   t: "Periodismo",               y: 2023, f: "img/archivo/4.jpg" },
-      { n: "Julia",   a: "Escalante Prado", t: "Comunicación Audiovisual", y: 2019, f: "img/archivo/5.jpg" },
-      { n: "Carlos",  a: "Fuentes Badía",   t: "Derecho",                  y: 2021, f: "img/archivo/6.jpg" },
-      { n: "Nerea",   a: "Gallardo Ostiz",  t: "Periodismo",               y: 2023, f: "img/archivo/7.jpg" },
-      { n: "Víctor",  a: "Hidalgo Sanz",    t: "Comunicación Audiovisual", y: 2019, f: "img/archivo/8.jpg" },
-    ];
-    const BUSCA = "Escalante";      // lo que se teclea
-    const DIANA = 4;                // Julia Escalante Prado
-
-    const cajaFichas = document.getElementById("fichas");
-    const tecleado = document.getElementById("tecleado");
-    const nRes = document.getElementById("nRes");
-    const detalle = document.getElementById("detalle");
-
-    GENTE.forEach((p, i) => {
-      const el = document.createElement("div");
-      el.className = "ficha";
-      el.innerHTML =
-        '<img class="foto" src="' + p.f + '" alt="" loading="lazy">' +
-        '<div class="nom">' + p.n + " " + p.a.split(" ")[0] + "</div>";
-      // Si aún no hay foto para esa ficha, queda el fondo liso: nunca un icono roto.
-      el.querySelector("img").addEventListener("error", e => { e.target.style.visibility = "hidden"; });
-      cajaFichas.appendChild(el);
-    });
-    const fichas = [...cajaFichas.children];
-
-    const espera = ms => new Promise(r => setTimeout(r, ms));
-
-    function reiniciar() {
-      tecleado.innerHTML = "Escribe un nombre o apellido…" + '<span class="cursor"></span>';
-      tecleado.classList.add("vacio");
-      nRes.textContent = "119";
-      fichas.forEach(f => f.classList.remove("fuera", "elegida"));
-      detalle.classList.remove("visible");
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var n = document.getElementById("nombre"), t = document.getElementById("telefono");
+    var okN = valido(n), okT = valido(t);
+    if (!okN || !okT) { (okN ? t : n).focus(); return; }
+    var datos = {
+      nombre: n.value.trim(),
+      estudio: document.getElementById("estudio").value.trim(),
+      ciudad: document.getElementById("ciudad").value.trim(),
+      telefono: t.value.trim(),
+      pagina: location.href,
+      cuando: new Date().toISOString()
+    };
+    var gracias = function () {
+      form.querySelectorAll("input").forEach(function (c) { c.value = ""; });
+      estado.className = "estado bien";
+      estado.textContent = "Gracias, " + datos.nombre.split(" ")[0] + ". Te llamamos en los próximos días al " + datos.telefono + ".";
+      boton.disabled = false; boton.textContent = "Pedir que me llaméis";
+    };
+    if (!DESTINO) {
+      var cuerpo = "Nombre: " + datos.nombre + "\nEstudio: " + datos.estudio + "\nCiudad: " + datos.ciudad + "\nTeléfono: " + datos.telefono;
+      location.href = "mailto:hola@dorla.es?subject=" + encodeURIComponent("Llamadme para hablar de DORLA") + "&body=" + encodeURIComponent(cuerpo);
+      estado.className = "estado bien";
+      estado.innerHTML = 'Falta un paso: envía el correo que se ha preparado con tus datos. Si no se ha abierto, escríbenos a <a href="mailto:hola@dorla.es">hola@dorla.es</a>.';
+      return;
     }
-
-    async function actuar() {
-      reiniciar();
-      await espera(1400);
-
-      // 1. Se teclea, con el ritmo desigual de una persona.
-      tecleado.classList.remove("vacio");
-      for (let i = 1; i <= BUSCA.length; i++) {
-        tecleado.innerHTML = BUSCA.slice(0, i) + '<span class="cursor"></span>';
-        // El número baja mientras se escribe, como una búsqueda de verdad.
-        const restantes = Math.max(1, Math.round(119 / Math.pow(2.6, i)));
-        nRes.textContent = i > 2 ? restantes : "119";
-        if (i > 2) {
-          fichas.forEach((f, k) => f.classList.toggle("fuera", k !== DIANA && i > 3));
-        }
-        await espera(105 + Math.random() * 90);
-      }
-
-      // 2. Queda una.
-      nRes.textContent = "1";
-      fichas.forEach((f, k) => f.classList.toggle("fuera", k !== DIANA));
-      await espera(320);
-      fichas[DIANA].classList.add("elegida");
-
-      // 3. Y se abre su ficha.
-      const p = GENTE[DIANA];
-      document.getElementById("detFoto").src = p.f;
-      document.getElementById("detNombre").textContent = p.n + " " + p.a;
-      document.getElementById("detDatos").innerHTML =
-        p.t + " · Promoción de <b>" + p.y + "</b>";
-      await espera(160);
-      detalle.classList.add("visible");
-
-      await espera(4200);
-    }
-
-    let corriendo = false;
-    const obsArch = new IntersectionObserver(async es => {
-      for (const e of es) {
-        if (!e.isIntersecting || corriendo) continue;
-        corriendo = true;
-        if (menosMovimiento) {
-          // Sin animación: se enseña el resultado directamente.
-          tecleado.innerHTML = BUSCA;
-          tecleado.classList.remove("vacio");
-          nRes.textContent = "1";
-          fichas.forEach((f, k) => f.classList.toggle("fuera", k !== DIANA));
-          fichas[DIANA].classList.add("elegida");
-          const p = GENTE[DIANA];
-          document.getElementById("detFoto").src = p.f;
-          document.getElementById("detNombre").textContent = p.n + " " + p.a;
-          document.getElementById("detDatos").innerHTML = p.t + " · Promoción de <b>" + p.y + "</b>";
-          detalle.classList.add("visible");
-          return;
-        }
-        // Mientras la sección esté a la vista, se repite.
-        while (document.body.contains(ventana)) {
-          await actuar();
-          const r = ventana.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > innerHeight) break;   // fuera de pantalla: descansa
-        }
-        corriendo = false;
-      }
-    }, { threshold: 0, rootMargin: "-45% 0px -45% 0px" });
-    obsArch.observe(ventana);
-  }
-
-  /* ------------------------------------------- Lupa: fotos a tamaño completo */
-  const lupa = document.getElementById("lupa");
-  if (lupa) {
-    const marco = lupa.querySelector("img");
-    const pie = lupa.querySelector(".pie");
-    const ampliables = [...document.querySelectorAll(".tira-retratos img")];
-    let actual = 0;
-
-    const pintar = () => {
-      const el = ampliables[actual];
-      marco.src = el.dataset.grande || el.src;
-      marco.alt = el.alt;
-      pie.textContent = el.alt + " · " + (actual + 1) + " de " + ampliables.length;
-    };
-    const abrir = i => {
-      actual = i;
-      pintar();
-      lupa.classList.add("abierta");
-      document.body.style.overflow = "hidden";
-    };
-    const cerrar = () => {
-      lupa.classList.remove("abierta");
-      document.body.style.overflow = "";
-    };
-    const mover = d => {
-      actual = (actual + d + ampliables.length) % ampliables.length;
-      pintar();
-    };
-
-    ampliables.forEach((img, i) => {
-      img.addEventListener("click", () => abrir(i));
-    });
-    lupa.querySelector(".cerrar").addEventListener("click", cerrar);
-    lupa.querySelector(".izq").addEventListener("click", () => mover(-1));
-    lupa.querySelector(".der").addEventListener("click", () => mover(1));
-    // Tocar el fondo cierra; tocar la foto o los botones, no.
-    lupa.addEventListener("click", e => { if (e.target === lupa) cerrar(); });
-    addEventListener("keydown", e => {
-      if (!lupa.classList.contains("abierta")) return;
-      if (e.key === "Escape") cerrar();
-      if (e.key === "ArrowRight") mover(1);
-      if (e.key === "ArrowLeft") mover(-1);
-    });
-  }
+    boton.disabled = true; boton.textContent = "Enviando…";
+    estado.className = "estado";
+    fetch(DESTINO, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ tipo: "llamada", seg: 9 }, datos)) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); gracias(); })
+      .catch(function () {
+        boton.disabled = false; boton.textContent = "Pedir que me llaméis";
+        estado.className = "estado mal";
+        estado.innerHTML = 'No se ha podido enviar. Vuelve a probar en un momento o escríbenos a <a href="mailto:hola@dorla.es">hola@dorla.es</a>.';
+      });
+  });
 })();
 </script>
 
+<!-- Cloudflare Web Analytics (19-nov-2026): sin cookies; solo en dorla.es. -->
 <script>
-/* Trailer: la capa de play arranca el vídeo y desaparece; a partir de ahí,
-   pulsar sobre la imagen alterna reproducción y pausa. */
-(function(){
-  const caja = document.querySelector('.trailer');
-  if(!caja) return;
-  const video = caja.querySelector('video');
-  const boton = caja.querySelector('.play');
-  boton.addEventListener('click', () => video.play());
-  video.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
-  video.addEventListener('play',  () => caja.classList.add('sonando'));
-  video.addEventListener('ended', () => caja.classList.remove('sonando'));
-})();
+if (location.hostname.indexOf("dorla.es") > -1) {
+  var s = document.createElement("script"); s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", '{"token": "c683038ca4e741ab940b98e2be853d4c"}'); document.body.appendChild(s);
+}
 </script>
-<!-- Cloudflare Web Analytics (19-nov-2026): sin cookies; a mano porque la web no pasa por Cloudflare -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c683038ca4e741ab940b98e2be853d4c"}'></script>
 <!-- Contador propio (19-nov-2026): qué secciones se ven y qué enlaces se pulsan. No guarda nada en el dispositivo ni datos personales: solo cuántas veces. -->
 <script>
 (function () {
@@ -1758,9 +1029,10 @@ footer.pie .wrap{
     if (!a) return;
     var href = a.getAttribute("href") || "";
     var que = href.charAt(0) === "#" ? href : href ? (a.hostname || href).replace(/^www\./, "") : (a.getAttribute("aria-label") || a.textContent || "boton").trim().toLowerCase();
-    avisa("clic", que.replace(/[^a-z0-9áéíóúñü_.:#/ -]/gi, "").slice(0, 60));
-  }, true);
+    avisa("clic", que);
+  });
 })();
 </script>
-</body>
+<script src="luz.js"></script>
+<script src="beneficios.js"></script></body>
 </html>

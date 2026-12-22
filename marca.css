@@ -1,0 +1,47 @@
+.marca span{font-size:26px;letter-spacing:.105em}
+.marca svg{width:37px;color:var(--oro-oscuro)}
+.sobre .marca svg{color:#e9c483}
+.op-firma .marca span{letter-spacing:.18em;font-size:27px;font-weight:600}
+.op-firma .marca span::after{content:'';display:block;margin:-6px 5px 5px 0;height:1px;background:linear-gradient(90deg,transparent,#dcae67,transparent)}
+.op-firma .promesa strong{display:block;color:#f1d19a;font:600 clamp(28px,2.4vw,48px)/1.4 var(--serif);letter-spacing:.2em;padding-left:.2em}
+.op-firma .promesa p{font-size:clamp(20px,1.8vw,31px);margin-top:5svh}
+.marca .beca{width:30px}
+.galeria,.tejido{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.medallon{position:absolute;width:min(14vw,23svh);aspect-ratio:.77;border-radius:50%;border:1px solid #e8c17b;outline:1px solid #cfa86275;outline-offset:6px;overflow:hidden;background:#1a3353;opacity:calc(var(--brillo,.15) * 1.65)}
+.medallon img{width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.85}
+.medallon:nth-child(1){left:10%;top:5%}
+.medallon:nth-child(2){left:3.4%;top:50%;transform:translateY(-50%)}
+.medallon:nth-child(3){left:10%;bottom:5%}
+.medallon:nth-child(4){right:10%;top:5%}
+.medallon:nth-child(5){right:3.4%;top:50%;transform:translateY(-50%)}
+.medallon:nth-child(6){right:10%;bottom:5%}
+.galeria{mask-image:linear-gradient(transparent 3%,black 37% 63%,transparent 97%)}
+.tejido{opacity:calc(.63 + var(--brillo,.15)*2);mask-image:linear-gradient(to right,#000 5%,transparent 46% 54%,#000 95%)}
+@media(prefers-reduced-motion:no-preference){
+ .tejido{animation:hilo 12s ease-in-out infinite alternate;transform-origin:50% 100%}
+ @keyframes hilo{from{transform:scaleY(.9)}to{transform:scaleY(1.09)}}
+ .pausa .tejido{animation-play-state:paused}
+}
+@media(max-aspect-ratio:1/1){
+ .galeria{mask-image:linear-gradient(90deg,transparent,black 36% 64%,transparent)}
+ .medallon{width:min(19vw,12svh);translate:-50% -50%}
+ .galeria .medallon:nth-child(n){left:50%;top:18%;transform:none}
+ .galeria .medallon:nth-child(n+4){top:81%}
+ .galeria .medallon:nth-child(3n+1){left:24%}
+ .galeria .medallon:nth-child(3n){left:76%}
+ .tejido{top:30%;height:70%}
+}
+@media(max-width:650px){
+ .marca span,.op-firma .marca span{font-size:21px}
+ .marca svg{width:31px}
+ .marca .beca{width:25px}
+ .op-firma .promesa p{font-size:18px}
+ .op-firma .promesa strong{font-size:26px}
+}
+@media(max-height:650px) and (orientation:portrait){
+ .medallon{width:8svh}
+ .galeria .medallon:nth-child(n){top:19%}
+ .galeria .medallon:nth-child(n+4){top:82%}
+ .op-orla .promesa h1{font-size:9svh}
+ .op-orla .promesa p{margin-top:3svh}
+}

@@ -1,0 +1,44 @@
+.casos{display:flex;gap:clamp(18px,2vw,34px);margin-top:24px}
+.casos button,.repetir{color:inherit;background:transparent;cursor:pointer;font:500 15px var(--sans);min-height:44px;padding:0;border:0}
+.casos button{color:#c5cfdf;border-bottom:1px solid #fff3}
+.casos button:hover,.casos button[aria-pressed=true]{color:var(--oro-vivo);border-color:currentColor}
+.ejemplo{position:relative}
+.peticion{display:flex;gap:3.2cqi;align-items:center;margin:auto;width:94%;text-align:left}
+.peticion img{flex:none;width:14cqi;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:top;background:white}
+.peticion b{font:600 max(13px,3cqi) var(--sans);color:var(--oro-vivo)}
+.peticion p{font:500 max(21px,5.1cqi)/1.13 var(--serif);color:var(--crema);margin-top:4px}
+.paso-dorla{display:flex;align-items:center;gap:12px;margin:4.7cqi 0 4cqi 8%;font:500 max(13px,3.05cqi)/1.3 var(--sans);color:#dbe4f3}
+.paso-dorla svg{color:var(--oro-vivo);width:4cqi}
+.mini-orla{display:flex;justify-content:center;gap:4%;font:600 max(14px,3.65cqi)/1.12 var(--serif);text-align:center}
+.mini-orla>div{width:30.5%}
+.mini-orla img{width:84%;aspect-ratio:.8;object-fit:cover;object-position:top;border-radius:50%;outline:1px solid #c69d63;outline-offset:3px;margin:1cqi auto 3.2cqi}
+.mini-orla .persona{order:0}
+.mini-orla>div:last-child{order:1}
+.persona em{font-weight:700;color:#79531b;background:#f7e3bb;font-style:normal;padding:0 .14em}
+.confirmado{margin-top:5cqi;border-top:1px solid var(--borde);padding-top:4cqi;display:flex;gap:2cqi;align-items:center;justify-content:center;font:550 max(13px,3.2cqi)/1.35 var(--sans);text-align:center}
+.confirmado svg{width:4.8cqi;color:#80602e;flex:none}
+.repetir{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--oro-oscuro);margin:14px auto 0}
+.oscuro .repetir{color:#e4c384}
+.repetir svg{width:16px}
+.repetir:hover{text-decoration:underline}
+.muestra{width:100%;min-width:0}
+@media(prefers-reduced-motion:no-preference){
+ .js .ani :is(.x-pop,.x-entra,.x-encaja,.x-fuera){animation-delay:calc(.12s + 2.45 * var(--t,0s))}
+ .js .ani .x-encaja{animation-duration:.65s}
+ .js .ani .x-entra{animation-duration:.58s}
+ .js .t-toque{animation-delay:1.04s}
+ .js .t-barra i{animation-delay:2.5s}
+ .js .u-barra i{animation-duration:1.7s}
+ .js .ejemplo .peticion{animation:sube .6s var(--salida) both}
+ .js .ejemplo .paso-dorla{animation:sube .55s var(--salida) .6s both}
+ .js .ejemplo .persona em,.js .ejemplo.alta .persona{animation:sube .6s var(--salida) 1.25s both;display:inline-block}
+ .js .ejemplo .confirmado{animation:sube .55s var(--salida) 2s both}
+ .js .ejemplo.baja .persona{animation:salir .65s ease 1.15s both}
+ .js .baja .mini-orla>div:first-child{animation:juntar .7s var(--salida) 1.6s both}
+ .js .baja .mini-orla>div:last-child{animation:juntar .7s var(--salida) 1.6s both;--dir:-56%}
+ @keyframes juntar{to{transform:translateX(var(--dir,56%))}}
+ @keyframes salir{to{opacity:0;transform:scale(.8)}}
+ @keyframes sube{from{opacity:0;transform:translateY(7px)}}
+}
+@media(prefers-reduced-motion:reduce){.baja .persona,.repetir{display:none}}
+.bloque:target:focus{outline:none}
