@@ -527,7 +527,7 @@ strong{font-weight:600;color:var(--marino)}
 <link rel="stylesheet" href="marca.css">
 <link rel="stylesheet" href="ejemplos.css">
 <link rel="stylesheet" href="beneficios.css">
-<link rel="stylesheet" href="informe.css">
+<link rel="stylesheet" href="informe.css?v=14">
 </head>
 <body class="op-firma">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -628,42 +628,51 @@ strong{font-weight:600;color:var(--marino)}
       </article>
       <article id="balance" class="informe oscuro" aria-labelledby="tit-balance">
         <h3 id="tit-balance">Tu campaña de orlas, en números.</h3>
-        <p class="inf-intro">Contesta en un minuto y te mandamos un informe hecho para tu estudio: las horas que puedes recuperar y lo que puedes ganar. Es gratis y te lo quedas, trabajes o no con DORLA.</p>
+        <p class="inf-intro">Siete preguntas fáciles y te mandamos un informe hecho para ti: las horas que puedes recuperar y lo que puedes ganar. Es gratis, trabajes o no con DORLA.</p>
         <div class="inf-grid">
           <div>
-            <div id="inf-cab"><ol class="inf-pasos" aria-hidden="true"><li></li><li></li><li></li><li></li></ol></div>
+            <div id="inf-cab" aria-hidden="true"><ol class="inf-pasos"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><p id="inf-num">1 de 7</p></div>
             <div class="tira" aria-hidden="true"><strong id="t-n"></strong><span id="t-t"></span></div>
             <form class="inf-form" id="informe" novalidate>
-              <fieldset><legend tabindex="-1"><span class="solo-lector">Paso 1 de 4. </span>¿Cómo es tu campaña?</legend>
-                <div class="inf-q"><label for="inf-alumnos">Alumnos que fotografías al año <output id="o-alumnos" for="inf-alumnos"></output></label><input id="inf-alumnos" type="range" min="50" max="4000" step="50" value="600"></div>
-                <div class="inf-q"><label for="inf-orlas">Orlas que entregas al año <output id="o-orlas" for="inf-orlas"></output></label><input id="inf-orlas" type="range" min="1" max="100" value="12"></div>
+              <fieldset><legend tabindex="-1"><span class="solo-lector">Pregunta 1 de 7. </span>¿Quién eres?</legend>
+                <div class="tarj tres"><label><input type="radio" name="quien" value="cuenta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg><b>Trabajo por mi cuenta</b></span></label><label><input type="radio" name="quien" value="estudio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 5.5 5h13L20 10M5 10v9h14v-9M4 10h16M10 19v-5h4v5"/></svg><b>Tengo un estudio</b></span></label><label><input type="radio" name="quien" value="otra"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H11l-4 4v-4H5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><b>Otra cosa</b><small>Nos lo cuentas al final</small></span></label></div>
               </fieldset>
-              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Paso 2 de 4. </span>¿Cuánto te lleva cada orla?</legend>
-                <div class="inf-q"><label for="inf-horas">Correos, listas, retoque y montaje, sin contar la sesión <output id="o-horas" for="inf-horas"></output></label><input id="inf-horas" type="range" min="1" max="30" step="0.5" value="8"></div>
-                <div class="inf-q" role="group" aria-labelledby="q-monta"><p id="q-monta">¿Quién monta la orla?</p><div class="fichas"><label><input type="radio" name="monta" value="yo"><span>La monto yo</span></label><label><input type="radio" name="monta" value="pago"><span>Pago a alguien</span></label><label><input type="radio" name="monta" value="otro"><span>La universidad o la imprenta</span></label></div></div>
-                <div class="campo" id="inf-paga" hidden><label for="inf-coste">¿Cuánto pagas por orla, en euros? <span class="opc">(opcional)</span></label><input id="inf-coste" aria-describedby="inf-aviso" type="number" inputmode="decimal" min="0" max="5000" step="any" placeholder="Por ejemplo, 40"></div>
+              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Pregunta 2 de 7. </span>¿Para quién haces orlas?</legend><p class="ayuda">Marca todos los que quieras.</p>
+                <div class="tarj dos-t"><label><input type="checkbox" name="centros" value="universidades"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5z"/><path d="M6.5 11.6V16c1.5 1.7 3.4 2.5 5.5 2.5s4-.8 5.5-2.5v-4.4M21.5 9.5V15"/></svg><b>Universidades</b></span></label><label><input type="checkbox" name="centros" value="institutos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"/></svg><b>Institutos</b></span></label><label><input type="checkbox" name="centros" value="colegios"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V9.5a5 5 0 0 1 10 0V20zM9.5 5V3.5h5V5M9 14h6v6M9 14v6M10 9.5h4"/></svg><b>Colegios</b></span></label><label><input type="checkbox" name="centros" value="otros"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 10h5v10M3 20h18M8 9h3M8 13h3M8 17h3"/></svg><b>Otros centros</b></span></label></div>
               </fieldset>
-              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Paso 3 de 4. </span>¿Qué te gustaría quitarte de encima?</legend>
-                <div class="inf-q" role="group" aria-label="Tareas que te gustaría dejar"><p>Marca todo lo que quieras.</p><div class="fichas"><label><input type="checkbox" name="tareas" value="nombres"><span>Nombres y listas</span></label><label><input type="checkbox" name="tareas" value="citas"><span>Citas y cambios</span></label><label><input type="checkbox" name="tareas" value="correos"><span>Correos y dudas</span></label><label><input type="checkbox" name="tareas" value="retoques"><span>Peticiones de retoque</span></label><label><input type="checkbox" name="tareas" value="maqueta"><span>Montar la orla</span></label><label><input type="checkbox" name="tareas" value="pedidos"><span>Pedidos de copias</span></label></div></div>
-                <div class="inf-q" role="group" aria-labelledby="q-extras"><p id="q-extras">¿Vendes hoy copias o algún extra?</p><div class="fichas"><label><input type="radio" name="extras" value="si"><span>Sí</span></label><label><input type="radio" name="extras" value="poco"><span>Alguna suelta</span></label><label><input type="radio" name="extras" value="no"><span>Todavía no</span></label></div></div>
+              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Pregunta 3 de 7. </span>¿Cuántas haces al año?</legend><p class="ayuda">A ojo nos vale.</p>
+                <div class="inf-q"><label for="inf-orlas">Orlas <output id="o-orlas" for="inf-orlas"></output></label><div class="desl"><button type="button" data-de="inf-orlas" data-suma="-1" aria-label="Una orla menos">−</button><input id="inf-orlas" type="range" min="1" max="100" step="1" value="12"><button type="button" data-de="inf-orlas" data-suma="1" aria-label="Una orla más">+</button></div></div><div class="inf-q"><label for="inf-alumnos">Alumnos en total <output id="o-alumnos" for="inf-alumnos"></output></label><div class="desl"><button type="button" data-de="inf-alumnos" data-suma="-1" aria-label="50 alumnos menos">−</button><input id="inf-alumnos" type="range" min="50" max="4000" step="50" value="600"><button type="button" data-de="inf-alumnos" data-suma="1" aria-label="50 alumnos más">+</button></div></div>
+              <p class="ayuda" id="ay-pocos" role="status" hidden>¿Seguro? Salen muy pocos alumnos por orla.</p>
               </fieldset>
-              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Paso 4 de 4. </span>¿Dónde te mandamos tu informe?</legend>
+              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Pregunta 4 de 7. </span>¿Quién monta la orla?</legend><p class="ayuda">Montarla es colocar las fotos y los nombres en la lámina.</p>
+                <div class="tarj tres"><label><input type="radio" name="monta" value="yo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><path d="M7 8.5h2v2.5H7zM11 8.5h2v2.5h-2zM15 8.5h2v2.5h-2zM7 14h2v2.5H7zM11 14h2v2.5h-2zM15 14h2v2.5h-2z"/></svg><b>La monto yo</b></span></label><label><input type="radio" name="monta" value="pago"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.4-3.600 2.800-5.500 6-5.500 1.300 0 2.500.3 3.500.9"/><circle cx="17" cy="16.500" r="4"/><path d="M18.500 15.100c-1.600-1-3.200 0-3.200 1.400s1.600 2.400 3.200 1.400M14.500 16.500h2.500"/></svg><b>Se lo encargo a alguien</b></span></label><label><input type="radio" name="monta" value="otro"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v6H7z"/></svg><b>El centro o la imprenta</b></span></label></div><div class="campo" id="inf-paga" hidden><label for="inf-coste">¿Cuánto te cobra por montar cada orla?</label><p class="ayuda" id="ay-coste">Si no lo sabes, déjalo vacío.</p><div class="euros"><input id="inf-coste" aria-describedby="ay-coste inf-aviso" type="number" inputmode="decimal" min="0" max="5000" step="any" placeholder="Ej.: 40"><span aria-hidden="true">€ por orla</span></div></div>
+              </fieldset>
+              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Pregunta 5 de 7. </span>¿Cuántas horas te lleva cada orla?</legend><p class="ayuda" id="ay-horas"></p>
+                <div class="inf-q"><label for="inf-horas">Horas por orla <output id="o-horas" for="inf-horas"></output></label><div class="desl"><button type="button" data-de="inf-horas" data-suma="-1" aria-label="Media hora menos">−</button><input id="inf-horas" type="range" min="1" max="30" step="0.5" value="8"><button type="button" data-de="inf-horas" data-suma="1" aria-label="Media hora más">+</button></div></div>
+              </fieldset>
+              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Pregunta 6 de 7. </span>¿Qué te quitarías de encima?</legend><p class="ayuda">Marca todo lo que quieras.</p>
+                <div class="tarj tres"><label><input type="checkbox" name="tareas" value="nombres"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.500h11M9 12h11M9 17.500h11M4 6.500l1 1 1.800-2M4 12l1 1 1.800-2M4 17.500l1 1 1.800-2"/></svg><b>Nombres y listas</b></span></label><label><input type="checkbox" name="tareas" value="citas"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14" rx="1"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4M12 13v2.500l2 1"/></svg><b>Citas y cambios</b></span></label><label><input type="checkbox" name="tareas" value="correos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="1"/><path d="m4 6.500 8 6.500 8-6.500"/></svg><b>Correos y dudas</b></span></label><label><input type="checkbox" name="tareas" value="retoques"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 10.500-10.500M14 7l3 3M18 3.500v3M16.500 5h3M7 4.500v3M5.500 6h3M19 13v3M17.500 14.500h3"/></svg><b>Peticiones de retoque</b></span></label><label><input type="checkbox" name="tareas" value="maqueta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><path d="M7 8.5h2v2.5H7zM11 8.5h2v2.5h-2zM15 8.5h2v2.5h-2zM7 14h2v2.5H7zM11 14h2v2.5h-2zM15 14h2v2.5h-2z"/></svg><b>Montar la orla</b></span></label><label><input type="checkbox" name="tareas" value="pedidos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h11v13H8z"/><path d="M5 7v13h11M10.500 13.500l2.500-3 2 2 1-1 1 1.500"/></svg><b>Pedidos de copias</b></span></label></div>
+              </fieldset>
+              <fieldset hidden><legend tabindex="-1"><span class="solo-lector">Pregunta 7 de 7. </span>¿Dónde te mandamos tu informe?</legend>
                 <div class="dos"><div class="campo"><label for="inf-nombre">Tu nombre</label><input id="inf-nombre" aria-describedby="inf-aviso" type="text" autocomplete="name" maxlength="80"></div>
                 <div class="campo"><label for="inf-estudio">Estudio <span class="opc">(opcional)</span></label><input id="inf-estudio" type="text" autocomplete="organization" maxlength="80"></div></div>
                 <div class="campo"><label for="inf-correo">Correo</label><input id="inf-correo" aria-describedby="inf-aviso" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
                 <div class="campo"><label for="inf-telefono">Teléfono <span class="opc">(solo si quieres que te llamemos)</span></label><input id="inf-telefono" aria-describedby="inf-aviso" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></div>
+                <div class="campo"><label for="inf-coment"><span id="l-coment">¿Quieres contarnos algo más?</span> <span class="opc">(opcional)</span></label><textarea id="inf-coment" rows="3" maxlength="600" placeholder="Cómo trabajas, qué te preocupa o qué te gustaría que hiciera DORLA"></textarea></div>
                 <div class="trampa" aria-hidden="true"><label>No rellenar<input id="inf-web" type="text" tabindex="-1" autocomplete="off"></label></div>
               </fieldset>
               <p class="inf-aviso" id="inf-aviso" role="alert"></p>
               <div class="inf-bot"><button class="boton oro" type="submit" id="inf-sig">Siguiente</button><button class="inf-atras" type="button" id="inf-atras" hidden>Atrás</button></div>
-              <p class="legal" id="inf-legal">Responsable: Juan Salinas Verano (DORLA). Usamos tus respuestas para preparar y mandarte el informe, y el teléfono, si lo dejas, para llamarte. No se los damos a nadie. <a href="privacidad/#fotografos">Privacidad</a></p>
+              <p class="legal" id="inf-legal">Responsable: Juan Salinas Verano (DORLA). Usamos tus respuestas para preparar y mandarte el informe, y el teléfono, si lo dejas, para llamarte. No se los damos a nadie. <a href="privacidad/#fotografos" target="_blank" rel="noopener">Privacidad</a></p>
             </form>
             <div class="inf-fin" id="inf-fin" hidden><h4 id="fin-nombre" tabindex="-1">Gracias.</h4><p>Lo revisamos a mano, así que te llegará en uno o dos días laborables a <strong id="fin-correo"></strong>.</p><p>Si los números dicen que DORLA no te compensa, también te lo diremos.</p></div>
           </div>
           <div class="hoja" aria-live="off">
             <p class="sup"><span>Informe de campaña</span><span>DORLA</span></p>
-            <h4 id="h-quien">Para tu estudio</h4>
-            <div class="grande"><strong id="h-horas"></strong><span id="h-texto"></span></div>
+            <h4 id="h-quien">Para tu estudio</h4><p class="sitio" id="h-sitio" hidden></p>
+            <p class="vacia" id="h-vacia">Contesta y verás cómo se va rellenando con tus datos.</p>
+            <div class="laminas" id="h-laminas" aria-hidden="true" hidden></div>
+            <div class="grande" id="h-grande" hidden><strong id="h-horas"></strong><span id="h-texto"></span></div>
             <p class="tit" id="h-tit" hidden>Quieres quitarte de encima</p><ul id="h-lista" hidden></ul>
             <div class="luego"><b>En el correo te contamos</b><p>Qué horas puedes recuperar, qué puedes ganar con los extras y qué cuesta DORLA, sin letra pequeña.</p></div>
           </div>
@@ -843,7 +852,7 @@ strong{font-weight:600;color:var(--marino)}
   <div class="lienzo" id="lienzoLupa"></div>
 </dialog>
 
-<script src="informe.js"></script>
+<script src="informe.js?v=14"></script>
 <script>
 (function () {
   "use strict";
