@@ -49,15 +49,10 @@
 .c-cab{text-align:center;max-width:820px;margin:auto}.contacto .c-cab h2{font-size:clamp(42px,6vw,84px);letter-spacing:-.035em;line-height:1.02}
 .c-cab .inf-intro{margin:22px auto 0;max-width:54ch;text-wrap:balance}
 .contacto #balance.informe{background:#0c1629;border:1px solid #ffffff1c;margin-top:clamp(34px,4vw,56px)}
-.modos{display:inline-flex;padding:5px;border-radius:99px;background:#ffffff12;margin-bottom:clamp(26px,3vw,42px)}
-.modos button{border:0;background:none;color:#DCE1EA;font:600 16px/1.2 var(--sans);padding:14px 24px;border-radius:99px;cursor:pointer;min-height:46px}
-.modos button[aria-pressed=true]{background:var(--oro-vivo);color:var(--marino)}.modos button:focus-visible{outline:2px solid var(--crema);outline-offset:3px}
-#balance .inf-grid{margin-top:0}#balance .llamada{background:none;border:0;padding:0;box-shadow:none}
-#balance #m-llamada .hoja p:not(.sup){font-size:17px;line-height:1.5;color:var(--gris)}
-#balance #m-llamada .hoja p.sup{color:var(--oro-oscuro)}
+#balance .inf-grid{margin-top:0}
 .contacto .alt{text-align:center}
 @media(max-width:820px){.ventaja,.ventaja:nth-child(even){grid-template-columns:minmax(0,1fr);gap:28px}.ventaja:nth-child(even)>div:first-child{order:0}.desdeuna{grid-template-columns:1fr;justify-items:center;gap:18px}.una{width:46%}.desdeuna .f{transform:rotate(90deg)}.varias{width:92%}}
-@media(max-width:560px){.modos{display:flex}.modos button{flex:1;padding:12px 8px;font-size:15px}.cola .primera{padding:18px 16px;gap:14px}.cola .primera img{width:62px;height:62px}.cola em{padding:9px 12px;font-size:14px}.cola .primera b{font-size:20px}.dia{grid-template-columns:5.4em 1fr 5em;gap:8px}}
+@media(max-width:560px){.cola .primera{padding:18px 16px;gap:14px}.cola .primera img{width:62px;height:62px}.cola em{padding:9px 12px;font-size:14px}.cola .primera b{font-size:20px}.dia{grid-template-columns:5.4em 1fr 5em;gap:8px}}
 @media(prefers-reduced-motion:no-preference){.js .ani-dias .d-barra i{animation:llena 1.3s var(--salida) .2s both}@keyframes llena{from{transform:scaleX(0)}}
  .js .cola .primera{animation:cuela .8s var(--salida) .35s both}@keyframes cuela{from{transform:translateY(190px) scale(.9)}}}
 @media(prefers-reduced-motion:reduce){.lente img{transition:none}}

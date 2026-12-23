@@ -3,7 +3,6 @@
 (function () {
   "use strict";
   var DESTINO = "https://n8n.srv1738995.hstgr.cloud/webhook/dorla-informe";
-  window.DORLA_DESTINO = DESTINO;
   var f = document.getElementById("informe"); if (!f) return;
   var el = function (id) { return document.getElementById(id); };
   var pasos = [].slice.call(f.querySelectorAll("fieldset")), puntos = [].slice.call(document.querySelectorAll(".inf-pasos li"));
@@ -19,7 +18,12 @@
   // Horas que cuenta cada tramo; se ven en la propia tarjeta. «No lo sé» no lleva cifra en la web.
   var TRAMO = { tarde: 4, dia: 8, dos: 16, semana: 40 }, ajeno = function () { return !!uno("monta") && uno("monta") !== "yo"; };
   var txt = function (id) { return el(id).value.trim(); };
-  var CUANTAS = 2, MONTA = 3, HORAS = 4, TAREAS = 5;
+  var CUANTAS = 3, MONTA = 4, HORAS = 5, TAREAS = 6, enviado = "";
+  // Une el contacto que deja al empezar con las respuestas que da después.
+  var visita = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+  var contacto = function () { return { nombre: txt("inf-nombre"), estudio: txt("inf-estudio"), correo: txt("inf-correo"), telefono: txt("inf-telefono"), web_alt: el("inf-web").value, visita: visita }; };
+  var manda = function (d) { return fetch(DESTINO, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ seg: Math.round((Date.now() - inicio) / 1000) }, contacto(), d)) }).then(function (r) { if (!r.ok) throw 0; }); };
+  var rotulo = function () { return paso === 0 ? "Quiero que hablemos" : paso === pasos.length - 1 ? "Recibir mi informe" : "Siguiente"; };
   function pinta() {
     var al = +el("inf-alumnos").value, or = +el("inf-orlas").value, h = TRAMO[uno("tramo")] || 0;
     el("o-alumnos").textContent = num(al) + (al >= 4000 ? " o más" : ""); el("o-orlas").textContent = num(or) + (or >= 100 ? " o más" : "");
@@ -48,7 +52,8 @@
     
     if (paso >= HORAS && uno("tramo") === "ns") el("h-texto").textContent += " Las horas las calculamos nosotros.";
     el("h-tit").hidden = !li.length;
-    el("inf-legal").hidden = paso < pasos.length - 1;
+    el("inf-legal").hidden = el("inf-luego").hidden = paso > 0;
+    el("regalo").hidden = paso > 0; el("hoja").classList.toggle("envuelta", paso === 0);
     el("h-lista").innerHTML = li.map(function (t) { return "<li>" + marca + "<span>" + t + "</span></li>"; }).join("");
     el("h-lista").hidden = !li.length;
   }
@@ -56,25 +61,26 @@
     if (foco) cambio = Date.now();
     paso = n;
     pasos.forEach(function (p, i) { p.hidden = i !== n; });
-    puntos.forEach(function (p, i) { p.classList.toggle("hecho", i <= n); });
-    atras.hidden = n === 0; sig.textContent = n === pasos.length - 1 ? "Quiero mi informe" : "Siguiente";
-    el("inf-num").textContent = (n + 1) + " de " + pasos.length; aviso.textContent = ""; pinta();
+    puntos.forEach(function (p, i) { p.classList.toggle("hecho", i < n); });
+    atras.hidden = n === 0; sig.textContent = rotulo(); el("inf-cab").hidden = n === 0;
+    el("inf-recibido").hidden = n !== 1;
+    el("inf-num").textContent = n + " de " + (pasos.length - 1); aviso.textContent = ""; pinta();
     document.querySelector(".inf-intro").classList.toggle("ya", n > 0);
     if (foco) { var l = pasos[n].querySelector("legend"); l.focus({ preventScroll: true }); var y = el("inf-cab").getBoundingClientRect().top; if (y < 80 || y > innerHeight * .25) scrollTo({ top: scrollY + y - 100, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   }
   var correoOk = function () { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el("inf-correo").value.trim()); };
   function falta() {
-    if (paso === 0 && !uno("quien")) { senala("[name=quien]"); return "Elige la que más se parezca a ti."; }
-    if (paso === 1 && !centros().length) { senala("[name=centros]"); return "Marca al menos uno."; }
+    if (paso === 1 && !uno("quien")) { senala("[name=quien]"); return "Elige la que más se parezca a ti."; }
+    if (paso === 2 && !centros().length) { senala("[name=centros]"); return "Marca al menos uno."; }
     if (paso === MONTA && !uno("monta")) { senala("[name=monta]"); return "Elige una de las cuatro."; }
     if (paso === MONTA && ajeno() && !uno("paga")) { senala("[name=paga]"); return "Dinos si lo pagas tú."; }
     if (paso === HORAS && !uno("tramo")) { senala("[name=tramo]"); return "Elige la que más se parezca. Si dudas, «No lo sé» también vale."; }
     if (paso === MONTA && ajeno() && uno("paga") === "si" && !el("inf-coste").checkValidity()) { el("inf-coste").setAttribute("aria-invalid", "true"); el("inf-coste").focus(); return "Revisa el precio: tiene que ser un número entre 0 y 5.000."; }
-    if (paso === pasos.length - 1) {
+    if (paso === 0) {
       var n = el("inf-nombre"), c = el("inf-correo"), a = n.value.trim().length > 1, b = correoOk();
-      n.setAttribute("aria-invalid", !a); c.setAttribute("aria-invalid", !b);
-      if (!a) { n.focus(); return "Escribe tu nombre."; } if (!b) { c.focus(); return "Revisa el correo: ahí te mandamos el informe."; }
-      var t = el("inf-telefono"), d = t.value.replace(/\D/g, ""); if (t.value.trim() && d.length < 9) { t.setAttribute("aria-invalid", "true"); t.focus(); return "Revisa el teléfono: nos hacen falta al menos 9 cifras. También puedes dejarlo vacío."; }
+      var t = el("inf-telefono"), k = t.value.replace(/\D/g, "").length >= 9;
+      n.setAttribute("aria-invalid", !a); t.setAttribute("aria-invalid", !k); c.setAttribute("aria-invalid", !b);
+      if (!a) { n.focus(); return "Escribe tu nombre."; } if (!k) { t.focus(); return "Revisa el teléfono: nos hacen falta al menos 9 cifras."; } if (!b) { c.focus(); return "Revisa el correo: ahí te mandamos el informe."; }
     }
     return "";
   }
@@ -95,12 +101,27 @@
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var m = falta(); if (m) { aviso.textContent = m; return; }
+    if (paso === 0) {
+      // El contacto se guarda ya: si luego no contesta las preguntas, le llamamos igual.
+      var firma = [txt("inf-nombre"), txt("inf-estudio"), txt("inf-telefono"), txt("inf-correo")].join("|");
+      if (firma === enviado) { ir(1, true); return; }
+      sig.disabled = true; sig.textContent = "Enviando…";
+      setTimeout(function () {
+        manda({ tipo: "datos" }).then(function () {
+          enviado = firma; sig.disabled = false;
+          el("inf-recibido").innerHTML = "<b></b> Contesta seis preguntas rápidas y preparamos tu regalo.";
+          el("inf-recibido").firstChild.textContent = "Recibido, " + txt("inf-nombre").split(" ")[0] + ". Te llamamos.";
+          ir(1, true);
+        }).catch(function () { sig.disabled = false; sig.textContent = rotulo(); aviso.textContent = "No se ha podido enviar. Tus datos siguen aquí: vuelve a probar en un momento."; });
+      }, Math.max(0, 4600 - (Date.now() - inicio)));
+      return;
+    }
     if (paso < pasos.length - 1) { ir(paso + 1, true); return; }
     sig.disabled = true; sig.textContent = "Enviando…";
-    var d = { tipo: "informe", quien: uno("quien"), centros: centros(), comentario: el("inf-coment").value.trim(), alumnos: +el("inf-alumnos").value, orlas: +el("inf-orlas").value, horas: TRAMO[uno("tramo")] || null, tramo: uno("tramo"), monta: uno("monta"), paga: ajeno() ? uno("paga") : "", coste: ajeno() && uno("paga") === "si" ? +el("inf-coste").value || 0 : 0, quien_otra: uno("quien") === "otra" ? txt("inf-otra") : "", centros_otros: centros().indexOf("otros") >= 0 ? txt("inf-otros") : "", tareas: tareas(), nombre: el("inf-nombre").value.trim(), estudio: el("inf-estudio").value.trim(), correo: el("inf-correo").value.trim(), telefono: el("inf-telefono").value.trim(), web_alt: el("inf-web").value, seg: Math.round((Date.now() - inicio) / 1000) };
-    fetch(DESTINO, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
-      .then(function (r) { if (!r.ok) throw 0; f.hidden = true; el("inf-cab").hidden = true; el("inf-fin").hidden = false; el("fin-nombre").textContent = "Gracias, " + d.nombre.split(" ")[0] + "."; el("fin-correo").textContent = d.correo; el("fin-nombre").focus(); })
-      .catch(function () { sig.disabled = false; sig.textContent = "Quiero mi informe"; sig.focus(); aviso.textContent = "No se ha podido enviar. Tus respuestas siguen aquí: vuelve a probar en un momento."; });
+    var nombre = txt("inf-nombre"), correo = txt("inf-correo"), tel = txt("inf-telefono");
+    manda({ tipo: "informe", quien: uno("quien"), centros: centros(), comentario: txt("inf-coment"), alumnos: +el("inf-alumnos").value, orlas: +el("inf-orlas").value, horas: TRAMO[uno("tramo")] || null, tramo: uno("tramo"), monta: uno("monta"), paga: ajeno() ? uno("paga") : "", coste: ajeno() && uno("paga") === "si" ? +el("inf-coste").value || 0 : 0, quien_otra: uno("quien") === "otra" ? txt("inf-otra") : "", centros_otros: centros().indexOf("otros") >= 0 ? txt("inf-otros") : "", tareas: tareas() })
+      .then(function () { f.hidden = true; el("inf-cab").hidden = true; el("inf-fin").hidden = false; el("fin-nombre").textContent = "Gracias, " + nombre.split(" ")[0] + "."; el("fin-correo").textContent = correo; el("fin-tel").textContent = tel; el("fin-nombre").focus(); })
+      .catch(function () { sig.disabled = false; sig.textContent = rotulo(); sig.focus(); aviso.textContent = "No se ha podido enviar. Tus respuestas siguen aquí: vuelve a probar en un momento."; });
   });
   ir(0);
 })();

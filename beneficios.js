@@ -30,11 +30,14 @@
    if(e.detail===0){lente.style.setProperty('--x','50%');lente.style.setProperty('--y','40%')}else apunta(e);
    pon(!lente.classList.contains('cerca'))});
  }
- const modos=document.querySelectorAll('[data-modo]');
- modos.forEach(m=>m.addEventListener('click',()=>{
-  modos.forEach(x=>x.setAttribute('aria-pressed',x===m));
-  ['informe','llamada'].forEach(k=>{document.getElementById('m-'+k).hidden=document.getElementById('intro-'+k).hidden=k!==m.dataset.modo});
- }));
+ // Copias extra: se puede jugar con las cantidades.
+ const est=document.getElementById('estante');
+ if(est){
+  const ya=()=>{let t=0;est.querySelectorAll('li').forEach(l=>{const n=+l.dataset.n;t+=n;l.querySelector('output').textContent=n;l.classList.toggle('cero',!n);l.querySelector('[data-mas="-1"]').setAttribute('aria-disabled',!n);l.querySelector('[data-mas="1"]').setAttribute('aria-disabled',n>8);const p=l.querySelector('.pieza');
+   while(p.children.length>Math.max(1,Math.min(n,4)))p.lastElementChild.remove();while(p.children.length<Math.min(n,4))p.append(p.firstElementChild.cloneNode(true))});
+   document.getElementById('f-total').textContent=t+(t===1?' copia':' copias')};
+  est.addEventListener('click',e=>{const b=e.target.closest('[data-mas]');if(!b)return;const l=b.closest('li');l.dataset.n=Math.max(0,Math.min(9,+l.dataset.n+ +b.dataset.mas));ya()});ya();
+ }
 
  // La portada es el primer fotograma: pulsar el botón dorado es hacer la foto y arrancar el vídeo.
  const peli=document.getElementById('pelicula');
