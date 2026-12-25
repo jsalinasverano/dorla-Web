@@ -40,13 +40,14 @@
  }
 
  // La portada es el primer fotograma: pulsar el botón dorado es hacer la foto y arrancar el vídeo.
+ // El vídeo (18 MB) no se baja hasta ese momento: por eso lleva preload="none".
  const peli=document.getElementById('pelicula');
  if(peli){
   const b=document.createElement('button');b.type='button';b.className='disparo';b.setAttribute('aria-label','Hacer la foto y ver el vídeo');
   peli.controls=false;peli.after(b);
   const pie=document.getElementById('pie-peli');
   const suelta=()=>{b.remove();peli.controls=true;if(pie)pie.hidden=true};
-  b.addEventListener('click',()=>{const p=peli.play();if(p)p.catch(suelta)});
+  b.addEventListener('click',()=>{b.style.cursor='progress';const p=peli.play();if(p)p.catch(suelta)});
   peli.addEventListener('playing',()=>{const f=document.activeElement===b;suelta();if(f)peli.focus()});
   // Al acabar se queda el logo limpio, sin controles encima, y se puede volver a ver.
   peli.addEventListener('ended',()=>{if(document.fullscreenElement)return;const f=document.activeElement===peli;peli.controls=false;b.className='disparo otra';b.innerHTML='<span>Ver otra vez</span>';b.setAttribute('aria-label','Ver el vídeo otra vez');peli.after(b);if(f)b.focus()});
