@@ -1,5 +1,5 @@
 (()=>{
- const scene=document.querySelector('.portada'), canvas=scene.querySelector('canvas'), ctx=canvas.getContext('2d');
+ const scene=document.querySelector('.portada .escenario'), canvas=scene.querySelector('canvas.luz'), ctx=canvas.getContext('2d');
  if(!ctx)return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'), gold=scene.querySelector('em');
  let w,h,unit,frame,last=0,t=0,x=0,y=0,tx=0,ty=0,visible=true;

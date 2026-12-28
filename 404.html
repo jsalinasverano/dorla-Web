@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esta página no existe · DORLA</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1222">
+<!-- GitHub Pages enseña esta página en cualquier dirección que no exista: las rutas van desde la raíz. -->
+<link rel="stylesheet" href="/tipografia.css?v=18">
+<style>
+:root{--crema:#FCF8F1;--marino:#111F37;--oro-vivo:#E8BD6D;
+  --serif:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#e4e6ed;
+  background:#0a162b radial-gradient(ellipse at 48% 47%,#162844,#0a162b 57%,#050e1d);
+  font:400 clamp(17px,1.4vw,20px)/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--oro-vivo);outline-offset:3px;border-radius:2px}
+header{width:100%;max-width:1600px;margin:0 auto;padding:10px clamp(20px,5vw,56px)}
+.marca{display:inline-block;padding:6px 0;color:var(--crema);text-decoration:none;font:600 27px/1.2 var(--serif);letter-spacing:.18em}
+.marca::after{content:"";display:block;margin:2px 5px 0 0;height:1px;background:linear-gradient(90deg,transparent,#dcae67,transparent)}
+main{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;padding:32px clamp(20px,5vw,56px) 96px}
+h1{margin:0;font:400 clamp(50px,8vw,116px)/1 var(--serif);letter-spacing:-.04em;color:var(--crema);text-wrap:balance}
+h1 em{font-weight:500;color:#edc681}
+p{margin:28px 0 0;max-width:34em;text-wrap:balance}
+.boton{display:inline-flex;align-items:center;min-height:52px;margin-top:36px;padding:0 28px;border-radius:999px;
+  background:var(--oro-vivo);color:var(--marino);font:600 16px/1 var(--sans);text-decoration:none;transition:background-color .25s}
+.boton:hover{background:#F0CC88}
+.boton:focus-visible{border-radius:999px}
+.otras{font-size:16px;color:#C2CBDB}
+@media(max-width:650px){.marca{font-size:21px}h1{font-size:15vw}}
+</style>
+</head>
+<body>
+<header><a class="marca" href="/" aria-label="DORLA, inicio">DORLA</a></header>
+<main>
+  <h1>Esta página <em>no existe.</em></h1>
+  <p>Puede que el enlace esté mal escrito o que la página ya no esté.</p>
+  <a class="boton" href="/">Ir a la portada</a>
+  <p class="otras">¿Buscas tus fotos? Están en <a href="https://app.dorla.es">app.dorla.es</a>. Si no das con ellas, escríbenos a <a href="mailto:hola@dorla.es">hola@dorla.es</a>.</p>
+</main>
+</body>
+</html>

@@ -39,14 +39,14 @@
   est.addEventListener('click',e=>{const b=e.target.closest('[data-mas]');if(!b)return;const l=b.closest('li');l.dataset.n=Math.max(0,Math.min(9,+l.dataset.n+ +b.dataset.mas));ya()});ya();
  }
 
- // La portada es el primer fotograma: pulsar el botón dorado es hacer la foto y arrancar el vídeo.
+ // La portada es la casa abierta, con el botón dorado (CSS, v20.css) en el centro.
+ // El vídeo (17 MB) no se baja hasta ese momento: por eso lleva preload="none".
  const peli=document.getElementById('pelicula');
  if(peli){
-  const b=document.createElement('button');b.type='button';b.className='disparo';b.setAttribute('aria-label','Hacer la foto y ver el vídeo');
+  const b=document.createElement('button');b.type='button';b.className='disparo';b.setAttribute('aria-label','Ver el vídeo');
   peli.controls=false;peli.after(b);
-  const pie=document.getElementById('pie-peli');
-  const suelta=()=>{b.remove();peli.controls=true;if(pie)pie.hidden=true};
-  b.addEventListener('click',()=>{const p=peli.play();if(p)p.catch(suelta)});
+  const suelta=()=>{b.remove();peli.controls=true};
+  b.addEventListener('click',()=>{b.style.cursor='progress';const p=peli.play();if(p)p.catch(suelta)});
   peli.addEventListener('playing',()=>{const f=document.activeElement===b;suelta();if(f)peli.focus()});
   // Al acabar se queda el logo limpio, sin controles encima, y se puede volver a ver.
   peli.addEventListener('ended',()=>{if(document.fullscreenElement)return;const f=document.activeElement===peli;peli.controls=false;b.className='disparo otra';b.innerHTML='<span>Ver otra vez</span>';b.setAttribute('aria-label','Ver el vídeo otra vez');peli.after(b);if(f)b.focus()});

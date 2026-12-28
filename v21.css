@@ -1,0 +1,79 @@
+/* v21 (28-dic-2026): portada de una pantalla con retratos en tres distancias; la orla se monta en su sección */
+.portada{display:block;padding:0;overflow:hidden;min-height:0;height:100vh;height:100svh;background:#0f1c36}
+.portada::before{display:none}
+.escenario{width:100%;justify-self:auto;position:relative;height:100%;overflow:hidden;display:grid;place-items:center;padding:114px 0 106px;isolation:isolate;background:radial-gradient(90% 80% at 50% 40%,#16294c,#0f1d3a 60%,#0b1630)}
+.escenario::after{content:"";position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(#111f3700,#111f37);z-index:-1;pointer-events:none}
+/* tres distancias de retratos, cada una con su vaivén */
+.capa,.capa picture{position:absolute;inset:0;z-index:-2}
+.capa img{position:absolute;inset:-5%;width:110%;height:110%;max-width:none;object-fit:cover}
+.portada .luz{position:absolute;inset:0;z-index:-1;mix-blend-mode:screen;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .capa{animation:llega 1.8s cubic-bezier(.16,.8,.24,1) backwards}
+ .c2{--de:1.05}.c1{--de:1.11}.c0{--de:1.2}
+ .capa img{will-change:transform;animation:mece var(--t) ease-in-out infinite alternate}
+ .c2 img{--t:17s;--x:.7%;--y:-.8%;--g:.25deg}.c1 img{--t:13s;--x:-1.1%;--y:1.3%;--g:-.5deg}.c0 img{--t:11s;--x:1.5%;--y:-1.9%;--g:.8deg}
+ @supports(animation-timeline:scroll()){
+  .capa picture{-webkit-mask-image:linear-gradient(#000 78%,#0000);mask-image:linear-gradient(#000 78%,#0000);animation:sube linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+  .c2 picture{--s:-2%}.c1 picture{--s:-6%}.c0 picture{--s:-11%}
+  @media(max-aspect-ratio:1/1){.capa picture{--s:0%!important}}
+ }
+}
+@keyframes llega{from{opacity:0;transform:scale(var(--de))}}
+@keyframes mece{from{transform:translate3d(calc(var(--x)*-1),calc(var(--y)*-1),0) rotate(calc(var(--g)*-1))}to{transform:translate3d(var(--x),var(--y),0) rotate(var(--g))}}
+@keyframes sube{to{transform:translate3d(0,var(--s),0)}}
+/* mismo look: doce caras de lado a lado de la pantalla */
+#tm-edicion{display:block;text-align:center}
+#tm-edicion h3{font-size:clamp(34px,3.8vw,56px);letter-spacing:-.03em;line-height:1.04}
+#tm-edicion .bloque-txt{margin:16px auto 34px;max-width:56ch;text-wrap:balance}
+#tm-edicion .edicion-real.look{justify-self:auto;width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw)}
+#tm-edicion .comparador{aspect-ratio:6/2.62;max-height:86vh;border-radius:0;box-shadow:none}
+#tm-edicion .rejilla{grid-template-columns:repeat(6,1fr);padding:6px 0}
+@media(max-width:700px){#tm-edicion .comparador{aspect-ratio:3/5.2;max-height:none}#tm-edicion .rejilla{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}}
+/* máxima resolución: banda oscura a todo el ancho */
+@media(min-width:821px){
+ .ventaja#pack-resolucion{position:relative;border-bottom:0;padding:0;margin:clamp(20px,3vw,44px) 0;color:var(--crema);isolation:isolate;min-height:min(92vh,860px)}
+ #pack-resolucion::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:#0f1c36;z-index:-1}
+ #pack-resolucion h4{color:var(--crema)}#pack-resolucion p{color:var(--gris-claro)}
+ .ventaja #pack-resolucion .t-maxima span,.ventaja .t-maxima span{color:var(--oro-vivo)}
+ #pack-resolucion .aumento{align-self:stretch;max-width:none!important;display:flex;flex-direction:column}
+ #pack-resolucion .lente{flex:1;aspect-ratio:auto;min-height:min(92vh,860px);border-radius:0;box-shadow:none}
+ #pack-resolucion figcaption{position:absolute;bottom:18px;color:#1c2a45!important;background:#fffdf8eb;padding:7px 14px;border-radius:99px;margin:0 0 0 18px;font-size:14px;pointer-events:none}
+}
+/* montar la orla: mesa a todo el ancho; el papel cabe siempre entero en la pantalla */
+#tm-orla .mesa{width:100vw;margin:0 0 0 calc(50% - 50vw);padding:clamp(52px,7vh,84px) 0 clamp(48px,6vh,76px);overflow:hidden;overflow:clip visible;position:relative}
+#tm-orla .bloque-txt{margin-bottom:0}
+.mesa .marco-orla{width:min(1120px,84vw,calc((100vh - 380px)*1.414));min-width:min(560px,84vw);margin:0 auto;overflow:visible;box-shadow:0 50px 90px -40px #000}
+.vuela{display:block;position:relative;width:104px;height:139px}.montando .vuela{z-index:2;will-change:transform}
+.fotillo{position:absolute;inset:-6px;background:#fbf9f4;box-shadow:0 14px 34px #0009;opacity:0}
+.lam .vuela img{position:relative}
+.liston,.marco-entero{position:absolute;inset:-5.893% -4.167%;background:url(img/marco-vacio.webp) 0 0/100% 100%;pointer-events:none;filter:drop-shadow(0 6px 8px #0006)}
+.liston{display:none}.montando .liston{display:block}.montando .marco-entero{opacity:0}
+.oscuro .lam figcaption b{color:#262626}.oscuro .lam figcaption span{color:#7a7a7a}
+html:not(.js) .mesa .lam{display:none}html:not(.js) .mesa .marco-orla{background:url(img/orla-mini.webp) center/cover}
+@media(max-height:500px){.mesa .marco-orla{min-width:0;width:min(84vw,calc((100vh - 116px)*1.414))}}
+.l0{clip-path:polygon(0 0,100% 0,96.154% 5.271%,3.846% 5.271%)}.l1{clip-path:polygon(100% 0,100% 100%,96.154% 94.729%,96.154% 5.271%)}
+.l2{clip-path:polygon(0 100%,100% 100%,96.154% 94.729%,3.846% 94.729%)}.l3{clip-path:polygon(0 0,3.846% 5.271%,3.846% 94.729%,0 100%)}
+.brillo-caja{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.brillo{position:absolute;inset:-10% 0;opacity:0;background:linear-gradient(105deg,#fff0 38%,#ffffffb8 49%,#ffffffb8 52%,#fff0 63%)}
+#tm-orla .ver-cerca-orla{margin-top:0}
+/* cierre: la orla ya colgada */
+.cierre{padding:0;position:relative;background:#0b1528;overflow:hidden}
+.cierre img{display:block;width:100%;height:auto;min-height:560px;max-height:100vh;object-fit:cover;object-position:62% 60%}
+.cierre::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#081226f5 0,#081226eb 34%,#08122600 60%);pointer-events:none}
+.cierre::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(#111f3700,#111f37);pointer-events:none}
+.cierre p{position:absolute;z-index:1;left:clamp(28px,7.5vw,150px);top:44%;max-width:9em;font:600 clamp(40px,4.5vw,74px)/1.06 var(--serif);letter-spacing:-.025em;color:#fff;margin:0;translate:0 -50%}
+.cierre strong{display:block;font:600 clamp(26px,2.3vw,36px)/1 var(--serif);letter-spacing:.24em;color:#ffd98c;margin-bottom:22px}
+@media(max-width:760px){.cierre img{max-height:none}.cierre::before{background:linear-gradient(#08122600 48%,#081226e6 66%,#081226)}.cierre p{left:24px;right:24px;top:auto;bottom:6%;max-width:none;text-align:center;translate:none;font-size:clamp(38px,10.4vw,52px);text-wrap:balance}.cierre strong{font-size:27px;margin-bottom:16px;padding-left:.24em}.cierre::after{display:none}}
+/* velo bajo el menú: los retratos no compiten con el logo */
+.escenario::before{content:"";position:absolute;inset:0 0 auto;height:clamp(110px,19vh,170px);background:linear-gradient(#0d1931 22%,#0d193100);z-index:-1;pointer-events:none;opacity:var(--velo,1)}
+.portada .luz{opacity:.8}
+
+/* Vídeo de la casa: botón dorado de reproducir sobre la imagen */
+.disparo:not(.otra){background:radial-gradient(circle at 50% 50%,#08112299 0,#08112233 45%,#0811221a 100%)}
+.disparo:not(.otra)::before{content:"";position:absolute;left:50%;top:50%;width:clamp(68px,9vw,112px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(160deg,#ffe0a0,#e3b25c);box-shadow:0 18px 44px -10px #000c,0 0 0 8px #edc06c2e;transition:transform .3s,box-shadow .3s}
+.disparo:not(.otra)::after{content:"";position:absolute;left:50%;top:50%;width:clamp(22px,2.9vw,36px);aspect-ratio:.88;transform:translate(-40%,-50%);background:#0b1730;clip-path:polygon(0 0,100% 50%,0 100%)}
+.disparo:not(.otra):hover::before{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 18px 44px -10px #000c,0 0 0 12px #edc06c3d}
+@media (prefers-reduced-motion:reduce){.disparo:not(.otra)::before{transition:none}}
+
+/* cierre en tableta y móvil tumbado: el texto no llega al marco */
+@media(min-width:761px) and (max-width:1060px){.cierre p{left:clamp(28px,5vw,56px);max-width:8.7em;font-size:clamp(30px,4vw,42px)}.cierre strong{font-size:24px;margin-bottom:14px}.cierre::before{background:linear-gradient(90deg,#081226f5 0,#081226eb 40%,#08122600 58%)}}

@@ -5,7 +5,7 @@
 .dia{display:grid;grid-template-columns:6.2em 1fr 5.6em;align-items:center;gap:12px;font-size:max(15px,3cqi);margin-top:4.4cqi}
 .dia b{font-weight:600}.dia em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--gris)}
 .d-barra{height:14px;border-radius:9px;background:#e9dfcb;overflow:hidden}.d-barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#c69d63,#e8bd6d);transform:scaleX(var(--l));transform-origin:left}
-.dia.libre{color:#6c7384}.dia.libre b{text-decoration:line-through}.dia.libre span{grid-column:2/-1}
+.dia.libre{color:#666d7e}.dia.libre b{text-decoration:line-through}.dia.libre span{grid-column:2/-1}
 .d-caso{display:flex;gap:14px;align-items:center;margin-top:6cqi;padding-top:5cqi;border-top:1px solid var(--borde);font-size:max(15px,2.9cqi);line-height:1.4}
 .d-caso img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top}.d-caso b{display:block}
 /* Mismo look */
@@ -38,7 +38,7 @@
 .lente.cerca{cursor:zoom-out}.lente.cerca img{transform:scale(var(--zoom,4))}
 .lente button{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;color:transparent;font-size:0;cursor:inherit}.lente button:focus-visible{outline:3px solid var(--oro-oscuro);outline-offset:-3px}
 .lente.cerca button{touch-action:none}
-.con-dedo{display:none}@media(hover:none){.con-dedo{display:inline}.con-raton{display:none}}
+.con-dedo{display:none}@media(hover:none),(pointer:coarse){.con-dedo{display:inline}.con-raton{display:none}}
 .desdeuna{display:grid;grid-template-columns:.62fr 34px 1.5fr;gap:14px;align-items:center}
 .desdeuna img{width:100%;object-fit:cover;border:6px solid #fff;border-radius:4px;box-shadow:0 18px 36px -18px #0008;aspect-ratio:.76;object-position:50% 12%}
 .desdeuna .f{width:34px;fill:none;stroke:var(--oro-oscuro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
