@@ -1,0 +1,16 @@
+/* v23: etiqueta con el logo, siempre encima del título de cada ventaja del pack */
+.etiqueta{position:relative;display:inline-flex;align-items:center;height:50px;margin:0 0 26px 14px;padding:0 40px 0 58px;isolation:isolate;color:#f6e3b8;font:600 17px/1 var(--sans);letter-spacing:0;white-space:nowrap;filter:drop-shadow(0 10px 12px #0a142838)}
+.etiqueta::before,.etiqueta::after{content:"";position:absolute;z-index:-1;clip-path:polygon(0 0,100% 0,calc(100% - 17px) 50%,100% 100%,0 100%)}
+.etiqueta::before{inset:0;background:linear-gradient(100deg,#d9ae5b,#b98a35 55%,#e2bd74)}
+.etiqueta::after{inset:2px 3.5px 2px 0;background:linear-gradient(180deg,#22396a,#16284d)}
+.etiqueta img{position:absolute;left:-18px;top:50%;translate:0 -50%;width:70px;height:70px;max-width:none}
+#pack-pro .ventaja .revela>.etiqueta+h4{margin-top:0}
+@media(max-width:820px){.etiqueta{height:46px;font-size:16px;margin:0 0 22px 12px;padding:0 34px 0 52px}.etiqueta img{width:62px;height:62px;left:-14px}}
+.ventaja .etiqueta{margin-bottom:32px}
+.ventaja .t-maxima span{font-size:clamp(84px,8.6vw,132px);line-height:.9}
+@media(max-width:820px){.ventaja .etiqueta{margin-bottom:26px}.ventaja .t-maxima span{font-size:clamp(76px,24vw,132px)}}
+@media(max-width:350px){.etiqueta{font-size:14.5px;padding:0 28px 0 50px}}
+.etiqueta{padding-left:67px}
+@media(max-width:820px){.etiqueta{padding-left:59px}}
+@media(max-width:350px){.etiqueta{padding:0 24px 0 56px}}
+@media(min-width:821px){#pack-resolucion .etiqueta::after{background:linear-gradient(180deg,#34538f,#243f73)}}
