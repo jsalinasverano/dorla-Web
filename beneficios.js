@@ -2,15 +2,25 @@
 (()=>{
  const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.querySelectorAll('.comparador').forEach(comp=>{
-  const control=comp.querySelector('input');let manual=false;
-  const mueve=v=>{control.value=Math.round(v);comp.style.setProperty('--pos',control.value+'%');control.setAttribute('aria-valuetext',control.value+(comp.id==='comparador'||comp.closest('#pack-pro')?' % de la foto editada visible':' % de las fotos igualadas visible'))};
+  const control=comp.querySelector('input');let manual=false,cogido=null;
+  const mueve=v=>{v=Math.max(0,Math.min(100,+v));control.value=Math.round(v);comp.style.setProperty('--pos',v+'%');control.setAttribute('aria-valuetext',control.value+(comp.id==='comparador'||comp.closest('#pack-pro')?' % de la foto editada visible':' % de las fotos igualadas visible'))};
   mueve(50);
-  ['pointerdown','keydown','input'].forEach(e=>control.addEventListener(e,()=>{manual=true;mueve(control.value)}));
+  ['keydown','input'].forEach(e=>control.addEventListener(e,()=>{manual=true;mueve(control.value)}));
+  // Arrastrar con el dedo o el ratón desde cualquier punto. En el iPhone un control de rango solo
+  // se mueve si se coge justo su botón, y aquí ese botón es invisible. Bajar la página sigue libre.
+  control.style.pointerEvents='none';comp.style.cursor='ew-resize';
+  let x0=0,movido=false;
+  comp.addEventListener('dragstart',e=>e.preventDefault());
+  const aqui=e=>{const q=comp.getBoundingClientRect();manual=true;mueve((e.clientX-q.left)/q.width*100)};
+  comp.addEventListener('pointerdown',e=>{if(e.button||cogido!==null)return;cogido=e.pointerId;x0=e.clientX;movido=false;try{comp.setPointerCapture(e.pointerId)}catch(_){}if(e.pointerType==='mouse'){e.preventDefault();control.focus({preventScroll:true});aqui(e)}});
+  comp.addEventListener('pointermove',e=>{if(e.pointerId!==cogido)return;if(movido||Math.abs(e.clientX-x0)>3){movido=true;aqui(e)}});
+  comp.addEventListener('pointerup',e=>{if(e.pointerId!==cogido)return;if(!movido)aqui(e);cogido=null});
+  comp.addEventListener('pointercancel',e=>{if(e.pointerId===cogido)cogido=null});
   if(quieto)return;
   const obs=new IntersectionObserver(([en])=>{
    if(en.intersectionRatio<.52)return;
    obs.disconnect();const ini=performance.now();
-   const paso=t=>{if(manual)return;const u=Math.min(1,(t-ini)/4100);mueve(50-49*Math.sin(2*Math.PI*u)*Math.sin(Math.PI*u)**.2);if(u<1)requestAnimationFrame(paso)};
+   const paso=t=>{if(manual)return;if(cogido!==null){requestAnimationFrame(paso);return}const u=Math.min(1,(t-ini)/4100);mueve(50-49*Math.sin(2*Math.PI*u)*Math.sin(Math.PI*u)**.2);if(u<1)requestAnimationFrame(paso)};
    requestAnimationFrame(paso);
   },{threshold:.52});obs.observe(comp);
  });
