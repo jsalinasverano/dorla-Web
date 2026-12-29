@@ -1,0 +1,16 @@
+/* El vídeo empieza en el telón con la D. El botón va debajo del nombre y, al pulsarlo, se hunde y la cortina se abre. */
+.disparador{overflow:hidden;border-radius:10px}
+.disparo:not(.otra){background:none}
+.disparo:not(.otra)::before{top:85.5%;width:clamp(42px,7.4vw,84px);transition:transform .22s,opacity .3s,box-shadow .3s}
+.disparo:not(.otra)::after{top:85.5%;width:clamp(14px,2.3vw,27px);transition:transform .22s,opacity .3s}
+.disparo.pulsado{pointer-events:none}
+.disparo.pulsado::before,.disparo:not(.otra).pulsado:hover::before{transform:translate(-50%,-50%) scale(.72);opacity:0}
+.disparo.pulsado::after{transform:translate(-40%,-50%) scale(.72);opacity:0}
+.disparo.vuelve::before,.disparo.vuelve::after{opacity:0}
+.brisa{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:none!important}
+.brisa.viva{opacity:1}
+.brisa::-webkit-media-controls-start-playback-button{display:none!important}
+@media (prefers-reduced-motion:reduce){.brisa{display:none}.disparo:not(.otra)::before,.disparo:not(.otra)::after{transition:none}}
+@media (max-width:700px){.disparo:not(.otra)::before{top:88.5%;width:32px;box-shadow:0 0 0 4px rgba(247,205,121,.22)}.disparo:not(.otra)::after{top:88.5%;width:11px}}
+@media (max-width:700px){.disparo:not(.otra):hover::before{box-shadow:0 0 0 5px rgba(247,205,121,.3)}}
+.disparo:focus-visible{outline-offset:-7px}

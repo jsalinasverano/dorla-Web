@@ -55,10 +55,21 @@
  if(peli){
   const b=document.createElement('button');b.type='button';b.className='disparo';b.setAttribute('aria-label','Ver el vídeo');
   peli.controls=false;peli.after(b);
-  const suelta=()=>{b.remove();peli.controls=true};
-  b.addEventListener('click',()=>{b.style.cursor='progress';const p=peli.play();if(p)p.catch(suelta)});
-  peli.addEventListener('playing',()=>{const f=document.activeElement===b;suelta();if(f)peli.focus()});
-  // Al acabar se queda el logo limpio, sin controles encima, y se puede volver a ver.
-  peli.addEventListener('ended',()=>{if(document.fullscreenElement)return;const f=document.activeElement===peli;peli.controls=false;b.className='disparo otra';b.innerHTML='<span>Ver otra vez</span>';b.setAttribute('aria-label','Ver el vídeo otra vez');peli.after(b);if(f)b.focus()});
+  // Antes de pulsar, la cortina se mueve apenas. Si el móvil no deja, se queda la imagen fija.
+  let brisa=null,ve=null;
+  const mece=()=>{
+   if(brisa||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+   const v=brisa=document.createElement('video');v.className='brisa';v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='none';v.src='video/telon-brisa.mp4';peli.after(v);
+   v.addEventListener('playing',()=>{if(brisa===v)v.classList.add('viva')});
+   ve=new IntersectionObserver(x=>{if(x[0].isIntersecting)v.play().catch(()=>{});else v.pause()},{rootMargin:'120px'});ve.observe(peli);
+  };mece();
+  const calla=()=>{if(!brisa)return;ve.disconnect();const v=brisa;brisa=null;v.classList.remove('viva');setTimeout(()=>v.remove(),300)};
+  const suelta=()=>{b.remove();b.classList.remove('pulsado');b.style.cursor='';peli.controls=true};
+  b.addEventListener('click',()=>{b.classList.add('pulsado');b.style.cursor='progress';const p=peli.play();if(p)p.catch(()=>{calla();suelta()})});
+  peli.addEventListener('playing',()=>{calla();const f=document.activeElement===b;
+   // los controles esperan a que la cortina se haya abierto
+   if(!b.isConnected)return;setTimeout(()=>{if(peli.ended)return;suelta();if(f)peli.focus()},1900)});
+  // El último fotograma es igual que el primero: vuelve la cortina con su botón y se puede empezar de nuevo.
+  peli.addEventListener('ended',()=>{if(document.fullscreenElement)return;const f=document.activeElement===peli;peli.controls=false;b.className='disparo vuelve';b.setAttribute('aria-label','Ver el vídeo otra vez');peli.after(b);mece();requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('vuelve')));if(f)b.focus()});
  }
 })();
